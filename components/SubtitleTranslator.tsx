@@ -1,14 +1,18 @@
 "use client";
 
-import React, { useState, useMemo, useSyncExternalStore } from "react";
+import React, { useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import {
   AlertCircle,
+  Check,
   ChevronDown,
   ChevronUp,
   Eye,
+  FileText,
   Languages,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,33 +24,38 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import SubtitleTable from "@/components/SubtitleTable";
-import SubtitlePreview from "@/components/SubtitlePreview";
 import LanguageSelector from "@/components/LanguageSelector";
 import ModelSelector from "@/components/ModelSelector";
 import TokenEstimatorDisplay from "@/components/TokenEstimatorDisplay";
 import BatchErrorDisplay from "@/components/BatchErrorDisplay";
 import LoadingIndicator from "@/components/LoadingIndicator";
-import TranslatorSkeleton from "@/components/TranslatorSkeleton";
 import ProviderSetupBar from "@/components/ProviderSetupBar";
 import FileDropzone from "@/components/FileDropzone";
 import ExportMenu from "@/components/ExportMenu";
+import { trackCtaClick } from "@/lib/analytics";
 import { useSubtitleTranslation } from "@/lib/hooks/useSubtitleTranslation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import type { SubtitleFormat } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export type { SubtitleItem } from "@/lib/types";
+const SubtitleTable = dynamic(() => import("@/components/SubtitleTable"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-64 w-full animate-pulse rounded-xl bg-muted/40" />
+  ),
+});
 
-const emptySubscribe = () => () => {};
+const SubtitlePreview = dynamic(() => import("@/components/SubtitlePreview"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-64 w-full animate-pulse rounded-xl bg-muted/40" />
+  ),
+});
+
+export type { SubtitleItem } from "@/lib/types";
 
 export default function SubtitleTranslator() {
   const { t, formatParams } = useI18n();
-  const isHydrated = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
   const {
     aiProvider,
     setAiProvider,
@@ -66,6 +75,7 @@ export default function SubtitleTranslator() {
     currentPlayingSubtitleId,
     setCurrentPlayingSubtitleId,
     processFile,
+    loadSampleSubtitles,
     clearFile,
 
     targetLanguage,
@@ -95,9 +105,12 @@ export default function SubtitleTranslator() {
     updateSubtitleTranslation,
     suggestTranslation,
     exportFile,
+    copyExportToClipboard,
   } = useSubtitleTranslation();
 
-  const [isProviderExpanded, setIsProviderExpanded] = useState(false);
+  const [providerExpandedOverride, setProviderExpandedOverride] = useState<boolean | null>(
+    null
+  );
   const [showCustomPrompt, setShowCustomPrompt] = useState(false);
   const [showTokenEstimate, setShowTokenEstimate] = useState(true);
   const [showPreview, setShowPreview] = useState(true);
@@ -105,7 +118,8 @@ export default function SubtitleTranslator() {
   const [exportFormat, setExportFormat] = useState<SubtitleFormat | "original">("original");
 
   const effectiveProviderExpanded =
-    isProviderExpanded || (needsProviderSetup && !hasActiveApiKey);
+    (needsProviderSetup && !hasActiveApiKey) ||
+    (providerExpandedOverride !== null ? providerExpandedOverride : !hasActiveApiKey);
 
   const hasSubtitles = subtitles.length > 0;
   const hasTranslated = useMemo(
@@ -113,12 +127,84 @@ export default function SubtitleTranslator() {
     [subtitles]
   );
 
-  if (!isHydrated) {
-    return <TranslatorSkeleton />;
-  }
+  const handleTrySample = (location: string) => {
+    trackCtaClick(location, "try_sample_srt");
+    void loadSampleSubtitles();
+  };
+
+  const steps = [
+    { key: "upload", label: t("workflow.stepUpload"), done: hasSubtitles },
+    { key: "configure", label: t("workflow.stepConfigure"), done: hasActiveApiKey },
+    {
+      key: "translate",
+      label: t("workflow.stepTranslateExport"),
+      done: hasTranslated,
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 space-y-4">
+      {/* Above-the-fold Hero & Guided 3-Step Indicator */}
+      <header className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card/60 px-4 py-4 sm:px-5 sm:py-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-1 min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-foreground">
+              {t("hero.title")}
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {t("hero.subtitle")}
+            </p>
+          </div>
+
+          {!hasSubtitles && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={translating}
+              onClick={() => handleTrySample("hero")}
+              className="h-9 shrink-0 self-start lg:self-center rounded-xl border-primary/30 bg-primary/5 px-3.5 text-xs font-medium text-primary hover:bg-primary/10 cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("hero.trySample")}
+            </Button>
+          )}
+        </div>
+
+        <ol
+          aria-label={t("common.translationTool")}
+          className="flex flex-wrap items-center gap-2 pt-1 text-xs"
+        >
+          {steps.map((step, idx) => (
+            <li
+              key={step.key}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-colors",
+                step.done
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  : "border-border/80 bg-background/70 text-muted-foreground"
+              )}
+            >
+              <span
+                className={cn(
+                  "flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-semibold",
+                  step.done
+                    ? "bg-emerald-500 text-white"
+                    : "bg-muted text-foreground"
+                )}
+              >
+                {step.done ? (
+                  <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                ) : (
+                  idx + 1
+                )}
+              </span>
+              <span>{step.label}</span>
+            </li>
+          ))}
+        </ol>
+      </header>
+
       {/* Provider & Workspace Controls Bar */}
       <ProviderSetupBar
         aiProvider={aiProvider}
@@ -128,7 +214,7 @@ export default function SubtitleTranslator() {
         onApiKeyChange={handleApiKeyChange}
         isExpanded={effectiveProviderExpanded}
         onExpandedChange={(expanded) => {
-          setIsProviderExpanded(expanded);
+          setProviderExpandedOverride(expanded);
           if (!expanded && needsProviderSetup) {
             dismissProviderPrompt();
           }
@@ -174,7 +260,7 @@ export default function SubtitleTranslator() {
 
       {/* Upload & Translation Settings Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 flex flex-col gap-2">
           <FileDropzone
             file={file}
             fileName={fileName}
@@ -185,6 +271,22 @@ export default function SubtitleTranslator() {
             onFileSelected={processFile}
             onClearFile={clearFile}
           />
+          {!hasSubtitles && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-border/80 bg-muted/25 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">{t("hero.sampleHint")}</span>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                disabled={translating}
+                onClick={() => handleTrySample("upload_card")}
+                className="h-7 shrink-0 rounded-lg px-2.5 text-xs font-medium cursor-pointer"
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("hero.trySample")}
+              </Button>
+            </div>
+          )}
         </div>
 
         <Card className="lg:col-span-8 rounded-xl border border-border bg-card shadow-xs py-4 gap-3 flex flex-col">
@@ -313,6 +415,10 @@ export default function SubtitleTranslator() {
               failedBatches={failedBatches}
               onRetryBatch={retryBatch}
               onRetryAll={retryAllFailedBatches}
+              onCheckApiKey={() => {
+                trackCtaClick("batch_error", "check_api_key");
+                setProviderExpandedOverride(true);
+              }}
               isProcessing={translating}
             />
           )}
@@ -375,6 +481,7 @@ export default function SubtitleTranslator() {
                       hasTranslatedSubtitles={hasTranslated}
                       onExportTranslated={() => exportFile(exportFormat, false)}
                       onExportBilingual={() => exportFile(exportFormat, true)}
+                      onCopyTranslated={() => copyExportToClipboard(exportFormat, false)}
                     />
                   </div>
                 </CardHeader>

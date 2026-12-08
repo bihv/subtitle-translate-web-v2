@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import {
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { validateGeminiApiKey } from "@/lib/geminiApi";
 import { validateOpenRouterApiKey } from "@/lib/openrouterApi";
+import { trackApiKeySaved, trackCtaClick } from "@/lib/analytics";
 import type { AIProvider } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +48,21 @@ export interface ApiKeyInputProps {
   autoFocus?: boolean;
 }
 
+function subscribeStorage(listener: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", listener);
+  return () => window.removeEventListener("storage", listener);
+}
+
+function readStorageItem(key: string): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return localStorage.getItem(key) || "";
+  } catch {
+    return "";
+  }
+}
+
 export default function ApiKeyInput({
   provider = "gemini",
   value = "",
@@ -58,36 +74,32 @@ export default function ApiKeyInput({
   const { t } = useI18n();
   const storage = STORAGE_CONFIG[provider];
 
-  const [apiKey, setApiKey] = useState<string>(() => {
-    if (value) return value;
-    if (typeof window === "undefined") return "";
-    try {
-      return localStorage.getItem(storage.keyStorage) || "";
-    } catch {
-      return "";
-    }
-  });
-  const [saveKey, setSaveKey] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      const savedKey = localStorage.getItem(storage.keyStorage) || "";
-      const savePref = localStorage.getItem(storage.savePrefStorage) === "true";
-      return savePref || Boolean(savedKey);
-    } catch {
-      return false;
-    }
-  });
+  const storedKey = useSyncExternalStore(
+    subscribeStorage,
+    () => readStorageItem(storage.keyStorage),
+    () => ""
+  );
+  const storedSavePref = useSyncExternalStore(
+    subscribeStorage,
+    () => readStorageItem(storage.savePrefStorage) === "true",
+    () => false
+  );
+
+  const [apiKeyDraft, setApiKeyDraft] = useState<string | null>(null);
+  const [saveKeyOverride, setSaveKeyOverride] = useState<boolean | null>(null);
   const [showKey, setShowKey] = useState<boolean>(false);
   const [isValidating, setIsValidating] = useState<boolean>(false);
-  const [validationState, setValidationState] = useState<"idle" | "valid" | "invalid">(() => {
-    const initial =
-      value ||
-      (typeof window !== "undefined" ? localStorage.getItem(storage.keyStorage) || "" : "");
-    return initial.trim() ? "valid" : "idle";
-  });
+  const [validationStateOverride, setValidationStateOverride] = useState<
+    "idle" | "valid" | "invalid" | null
+  >(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const [showWarningPopup, setShowWarningPopup] = useState<boolean>(false);
+
+  const apiKey = apiKeyDraft ?? (value || storedKey);
+  const saveKey = saveKeyOverride ?? (storedSavePref || Boolean(storedKey));
+  const validationState: "idle" | "valid" | "invalid" =
+    validationStateOverride ?? (apiKey.trim() ? "valid" : "idle");
 
   // Close low-credits modal on Escape
   useEffect(() => {
@@ -122,7 +134,7 @@ export default function ApiKeyInput({
   const handleSaveKey = async () => {
     const trimmed = apiKey.trim();
     if (!trimmed) {
-      setValidationState("invalid");
+      setValidationStateOverride("invalid");
       setErrorMessage(
         provider === "gemini" ? t("apiKey.isInvalid") : t("openrouter.invalid")
       );
@@ -137,19 +149,19 @@ export default function ApiKeyInput({
       if (provider === "gemini") {
         const result = await validateGeminiApiKey(trimmed);
         if (!result.valid) {
-          setValidationState("invalid");
+          setValidationStateOverride("invalid");
           setErrorMessage(result.error || t("apiKey.isInvalid"));
           return;
         }
-        setValidationState("valid");
+        setValidationStateOverride("valid");
       } else {
         const result = await validateOpenRouterApiKey(trimmed);
         if (!result.valid) {
-          setValidationState("invalid");
+          setValidationStateOverride("invalid");
           setErrorMessage(result.error || t("openrouter.invalid"));
           return;
         }
-        setValidationState("valid");
+        setValidationStateOverride("valid");
         if (result.warning) {
           const msg =
             result.warning === "LOW_CREDITS"
@@ -161,10 +173,12 @@ export default function ApiKeyInput({
       }
 
       persistKeyPreference(trimmed, saveKey);
+      setApiKeyDraft(trimmed);
       onApiKeyChange(trimmed);
+      trackApiKeySaved(provider);
       onValidated?.();
     } catch (error) {
-      setValidationState("invalid");
+      setValidationStateOverride("invalid");
       setErrorMessage(
         error instanceof Error
           ? error.message
@@ -178,8 +192,9 @@ export default function ApiKeyInput({
   };
 
   const handleClearKey = () => {
-    setApiKey("");
-    setValidationState("idle");
+    setApiKeyDraft("");
+    setSaveKeyOverride(false);
+    setValidationStateOverride("idle");
     setErrorMessage(null);
     setWarningMessage(null);
     setShowWarningPopup(false);
@@ -188,7 +203,7 @@ export default function ApiKeyInput({
   };
 
   const handleToggleSavePreference = (checked: boolean) => {
-    setSaveKey(checked);
+    setSaveKeyOverride(checked);
     if (validationState === "valid" && apiKey.trim()) {
       persistKeyPreference(apiKey, checked);
     }
@@ -220,8 +235,8 @@ export default function ApiKeyInput({
             autoFocus={autoFocus}
             disabled={disabled || isValidating}
             onChange={(e) => {
-              setApiKey(e.target.value);
-              if (validationState !== "idle") setValidationState("idle");
+              setApiKeyDraft(e.target.value);
+              if (validationState !== "idle") setValidationStateOverride("idle");
               if (errorMessage) setErrorMessage(null);
             }}
             onKeyDown={(e) => {
@@ -315,6 +330,7 @@ export default function ApiKeyInput({
             href={storage.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCtaClick("api_key_input", `get_key_${provider}`)}
             title={provider === "gemini" ? t("apiKey.getKey") : t("openrouter.getKey")}
             className="inline-flex items-center gap-1 font-medium text-primary hover:underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >

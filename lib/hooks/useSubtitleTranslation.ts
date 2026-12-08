@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   BatchTranslator,
   BatchEngineStatus,
@@ -22,25 +22,33 @@ import {
   setOpenRouterModel as setOpenRouterModuleModel,
 } from "@/lib/openrouterApi";
 import {
+  DEFAULT_GEMINI_MODEL,
+  DEFAULT_OPENROUTER_MODEL,
   GEMINI_MODELS,
   OPENROUTER_FALLBACK_MODELS,
   getModelTier,
   normalizeGeminiModelId,
 } from "@/lib/models";
 import {
+  buildExportContent,
   detectSubtitleFormat,
   exportSubtitles,
   parseSubtitle,
 } from "@/lib/subtitleUtils";
 import {
+  trackCtaClick,
   trackError,
-  trackEvent,
   trackExport,
   trackFileUpload,
   trackModelSelection,
   trackProviderSwitch,
+  trackRetryBatch,
+  trackSampleLoaded,
   trackTranslateButtonClick,
   trackTranslation,
+  trackTranslationBlocked,
+  trackTranslationCompleted,
+  trackTranslationFailed,
   getOpenRouterModelType,
 } from "@/lib/analytics";
 import type {
@@ -64,6 +72,44 @@ const STORAGE_KEYS = {
   customPrompt: "custom_prompt",
   targetLanguage: "target_language",
 } as const;
+
+const SAMPLE_SRT_FILENAME = "sample_movie_dialogue.srt";
+const SAMPLE_SRT_CONTENT = `1
+00:00:01,000 --> 00:00:03,800
+Have you seen the departure list for tonight?
+
+2
+00:00:04,200 --> 00:00:07,500
+Not yet. The storm delayed every flight out of Lisbon.
+
+3
+00:00:08,000 --> 00:00:11,200
+Then we still have time before the last train leaves.
+
+4
+00:00:11,700 --> 00:00:15,000
+Wait—did you bring the envelope from the archive?
+
+5
+00:00:15,400 --> 00:00:18,600
+Right here. Whatever happens next, don't lose sight of it.
+
+6
+00:00:19,100 --> 00:00:22,400
+I promise. Let's move before the platform closes.
+`;
+
+function getDefaultTargetLanguage(locale: string, isClient: boolean): string {
+  if (locale === "vi") return "Vietnamese";
+  if (
+    isClient &&
+    typeof navigator !== "undefined" &&
+    navigator.language?.toLowerCase().startsWith("vi")
+  ) {
+    return "Vietnamese";
+  }
+  return "English";
+}
 
 const INITIAL_PROGRESS: BatchProgress = {
   completedItems: 0,
@@ -100,6 +146,7 @@ export interface UseSubtitleTranslationResult {
   currentPlayingSubtitleId: number | null;
   setCurrentPlayingSubtitleId: (id: number | null) => void;
   processFile: (file: File) => Promise<boolean>;
+  loadSampleSubtitles: () => Promise<boolean>;
   clearFile: () => void;
 
   // Translation settings
@@ -140,6 +187,10 @@ export interface UseSubtitleTranslationResult {
     currentTranslation: string
   ) => Promise<string[]>;
   exportFile: (format: SubtitleFormat | "original", bilingual: boolean) => string | null;
+  copyExportToClipboard: (
+    format: SubtitleFormat | "original",
+    bilingual?: boolean
+  ) => Promise<boolean>;
 }
 
 function readStorage(key: string): string | null {
@@ -151,30 +202,66 @@ function readStorage(key: string): string | null {
   }
 }
 
-export function useSubtitleTranslation(): UseSubtitleTranslationResult {
-  const { t, formatParams } = useI18n();
+const emptySubscribe = () => () => {};
 
-  // Provider / Keys / Models (lazily initialized on client; SubtitleTranslator gates SSR render via useSyncExternalStore)
-  const [aiProvider, setAiProviderState] = useState<AIProvider>(() => {
-    const saved = readStorage(STORAGE_KEYS.aiProvider);
-    return saved === "openrouter" ? "openrouter" : "gemini";
-  });
-  const [geminiApiKey, setGeminiApiKey] = useState<string>(
-    () => readStorage(STORAGE_KEYS.geminiApiKey) || getGeminiModuleKey()
+function subscribeStorage(listener: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", listener);
+  return () => window.removeEventListener("storage", listener);
+}
+
+function useStoredValue(key: string): string | null {
+  return useSyncExternalStore(
+    subscribeStorage,
+    () => readStorage(key),
+    () => null
   );
-  const [openRouterApiKey, setOpenRouterApiKey] = useState<string>(
-    () => readStorage(STORAGE_KEYS.openRouterApiKey) || getOpenRouterModuleKey()
+}
+
+export function useSubtitleTranslation(): UseSubtitleTranslationResult {
+  const { t, formatParams, locale } = useI18n();
+
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
   );
-  const [geminiModel, setGeminiModel] = useState<string>(() =>
-    normalizeGeminiModelId(readStorage(STORAGE_KEYS.geminiModel) || getGeminiModuleModel())
-  );
-  const [openRouterModel, setOpenRouterModel] = useState<string>(
-    () => readStorage(STORAGE_KEYS.openRouterModel) || getOpenRouterModuleModel()
-  );
+
+  // Read persisted preferences via useSyncExternalStore so SSR & hydration match cleanly
+  const storedAiProvider = useStoredValue(STORAGE_KEYS.aiProvider);
+  const storedGeminiKey = useStoredValue(STORAGE_KEYS.geminiApiKey);
+  const storedOpenRouterKey = useStoredValue(STORAGE_KEYS.openRouterApiKey);
+  const storedGeminiModel = useStoredValue(STORAGE_KEYS.geminiModel);
+  const storedOpenRouterModel = useStoredValue(STORAGE_KEYS.openRouterModel);
+  const storedTargetLanguage = useStoredValue(STORAGE_KEYS.targetLanguage);
+  const storedCustomPrompt = useStoredValue(STORAGE_KEYS.customPrompt);
+
+  const [aiProviderOverride, setAiProviderOverride] = useState<AIProvider | null>(null);
+  const [geminiKeyOverride, setGeminiKeyOverride] = useState<string | null>(null);
+  const [openRouterKeyOverride, setOpenRouterKeyOverride] = useState<string | null>(null);
+  const [geminiModelOverride, setGeminiModelOverride] = useState<string | null>(null);
+  const [openRouterModelOverride, setOpenRouterModelOverride] = useState<string | null>(null);
   const [openRouterModels, setOpenRouterModels] = useState<OpenRouterModel[]>(
     OPENROUTER_FALLBACK_MODELS
   );
   const [openRouterLoaded, setOpenRouterLoaded] = useState<boolean>(false);
+
+  const aiProvider: AIProvider =
+    aiProviderOverride ?? (storedAiProvider === "openrouter" ? "openrouter" : "gemini");
+  const geminiApiKey =
+    geminiKeyOverride ?? (storedGeminiKey || (isClient ? getGeminiModuleKey() : ""));
+  const openRouterApiKey =
+    openRouterKeyOverride ??
+    (storedOpenRouterKey || (isClient ? getOpenRouterModuleKey() : ""));
+  const geminiModel =
+    geminiModelOverride ??
+    normalizeGeminiModelId(
+      storedGeminiModel || (isClient ? getGeminiModuleModel() : DEFAULT_GEMINI_MODEL)
+    );
+  const openRouterModel =
+    openRouterModelOverride ??
+    (storedOpenRouterModel ||
+      (isClient ? getOpenRouterModuleModel() : DEFAULT_OPENROUTER_MODEL));
 
   // File & Subtitles
   const [file, setFile] = useState<File | null>(null);
@@ -184,12 +271,17 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
   const [currentPlayingSubtitleId, setCurrentPlayingSubtitleId] = useState<number | null>(null);
 
   // Settings
-  const [targetLanguage, setTargetLanguageState] = useState<string>(
-    () => readStorage(STORAGE_KEYS.targetLanguage) || "Vietnamese"
+  const [targetLanguageOverride, setTargetLanguageOverride] = useState<string | null>(null);
+  const [customPromptOverride, setCustomPromptOverride] = useState<string | null>(null);
+
+  const defaultTargetLanguage = useMemo(
+    () => getDefaultTargetLanguage(locale, isClient),
+    [isClient, locale]
   );
-  const [customPrompt, setCustomPrompt] = useState<string>(
-    () => readStorage(STORAGE_KEYS.customPrompt) || ""
-  );
+
+  const targetLanguage =
+    targetLanguageOverride ?? storedTargetLanguage ?? defaultTargetLanguage;
+  const customPrompt = customPromptOverride ?? storedCustomPrompt ?? "";
 
   // Translation runtime state
   const [engineStatus, setEngineStatus] = useState<BatchEngineStatus>("idle");
@@ -202,12 +294,19 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
 
   const translatorRef = useRef<BatchTranslator | null>(null);
   const subtitlesRef = useRef<SubtitleItem[]>(subtitles);
+  const geminiModelRef = useRef(geminiModel);
+  const openRouterModelRef = useRef(openRouterModel);
 
   useEffect(() => {
     subtitlesRef.current = subtitles;
   }, [subtitles]);
 
-  // Sync initial keys/models to API modules without mutating React state in effect
+  useEffect(() => {
+    geminiModelRef.current = geminiModel;
+    openRouterModelRef.current = openRouterModel;
+  }, [geminiModel, openRouterModel]);
+
+  // Sync keys/models to API modules without mutating React state in effect
   useEffect(() => {
     if (geminiApiKey) setGeminiModuleKey(geminiApiKey);
     if (openRouterApiKey) setOpenRouterModuleKey(openRouterApiKey);
@@ -215,13 +314,13 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     if (openRouterModel) setOpenRouterModuleModel(openRouterModel);
   }, [geminiApiKey, openRouterApiKey, geminiModel, openRouterModel]);
 
-  // Persist custom prompt with debounce
+  // Persist custom prompt with debounce when user edits it
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (customPromptOverride === null || typeof window === "undefined") return;
     const timer = setTimeout(() => {
       try {
-        if (customPrompt.trim()) {
-          localStorage.setItem(STORAGE_KEYS.customPrompt, customPrompt);
+        if (customPromptOverride.trim()) {
+          localStorage.setItem(STORAGE_KEYS.customPrompt, customPromptOverride);
         } else {
           localStorage.removeItem(STORAGE_KEYS.customPrompt);
         }
@@ -230,7 +329,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
       }
     }, 600);
     return () => clearTimeout(timer);
-  }, [customPrompt]);
+  }, [customPromptOverride]);
 
   // Fetch OpenRouter models when OpenRouter is selected
   useEffect(() => {
@@ -291,7 +390,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
         const nextModel = provider === "gemini" ? geminiModel : openRouterModel;
         trackProviderSwitch(aiProvider, provider, prevModel, nextModel);
       }
-      setAiProviderState(provider);
+      setAiProviderOverride(provider);
       setValidationError(null);
       setNeedsProviderSetup(false);
       if (typeof window !== "undefined") {
@@ -309,10 +408,10 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     (key: string) => {
       const trimmed = key.trim();
       if (aiProvider === "gemini") {
-        setGeminiApiKey(trimmed);
+        setGeminiKeyOverride(trimmed);
         setGeminiModuleKey(trimmed);
       } else {
-        setOpenRouterApiKey(trimmed);
+        setOpenRouterKeyOverride(trimmed);
         setOpenRouterModuleKey(trimmed);
       }
 
@@ -326,31 +425,39 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
 
   const handleModelChange = useCallback(
     (modelId: string) => {
+      const trimmed = modelId.trim();
+      if (!trimmed) return;
+
       if (aiProvider === "gemini") {
-        if (geminiModel !== modelId) {
-          trackModelSelection("gemini", geminiModel, modelId, getModelTier(modelId, "gemini"));
+        const nextModel = normalizeGeminiModelId(trimmed);
+        const prevModel = geminiModelRef.current;
+        if (prevModel && prevModel !== nextModel) {
+          trackModelSelection("gemini", prevModel, nextModel, getModelTier(nextModel, "gemini"));
         }
-        setGeminiModel(modelId);
-        setGeminiModuleModel(modelId);
+        geminiModelRef.current = nextModel;
+        setGeminiModelOverride(nextModel);
+        setGeminiModuleModel(nextModel);
       } else {
-        if (openRouterModel !== modelId) {
-          const found = openRouterModels.find((m) => m.id === modelId);
+        const prevModel = openRouterModelRef.current;
+        if (prevModel && prevModel !== trimmed) {
+          const found = openRouterModels.find((m) => m.id === trimmed);
           trackModelSelection(
             "openrouter",
-            openRouterModel,
-            modelId,
-            getOpenRouterModelType(modelId, found?.pricing)
+            prevModel,
+            trimmed,
+            getOpenRouterModelType(trimmed, found?.pricing)
           );
         }
-        setOpenRouterModel(modelId);
-        setOpenRouterModuleModel(modelId);
+        openRouterModelRef.current = trimmed;
+        setOpenRouterModelOverride(trimmed);
+        setOpenRouterModuleModel(trimmed);
       }
     },
-    [aiProvider, geminiModel, openRouterModel, openRouterModels]
+    [aiProvider, openRouterModels]
   );
 
   const setTargetLanguage = useCallback((lang: string) => {
-    setTargetLanguageState(lang);
+    setTargetLanguageOverride(lang);
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem(STORAGE_KEYS.targetLanguage, lang);
@@ -360,8 +467,12 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     }
   }, []);
 
+  const setCustomPrompt = useCallback((prompt: string) => {
+    setCustomPromptOverride(prompt);
+  }, []);
+
   const resetCustomPrompt = useCallback(() => {
-    setCustomPrompt("");
+    setCustomPromptOverride("");
     if (typeof window !== "undefined") {
       try {
         localStorage.removeItem(STORAGE_KEYS.customPrompt);
@@ -378,12 +489,16 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
         const format = detectSubtitleFormat(content, selectedFile.name);
         if (!format) {
           setValidationError(t("fileUpload.invalidFormat"));
+          trackTranslationBlocked("invalid_file");
+          trackError("file_validation", "invalid_format", { file_name: selectedFile.name });
           return false;
         }
 
         const parsed = parseSubtitle(content, format);
         if (!parsed || parsed.length === 0) {
           setValidationError(t("fileUpload.invalidFormat"));
+          trackTranslationBlocked("invalid_file");
+          trackError("file_validation", "empty_or_invalid_subtitles", { format });
           return false;
         }
 
@@ -427,6 +542,17 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     },
     [t]
   );
+
+  const loadSampleSubtitles = useCallback(async (): Promise<boolean> => {
+    const sampleFile = new File([SAMPLE_SRT_CONTENT], SAMPLE_SRT_FILENAME, {
+      type: "application/x-subrip",
+    });
+    const loaded = await processFile(sampleFile);
+    if (loaded) {
+      trackSampleLoaded(SAMPLE_SRT_FILENAME);
+    }
+    return loaded;
+  }, [processFile]);
 
   const clearFile = useCallback(() => {
     translatorRef.current?.abort();
@@ -476,12 +602,14 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
   const startTranslation = useCallback(async (): Promise<boolean> => {
     if (subtitlesRef.current.length === 0) {
       setValidationError(t("errors.fileRequired"));
+      trackTranslationBlocked("no_file");
       return false;
     }
 
     if (!activeApiKey.trim()) {
       setNeedsProviderSetup(true);
       setValidationError(t("workflow.connectProviderPrompt"));
+      trackTranslationBlocked("no_api_key");
       return false;
     }
 
@@ -528,7 +656,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
       activeModel,
       modelTier
     );
-    trackTranslation("auto", targetLanguage, preparedSubtitles.length, activeModel);
+    const startedAt = Date.now();
 
     const translator = new BatchTranslator(
       {
@@ -571,10 +699,47 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
             setFailedBatches(translatorRef.current.getFailedBatches());
           }
         },
-        onComplete: ({ items, failedBatches: finalFailedBatches }) => {
+        onComplete: ({ items, failedBatches: finalFailedBatches, aborted }) => {
           subtitlesRef.current = items;
           setSubtitles(items);
           setFailedBatches(finalFailedBatches);
+
+          const durationMs = Math.max(0, Date.now() - startedAt);
+          const translatedCount = items.filter((item) => item.status === "translated").length;
+          const failedCount = items.filter((item) => item.status === "error").length;
+
+          if (aborted) {
+            const uncompleted = Math.max(0, items.length - translatedCount);
+            trackTranslationFailed("aborted", activeModel, uncompleted);
+            return;
+          }
+
+          if (finalFailedBatches.length > 0 || failedCount > 0) {
+            const reason =
+              finalFailedBatches[0]?.error ||
+              items.find((item) => item.error)?.error ||
+              "batch_translation_failed";
+            trackTranslationFailed(reason, activeModel, failedCount || finalFailedBatches.length);
+            trackError("translation_failed", reason, {
+              provider: aiProvider,
+              model: activeModel,
+              failed_count: failedCount,
+              failed_batches: finalFailedBatches.length,
+              target_language: targetLanguage,
+            });
+            return;
+          }
+
+          if (translatedCount > 0) {
+            trackTranslation("auto", targetLanguage, translatedCount, activeModel);
+            trackTranslationCompleted(
+              "auto",
+              targetLanguage,
+              translatedCount,
+              activeModel,
+              durationMs
+            );
+          }
         },
       }
     );
@@ -591,9 +756,11 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     } catch (error) {
       const message = error instanceof Error ? error.message : t("apiError.unknownError");
       setTranslationError(message);
+      trackTranslationFailed(message, activeModel, preparedSubtitles.length);
       trackError("translation_process", message, {
         provider: aiProvider,
         model: activeModel,
+        targetLanguage,
       });
       return false;
     }
@@ -637,6 +804,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
       if (!activeApiKey.trim()) {
         setNeedsProviderSetup(true);
         setValidationError(t("workflow.connectProviderPrompt"));
+        trackTranslationBlocked("no_api_key");
         return;
       }
 
@@ -646,9 +814,9 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
           model: activeModel,
           apiKey: activeApiKey,
         });
+        trackRetryBatch(batchIndex);
         await translatorRef.current.retryBatch(batchIndex);
         setFailedBatches(translatorRef.current.getFailedBatches());
-        trackEventOrLogRetry(batchIndex);
       }
     },
     [activeApiKey, activeModel, aiProvider, t]
@@ -658,6 +826,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     if (!activeApiKey.trim()) {
       setNeedsProviderSetup(true);
       setValidationError(t("workflow.connectProviderPrompt"));
+      trackTranslationBlocked("no_api_key");
       return;
     }
     if (translatorRef.current) {
@@ -666,6 +835,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
         model: activeModel,
         apiKey: activeApiKey,
       });
+      trackCtaClick("batch_error", "retry_all");
       await translatorRef.current.retryAllFailedBatches();
       setFailedBatches(translatorRef.current.getFailedBatches());
     }
@@ -836,6 +1006,46 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     [fileName, subtitleFormat, targetLanguage]
   );
 
+  const copyExportToClipboard = useCallback(
+    async (format: SubtitleFormat | "original", bilingual: boolean = false): Promise<boolean> => {
+      const currentItems = subtitlesRef.current;
+      if (currentItems.length === 0) return false;
+
+      const resolvedFormat: SubtitleFormat = format === "original" ? subtitleFormat : format;
+      const content = buildExportContent(currentItems, resolvedFormat, bilingual);
+
+      try {
+        if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(content);
+        } else if (typeof document !== "undefined") {
+          const textarea = document.createElement("textarea");
+          textarea.value = content;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          if (!copied) return false;
+        } else {
+          return false;
+        }
+
+        trackExport(`${resolvedFormat}_clipboard`, currentItems.length, targetLanguage, bilingual);
+        return true;
+      } catch (error) {
+        console.error("Failed to copy subtitles to clipboard:", error);
+        trackError("clipboard_export", error instanceof Error ? error.message : String(error), {
+          format: resolvedFormat,
+          bilingual,
+        });
+        return false;
+      }
+    },
+    [subtitleFormat, targetLanguage]
+  );
+
   const translating = engineStatus === "running" || engineStatus === "paused";
   const isPaused = engineStatus === "paused";
 
@@ -862,6 +1072,7 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     currentPlayingSubtitleId,
     setCurrentPlayingSubtitleId,
     processFile,
+    loadSampleSubtitles,
     clearFile,
 
     targetLanguage,
@@ -895,9 +1106,6 @@ export function useSubtitleTranslation(): UseSubtitleTranslationResult {
     updateSubtitleTranslation,
     suggestTranslation,
     exportFile,
+    copyExportToClipboard,
   };
-}
-
-function trackEventOrLogRetry(batchIndex: number) {
-  trackEvent("retry_batch", { batchIndex });
 }

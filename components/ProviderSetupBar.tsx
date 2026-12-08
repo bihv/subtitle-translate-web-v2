@@ -5,6 +5,7 @@ import {
   AlertCircle,
   ChevronUp,
   Columns2,
+  ExternalLink,
   Eye,
   EyeOff,
   KeyRound,
@@ -14,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import AIProviderSelector from "@/components/AIProviderSelector";
 import ApiKeyInput from "@/components/ApiKeyInput";
+import { trackCtaClick } from "@/lib/analytics";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import type { AIProvider } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -60,6 +62,14 @@ export default function ProviderSetupBar({
   const statusText = hasActiveApiKey
     ? t("workflow.readyStatus")
     : t("workflow.notConfiguredStatus");
+  const docsUrl =
+    aiProvider === "gemini"
+      ? "https://aistudio.google.com/app/apikey"
+      : "https://openrouter.ai/keys";
+  const freeKeyHint =
+    aiProvider === "gemini"
+      ? t("workflow.freeKeyHintGemini")
+      : t("workflow.freeKeyHintOpenRouter");
 
   const viewToggleButtons = (
     <>
@@ -165,12 +175,30 @@ export default function ProviderSetupBar({
             <div className="flex flex-wrap items-center gap-2">
               {viewToggleButtons}
 
+              {!hasActiveApiKey && (
+                <a
+                  href={docsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCtaClick("provider_setup_collapsed", `get_key_${aiProvider}`)
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
+                >
+                  <span>{t("workflow.getFreeKey")}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+
               <Button
                 type="button"
                 variant={hasActiveApiKey ? "outline" : "default"}
                 size="sm"
                 disabled={disabled}
-                onClick={() => onExpandedChange(true)}
+                onClick={() => {
+                  trackCtaClick("provider_setup_collapsed", "configure_provider");
+                  onExpandedChange(true);
+                }}
                 aria-expanded={false}
                 className="h-8 rounded-lg px-3 cursor-pointer"
               >
@@ -216,6 +244,24 @@ export default function ProviderSetupBar({
           </div>
 
           {connectPromptBanner}
+
+          {!hasActiveApiKey && !showConnectPrompt && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/20 bg-primary/[0.04] px-3 py-2 text-xs text-foreground">
+              <span className="text-muted-foreground">{freeKeyHint}</span>
+              <a
+                href={docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackCtaClick("provider_setup_expanded", `get_key_${aiProvider}`)
+                }
+                className="inline-flex items-center gap-1 font-medium text-primary hover:underline shrink-0"
+              >
+                <span>{t("workflow.getFreeKey")}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           {/* Row 2–3: Flat API Key Input + Actions + Compact Footer */}
           <div className="pt-2.5 border-t border-border/60">

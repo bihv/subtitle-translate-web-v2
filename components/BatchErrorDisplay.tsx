@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, RotateCw } from "lucide-react";
+import { AlertTriangle, KeyRound, RotateCw } from "lucide-react";
 import type { FailedBatchInfo } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 
@@ -10,13 +10,77 @@ interface BatchErrorDisplayProps {
   failedBatches: FailedBatchInfo[];
   onRetryBatch: (batchIndex: number) => Promise<void>;
   onRetryAll?: () => Promise<void>;
+  onCheckApiKey?: () => void;
   isProcessing: boolean;
+}
+
+function getBatchErrorGuidance(
+  error: string,
+  t: (key: string) => string
+): { readable: string; hint: string; isAuth: boolean } {
+  const lower = error.toLowerCase();
+  if (
+    error.includes("429") ||
+    lower.includes("rate limit") ||
+    lower.includes("quota") ||
+    lower.includes("resource_exhausted")
+  ) {
+    return {
+      readable: t("apiError.rateLimit"),
+      hint: t("batchErrorDisplay.rateLimitHint"),
+      isAuth: false,
+    };
+  }
+  if (error.includes("403") || lower.includes("forbidden")) {
+    return {
+      readable: t("apiError.forbidden"),
+      hint: t("batchErrorDisplay.authHint"),
+      isAuth: true,
+    };
+  }
+  if (
+    error.includes("401") ||
+    lower.includes("unauthorized") ||
+    lower.includes("invalid api key") ||
+    lower.includes("api key")
+  ) {
+    return {
+      readable: t("apiError.unauthorized"),
+      hint: t("batchErrorDisplay.authHint"),
+      isAuth: true,
+    };
+  }
+  if (
+    error.includes("500") ||
+    error.includes("502") ||
+    error.includes("503") ||
+    lower.includes("server error")
+  ) {
+    return {
+      readable: t("apiError.serverError"),
+      hint: t("batchErrorDisplay.genericHint"),
+      isAuth: false,
+    };
+  }
+  if (lower.includes("network") || lower.includes("failed to fetch")) {
+    return {
+      readable: t("apiError.networkError"),
+      hint: t("batchErrorDisplay.genericHint"),
+      isAuth: false,
+    };
+  }
+  return {
+    readable: error || t("apiError.unknownError"),
+    hint: t("batchErrorDisplay.genericHint"),
+    isAuth: false,
+  };
 }
 
 export default function BatchErrorDisplay({
   failedBatches,
   onRetryBatch,
   onRetryAll,
+  onCheckApiKey,
   isProcessing,
 }: BatchErrorDisplayProps) {
   const { t } = useI18n();
@@ -105,15 +169,17 @@ export default function BatchErrorDisplay({
           const { batchIndex, batchSize, items, error } = batch;
           const firstId = items[0]?.id ?? batchIndex * batchSize + 1;
           const lastId = items[items.length - 1]?.id ?? firstId + Math.max(0, items.length - 1);
-          const errorMessage = error || items[0]?.error || t("apiError.unknownError");
+          const rawError = error || items[0]?.error || t("apiError.unknownError");
+          const guidance = getBatchErrorGuidance(rawError, t);
+          const showRawDetail = rawError && rawError !== guidance.readable;
           const isRetrying = retryingBatches.includes(batchIndex);
 
           return (
             <div
               key={`batch-${batchIndex}`}
-              className="flex items-start justify-between gap-3 rounded-xl border border-rose-500/20 bg-card/90 px-3.5 py-2.5"
+              className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 rounded-xl border border-rose-500/20 bg-card/90 px-3.5 py-2.5"
             >
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-foreground">
                   <span className="font-mono tabular-nums font-semibold">
                     {t("subtitleTable.batch")} #{batchIndex + 1}
@@ -122,31 +188,53 @@ export default function BatchErrorDisplay({
                     #{firstId}–#{lastId} · {items.length || batchSize} {t("subtitleTable.subtitles")}
                   </span>
                 </div>
-                <div className="mt-1 text-xs text-rose-700 dark:text-rose-300 truncate">
-                  {errorMessage}
-                </div>
+                <p className="text-xs font-medium text-rose-700 dark:text-rose-300 break-words leading-relaxed">
+                  {guidance.readable}
+                </p>
+                {showRawDetail && (
+                  <p className="text-[11px] font-mono text-rose-700/80 dark:text-rose-300/80 break-words leading-relaxed">
+                    {rawError}
+                  </p>
+                )}
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  {guidance.hint}
+                </p>
               </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={isRetrying || isProcessing}
-                onClick={() => void handleRetry(batchIndex)}
-                className="h-8 shrink-0 rounded-lg border-rose-500/30 px-2.5 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/15 cursor-pointer"
-              >
-                {isRetrying ? (
-                  <>
-                    <RotateCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                    {t("common.retrying")}
-                  </>
-                ) : (
-                  <>
-                    <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t("batchErrorDisplay.retryBatch")}
-                  </>
+              <div className="flex shrink-0 items-center gap-2 self-start">
+                {guidance.isAuth && onCheckApiKey && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={onCheckApiKey}
+                    className="h-8 shrink-0 rounded-lg border-rose-500/30 px-2.5 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/15 cursor-pointer"
+                  >
+                    <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t("apiError.checkApiKey")}
+                  </Button>
                 )}
-              </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={isRetrying || isProcessing}
+                  onClick={() => void handleRetry(batchIndex)}
+                  className="h-8 shrink-0 rounded-lg border-rose-500/30 px-2.5 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/15 cursor-pointer"
+                >
+                  {isRetrying ? (
+                    <>
+                      <RotateCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      {t("common.retrying")}
+                    </>
+                  ) : (
+                    <>
+                      <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("batchErrorDisplay.retryBatch")}
+                    </>
+                  )}
+                </Button>
+              </div>
             </div>
           );
         })}
