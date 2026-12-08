@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | SubtitleAI",
   },
   description:
-    "Easily translate SRT, VTT, and ASS subtitles into multiple languages using AI (Gemini, OpenRouter). Free, fast, and accurate subtitle translation tool.",
+    "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter). Free, fast, and 100% browser-based subtitle translation tool.",
   keywords: [
     "subtitle translator",
     "ai subtitle",
@@ -51,11 +51,14 @@ export const metadata: Metadata = {
   authors: [{ name: "SubtitleAI Team" }],
   creator: "SubtitleAI Team",
   manifest: "/manifest.json",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "SubtitleAI - Free AI Subtitle Translator",
     description:
-      "Easily translate SRT, VTT, and ASS subtitles into multiple languages with AI. Perfect for movies, educational videos, and more.",
-    url: "https://translate.io.vn/",
+      "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter). Free, fast, and 100% browser-based.",
+    url: "/",
     siteName: "SubtitleAI",
     images: [
       {
@@ -72,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SubtitleAI - Free AI Subtitle Translator",
     description:
-      "Easily translate SRT, VTT, and ASS subtitles into multiple languages with AI.",
+      "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter).",
     images: ["/og-image.jpg"],
   },
   icons: {
