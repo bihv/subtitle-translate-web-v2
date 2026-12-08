@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Cookie, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/I18nContext";
-import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import {
   closeAnalyticsConsentBanner,
   getAnalyticsBannerForceOpen,
@@ -100,7 +99,7 @@ export function AnalyticsConsentBanner() {
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setAnalyticsConsent("denied", GA_MEASUREMENT_ID)}
+              onClick={() => setAnalyticsConsent("denied")}
               className="h-8 rounded-lg cursor-pointer"
             >
               {t("consent.decline")}
@@ -108,7 +107,7 @@ export function AnalyticsConsentBanner() {
             <Button
               type="button"
               size="sm"
-              onClick={() => setAnalyticsConsent("granted", GA_MEASUREMENT_ID)}
+              onClick={() => setAnalyticsConsent("granted")}
               className="h-8 rounded-lg cursor-pointer"
             >
               {t("consent.accept")}

@@ -1,13 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
-import ReactGA from 'react-ga4';
-import {
-  getAnalyticsConsent,
-  hasAnalyticsConsent,
-  subscribeAnalyticsConsent,
-  type AnalyticsConsentStatus,
-} from './consent';
 import { getModelTier } from './models';
 import type { AIProvider, ModelTier } from './types';
 
@@ -20,33 +12,10 @@ declare global {
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-P374H6F49M';
 
-let isGAInitialized = false;
-
-/**
- * Initialize Google Analytics (idempotent)
- */
-export function initGA(): void {
-  try {
-    if (typeof window === 'undefined' || isGAInitialized || !hasAnalyticsConsent()) return;
-    ReactGA.initialize(GA_MEASUREMENT_ID);
-    isGAInitialized = true;
-  } catch (error) {
-    console.error('Error initializing Google Analytics:', error);
-  }
-}
-
 export function trackEvent(eventName: string, properties?: Record<string, unknown>): void {
   try {
-    if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, properties || {});
-    } else if (isGAInitialized) {
-      ReactGA.event({
-        category: 'User Interaction',
-        action: eventName,
-        ...(properties || {}),
-      });
-    }
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    window.gtag('event', eventName, properties || {});
   } catch (error) {
     console.error('Error tracking event:', error);
   }
@@ -57,78 +26,19 @@ export function trackError(
   description: string,
   context?: Record<string, unknown>
 ): void {
-  try {
-    if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'error', {
-        error_category: category,
-        error_description: description,
-        ...(context || {}),
-      });
-    } else if (isGAInitialized) {
-      ReactGA.event({
-        category: 'Error',
-        action: category,
-        label: description,
-        ...(context || {}),
-      });
-    }
-  } catch (error) {
-    console.error('Error tracking error event:', error);
-  }
+  trackEvent('error', {
+    error_category: category,
+    error_description: description,
+    ...(context || {}),
+  });
 }
 
-const getServerConsentSnapshot = (): AnalyticsConsentStatus => 'unset';
-
 /**
- * StrictMode-safe, consent-gated session tracking hook.
- * Only initializes GA and emits session events after the user grants analytics consent.
+ * @deprecated Page views and sessions are managed automatically by gtag.js in GoogleAnalytics.
+ * Retained as a no-op for existing page callers.
  */
 export function useSessionTracking(): void {
-  const consent = useSyncExternalStore(
-    subscribeAnalyticsConsent,
-    getAnalyticsConsent,
-    getServerConsentSnapshot
-  );
-  const startedRef = useRef(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || consent !== 'granted') return;
-
-    initGA();
-
-    if (!startedRef.current) {
-      startedRef.current = true;
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'page_view', {
-          page_path: window.location.pathname,
-        });
-      } else if (isGAInitialized) {
-        ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
-      }
-      trackEvent('session_start');
-    }
-
-    const startTime = Date.now();
-    let hasEnded = false;
-
-    const emitSessionEnd = (fromUnmount: boolean) => {
-      if (hasEnded || !hasAnalyticsConsent()) return;
-      const durationSeconds = Math.floor((Date.now() - startTime) / 1000);
-      // Ignore synthetic React StrictMode dev unmount immediately after mount
-      if (fromUnmount && durationSeconds < 1) return;
-      hasEnded = true;
-      trackEvent('session_end', { duration: durationSeconds });
-    };
-
-    const handleBeforeUnload = () => emitSessionEnd(false);
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      emitSessionEnd(true);
-    };
-  }, [consent]);
+  // Handled by GoogleAnalytics via gtag('config') and usePathname()
 }
 
 export function trackFileUpload(fileFormat: string, fileSize: number): void {
@@ -152,6 +62,61 @@ export function trackTranslation(
   });
 }
 
+export function trackTranslationCompleted(
+  sourceLanguage: string,
+  targetLanguage: string,
+  subtitleCount: number,
+  model: string,
+  durationMs: number
+): void {
+  trackEvent('translation_completed', {
+    source: sourceLanguage,
+    target: targetLanguage,
+    count: subtitleCount,
+    model,
+    duration_ms: durationMs,
+  });
+}
+
+export function trackTranslationFailed(
+  reason: string,
+  model: string,
+  failedCount: number
+): void {
+  trackEvent('translation_failed', {
+    reason,
+    model,
+    failed_count: failedCount,
+  });
+}
+
+export function trackTranslationBlocked(
+  reason: 'no_file' | 'no_api_key' | 'invalid_file'
+): void {
+  trackEvent('translation_blocked', {
+    reason,
+  });
+}
+
+export function trackSampleLoaded(sampleName: string): void {
+  trackEvent('sample_loaded', {
+    sample_name: sampleName,
+  });
+}
+
+export function trackApiKeySaved(provider: string): void {
+  trackEvent('api_key_saved', {
+    provider,
+  });
+}
+
+export function trackCtaClick(location: string, label: string): void {
+  trackEvent('cta_click', {
+    location,
+    label,
+  });
+}
+
 export function trackTranslateButtonClick(
   sourceLanguage: string,
   targetLanguage: string,
@@ -168,7 +133,6 @@ export function trackTranslateButtonClick(
     model,
     model_type: modelType || getModelTier(model, aiProvider),
     provider_model: `${aiProvider}:${model}`,
-    timestamp: new Date().toISOString(),
   });
 }
 
@@ -184,7 +148,6 @@ export function trackModelSelection(
     new_model: newModel,
     model_type: modelType || getModelTier(newModel, aiProvider),
     provider_model: `${aiProvider}:${newModel}`,
-    timestamp: new Date().toISOString(),
   });
 }
 
@@ -201,7 +164,6 @@ export function trackProviderSwitch(
     new_model: newModel,
     previous_provider_model: `${previousProvider}:${previousModel}`,
     new_provider_model: `${newProvider}:${newModel}`,
-    timestamp: new Date().toISOString(),
   });
 }
 
@@ -216,6 +178,19 @@ export function trackExport(
     count: subtitleCount,
     language: targetLanguage,
     bilingual: isBilingual,
+  });
+}
+
+export function trackRetryBatch(batchIndex: number): void {
+  trackEvent('retry_batch', {
+    batchIndex,
+  });
+}
+
+export function trackLanguageChange(from: string, to: string): void {
+  trackEvent('language_change', {
+    from,
+    to,
   });
 }
 

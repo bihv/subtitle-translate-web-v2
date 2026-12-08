@@ -74,8 +74,10 @@ function clearGoogleAnalyticsCookies(): void {
 
 export function setAnalyticsConsent(
   status: Exclude<AnalyticsConsentStatus, "unset">,
-  gaMeasurementId?: string
+  _gaMeasurementId?: string
 ): void {
+  void _gaMeasurementId;
+
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, status);
@@ -83,9 +85,10 @@ export function setAnalyticsConsent(
       // Ignore restricted storage errors
     }
 
-    if (gaMeasurementId) {
-      (window as unknown as Record<string, unknown>)[`ga-disable-${gaMeasurementId}`] =
-        status === "denied";
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: status,
+      });
     }
 
     if (status === "denied") {
@@ -109,6 +112,15 @@ export function subscribeAnalyticsConsent(listener: () => void): () => void {
 
   const handleStorage = (event: StorageEvent) => {
     if (event.key === ANALYTICS_CONSENT_STORAGE_KEY || event.key === null) {
+      const nextConsent = getAnalyticsConsent();
+      if (
+        (nextConsent === "granted" || nextConsent === "denied") &&
+        typeof window.gtag === "function"
+      ) {
+        window.gtag("consent", "update", {
+          analytics_storage: nextConsent,
+        });
+      }
       notifyConsentListeners();
     }
   };
