@@ -1,56 +1,97 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle, RotateCw } from "lucide-react";
+import { AlertTriangle, KeyRound, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 interface ApiErrorDisplayProps {
   error: string;
   retryAction?: () => void;
+  onCheckApiKey?: () => void;
 }
 
-export default function ApiErrorDisplay({ 
-  error, 
-  retryAction 
+export default function ApiErrorDisplay({
+  error,
+  retryAction,
+  onCheckApiKey,
 }: ApiErrorDisplayProps) {
-  // Format common API error messages to be more user-friendly
-  const getReadableErrorMessage = (error: string) => {
-    if (error.includes("429")) {
-      return "Rate limit exceeded. Please wait a moment before trying again.";
+  const { t } = useI18n();
+
+  const lower = error.toLowerCase();
+  const isAuthError =
+    error.includes("401") ||
+    error.includes("403") ||
+    lower.includes("unauthorized") ||
+    lower.includes("forbidden") ||
+    lower.includes("api key");
+
+  const getReadableErrorMessage = (): string => {
+    if (error.includes("429") || lower.includes("rate limit")) {
+      return t("apiError.rateLimit");
     }
-    if (error.includes("403")) {
-      return "API access forbidden. Please check your API key.";
+    if (error.includes("403") || lower.includes("forbidden")) {
+      return t("apiError.forbidden");
     }
-    if (error.includes("401")) {
-      return "Unauthorized API access. Your API key might be invalid.";
+    if (error.includes("401") || lower.includes("unauthorized") || lower.includes("invalid api key")) {
+      return t("apiError.unauthorized");
     }
-    if (error.includes("500")) {
-      return "Server error from Gemini API. Please try again later.";
+    if (
+      error.includes("500") ||
+      error.includes("502") ||
+      error.includes("503") ||
+      lower.includes("server error")
+    ) {
+      return t("apiError.serverError");
     }
-    
-    return error;
+    if (lower.includes("network") || lower.includes("failed to fetch")) {
+      return t("apiError.networkError");
+    }
+    return error || t("apiError.unknownError");
   };
 
-  const readableError = getReadableErrorMessage(error);
-
   return (
-    <div className="p-2 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded flex items-start gap-2 text-sm">
-      <AlertTriangle className="text-rose-500 dark:text-rose-400 h-4 w-4 mt-0.5 flex-shrink-0" />
-      <div className="flex-1">
-        <p className="text-rose-700 dark:text-rose-300 text-xs font-medium">Translation Error</p>
-        <p className="text-rose-600 dark:text-rose-400 text-xs mt-0.5">{readableError}</p>
-        {retryAction && (
-          <Button 
-            size="sm"
-            variant="ghost"
-            onClick={retryAction}
-            className="mt-1 h-7 px-2 py-1 text-xs text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center gap-1"
-          >
-            <RotateCw className="h-3 w-3" />
-            Retry
-          </Button>
+    <div className="rounded-xl border border-rose-500/30 bg-rose-500/[0.07] dark:bg-rose-950/35 p-3 text-sm flex items-start gap-2.5">
+      <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-rose-500/30 bg-rose-500/15 text-rose-600 dark:text-rose-300">
+        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-xs font-semibold text-rose-800 dark:text-rose-200">
+          {t("apiError.title")}
+        </p>
+        <p className="mt-0.5 text-xs text-rose-700 dark:text-rose-300 break-words leading-relaxed">
+          {getReadableErrorMessage()}
+        </p>
+
+        {(retryAction || (isAuthError && onCheckApiKey)) && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {retryAction && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={retryAction}
+                className="h-7 rounded-lg border-rose-500/35 bg-background/80 px-2.5 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/15 cursor-pointer"
+              >
+                <RotateCw className="h-3 w-3" aria-hidden="true" />
+                {t("apiError.retry")}
+              </Button>
+            )}
+            {isAuthError && onCheckApiKey && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onCheckApiKey}
+                className="h-7 rounded-lg border-rose-500/35 bg-background/80 px-2.5 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/15 cursor-pointer"
+              >
+                <KeyRound className="h-3 w-3" aria-hidden="true" />
+                {t("apiError.checkApiKey")}
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </div>
   );
-} 
+}

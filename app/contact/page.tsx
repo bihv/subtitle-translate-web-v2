@@ -1,136 +1,118 @@
 "use client";
 
-import { useI18n } from '@/lib/i18n/I18nContext';
-import Link from 'next/link';
-import { ArrowLeft, Github, Mail, Facebook, ExternalLink } from 'lucide-react';
+import { useI18n } from "@/lib/i18n/I18nContext";
+import { ArrowUpRight, Facebook, Github, Mail } from "lucide-react";
 
 export default function ContactPage() {
-    const { t } = useI18n();
+  const { t } = useI18n();
 
-    const contactMethods = [
-        {
-            icon: Github,
-            title: t('contact.githubTitle'),
-            description: t('contact.githubDescription'),
-            link: t('contact.githubUrl'),
-            action: t('contact.viewOnGithub'),
-            gradient: 'from-gray-700 to-gray-900',
-            hoverGradient: 'hover:from-gray-600 hover:to-gray-800',
-        },
-        {
-            icon: Mail,
-            title: t('contact.emailTitle'),
-            description: t('contact.emailDescription'),
-            link: `mailto:${t('contact.emailAddress')}`,
-            action: t('contact.sendEmail'),
-            gradient: 'from-red-500 to-pink-500',
-            hoverGradient: 'hover:from-red-400 hover:to-pink-400',
-        },
-        {
-            icon: Facebook,
-            title: t('contact.facebookTitle'),
-            description: t('contact.facebookDescription'),
-            link: t('contact.facebookUrl'),
-            action: t('contact.visitPage'),
-            gradient: 'from-blue-600 to-blue-800',
-            hoverGradient: 'hover:from-blue-500 hover:to-blue-700',
-        },
-    ];
+  const contactMethods = [
+    {
+      icon: Github,
+      title: t("contact.githubTitle"),
+      description: t("contact.githubDescription"),
+      href: t("contact.githubUrl"),
+      action: t("contact.viewOnGithub"),
+      external: true,
+      detail: "github.com/bihv/subtitle-translate-web-v2",
+      primary: false,
+    },
+    {
+      icon: Mail,
+      title: t("contact.emailTitle"),
+      description: t("contact.emailDescription"),
+      href: `mailto:${t("contact.emailAddress")}`,
+      action: t("contact.sendEmail"),
+      external: false,
+      detail: t("contact.emailAddress"),
+      primary: true,
+    },
+    {
+      icon: Facebook,
+      title: t("contact.facebookTitle"),
+      description: t("contact.facebookDescription"),
+      href: t("contact.facebookUrl"),
+      action: t("contact.visitPage"),
+      external: true,
+      detail: "facebook.com",
+      primary: false,
+    },
+  ];
 
-    return (
-        <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-            {/* Header */}
-            <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
-                <div className="container max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
-                    <Link
-                        href="/"
-                        className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
-                    >
-                        <ArrowLeft className="h-4 w-4" />
-                        {t('contact.backToApp')}
-                    </Link>
-                </div>
-            </header>
+  return (
+    <div className="container max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-12">
+      <div className="border-b border-border pb-6 mb-8">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          {t("contact.title")}
+        </h1>
+        <p className="text-sm sm:text-base text-muted-foreground mt-1.5 max-w-2xl">
+          {t("contact.heroDescription")}
+        </p>
+      </div>
 
-            {/* Main Content */}
-            <main className="container max-w-5xl mx-auto px-4 py-12 md:py-16">
-                {/* Hero Section */}
-                <div className="text-center mb-16 space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent leading-relaxed">
-                        {t('contact.title')}
-                    </h1>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                        {t('contact.subtitle')}
+      <section className="mb-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {contactMethods.map((method) => {
+            const Icon = method.icon;
+            return (
+              <div
+                key={method.title}
+                className="min-w-0 flex flex-col rounded-xl bg-card border border-border p-5 transition-colors duration-150 hover:border-foreground/20"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <span
+                    className={
+                      method.primary
+                        ? "inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0"
+                        : "inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted text-foreground border border-border shrink-0"
+                    }
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-base font-semibold text-foreground leading-tight">
+                      {method.title}
+                    </h2>
+                    <p className="font-mono text-xs text-muted-foreground truncate mt-0.5">
+                      {method.detail}
                     </p>
+                  </div>
                 </div>
 
-                {/* Hero Description */}
-                <div className="mb-16">
-                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/5 via-purple-500/5 to-pink-500/5 backdrop-blur-sm border border-border/50 p-8 md:p-10">
-                        <div className="absolute inset-0 bg-grid-white/5 [mask-image:radial-gradient(white,transparent_85%)]"></div>
-                        <div className="relative z-10 text-center">
-                            <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                                {t('contact.heroTitle')}
-                            </h2>
-                            <p className="text-muted-foreground leading-loose max-w-2xl mx-auto">
-                                {t('contact.heroDescription')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
+                  {method.description}
+                </p>
 
-                {/* Contact Methods */}
-                <div className="mb-16">
-                    <h3 className="text-2xl font-bold text-center mb-8">
-                        {t('contact.getInTouch')}
-                    </h3>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {contactMethods.map((method, idx) => (
-                            <div
-                                key={idx}
-                                className="group relative overflow-hidden rounded-xl bg-card border border-border p-6 transition-all duration-300 hover:shadow-xl hover:scale-105 flex flex-col items-center text-center"
-                            >
-                                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-lg bg-gradient-to-br ${method.gradient} mb-4 shadow-lg transition-all duration-300 ${method.hoverGradient}`}>
-                                    <method.icon className="h-8 w-8 text-white" />
-                                </div>
-                                <h4 className="text-xl font-semibold mb-2">{method.title}</h4>
-                                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                                    {method.description}
-                                </p>
-                                <Link
-                                    href={method.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r ${method.gradient} text-white font-medium transition-all duration-200 hover:scale-105 shadow-md ${method.hoverGradient}`}
-                                >
-                                    {method.action}
-                                    <ExternalLink className="h-4 w-4" />
-                                </Link>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Additional Info */}
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-blue-500/20 p-8 md:p-10">
-                    <div className="absolute inset-0 bg-grid-white/5 [mask-image:radial-gradient(white,transparent_85%)]"></div>
-                    <div className="relative z-10 text-center">
-                        <h3 className="text-xl md:text-2xl font-bold mb-4">
-                            {t('contact.feedbackTitle')}
-                        </h3>
-                        <p className="text-muted-foreground leading-loose max-w-2xl mx-auto">
-                            {t('contact.feedbackDescription')}
-                        </p>
-                    </div>
-                </div>
-            </main>
-
-            {/* Footer */}
-            <footer className="border-t border-border mt-16 py-8">
-                <div className="container max-w-5xl mx-auto px-4 text-center text-sm text-muted-foreground">
-                    <p>Made with ❤️ for the community</p>
-                </div>
-            </footer>
+                <a
+                  href={method.href}
+                  {...(method.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className={
+                    method.primary
+                      ? "inline-flex items-center justify-center gap-1.5 w-full h-9 px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+                      : "inline-flex items-center justify-center gap-1.5 w-full h-9 px-3 rounded-lg bg-background text-foreground border border-border hover:bg-accent hover:text-accent-foreground text-sm font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+                  }
+                >
+                  <span>{method.action}</span>
+                  {method.external && (
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  )}
+                </a>
+              </div>
+            );
+          })}
         </div>
-    );
+      </section>
+
+      <div className="rounded-xl bg-card border border-border p-5">
+        <h2 className="font-display text-base font-semibold text-foreground mb-1">
+          {t("contact.feedbackTitle")}
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {t("contact.feedbackDescription")}
+        </p>
+      </div>
+    </div>
+  );
 }

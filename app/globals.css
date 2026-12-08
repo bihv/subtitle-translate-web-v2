@@ -6,8 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,260 +42,187 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 6px);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.5rem;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #0284c7;
+  --chart-3: #16a34a;
+  --chart-4: #d97706;
+  --chart-5: #dc2626;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #2563eb;
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: #0b0c0e;
+  --foreground: #f4f4f5;
+  --card: #121316;
+  --card-foreground: #f4f4f5;
+  --popover: #16181c;
+  --popover-foreground: #f4f4f5;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1e22;
+  --secondary-foreground: #f4f4f5;
+  --muted: #181a1e;
+  --muted-foreground: #a1a1aa;
+  --accent: #1e2025;
+  --accent-foreground: #f4f4f5;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #38bdf8;
+  --chart-3: #22c55e;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+  --sidebar: #101114;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c1e22;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: #3b82f6;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
-  
-  html {
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-  
+
   body {
-    @apply bg-background text-foreground;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-  
-  /* Smooth transitions for theme changes */
-  *,
-  *::before,
-  *::after {
-    transition: 
-      background-color 0.3s ease,
-      border-color 0.3s ease,
-      color 0.3s ease,
-      fill 0.3s ease,
-      stroke 0.3s ease,
-      box-shadow 0.3s ease;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-/* Tailwind CSS */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Custom scrollbar styles */
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
   .custom-scrollbar {
-    @apply overflow-y-auto pr-2;
+    overflow-y: auto;
+    padding-right: 0.5rem;
   }
-  
+
   .custom-scrollbar::-webkit-scrollbar {
-    @apply w-1.5;
+    width: 0.375rem;
+    height: 0.375rem;
   }
-  
+
   .custom-scrollbar::-webkit-scrollbar-track {
-    background-color: hsl(var(--muted));
-    border-radius: 9999px;
+    background-color: transparent;
   }
-  
+
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--muted-foreground) / 0.5);
+    background-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
     border-radius: 9999px;
-    transition: background-color 0.2s ease;
+    transition: background-color 150ms ease;
   }
-  
+
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--muted-foreground) / 0.7);
+    background-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
   }
-}
-
-/* Custom styles for guide page */
-.guide-sidebar {
-  width: 100%;
-  background-color: hsl(var(--card));
-  border-radius: 0.625rem;
-  padding: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  height: 100%;
-  overflow-y: auto;
-  border: 1px solid hsl(var(--border));
-}
-
-.guide-sidebar-content {
-  width: 100%;
-}
-
-.guide-toc-nav {
-  max-height: calc(100vh - 220px);
-  overflow-y: auto;
-  padding-right: 8px;
-  width: 100%;
-}
-
-.guide-sidebar-container {
-  position: sticky;
-  top: 85px;
-  height: calc(100vh - 120px);
-  display: block;
-}
-
-.guide-toc-item {
-  border-radius: 0.375rem;
-  transition: all 0.2s ease;
-  width: 100%;
-  display: block;
-  color: hsl(var(--foreground));
-}
-
-.guide-toc-item.active {
-  background-color: hsl(var(--primary) / 0.1);
-  color: hsl(var(--primary));
-  font-weight: 500;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.guide-toc-item:hover:not(.active) {
-  background-color: hsl(var(--muted));
-}
-
-.guide-back-button {
-  position: sticky;
-  top: 80px;
-  z-index: 40;
-  background: linear-gradient(to bottom, hsl(var(--background)) 70%, transparent);
-  padding: 12px 0;
-  margin-bottom: 16px;
 }
 
 /* Print styles */
 @media print {
-  /* Basic print optimization */
   @page {
     size: A4;
     margin: 1.5cm;
   }
-  
+
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #09090b;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    --popover: #ffffff;
+    --popover-foreground: #09090b;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #18181b;
+    --muted: #f4f4f5;
+    --muted-foreground: #3f3f46;
+    --accent: #f4f4f5;
+    --accent-foreground: #18181b;
+    --border: #d4d4d8;
+    --input: #d4d4d8;
+  }
+
   body {
-    font-size: 12pt;
+    font-size: 11pt;
     line-height: 1.5;
-    background: #fff;
-    color: #000;
+    background: #ffffff !important;
+    color: #09090b !important;
   }
-  
-  /* Remove box shadows and backgrounds */
-  .card {
-    break-inside: avoid;
-    page-break-inside: avoid;
-    box-shadow: none !important;
-    border: 1px solid #ddd;
-    margin-bottom: 20px;
-  }
-  
-  /* Improve typography for print */
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     page-break-after: avoid;
     break-after: avoid;
   }
-  
-  p, li {
+
+  p,
+  li {
     orphans: 3;
     widows: 3;
   }
-  
-  /* Full width images and tables */
-  img, table {
+
+  img,
+  table {
     max-width: 100% !important;
   }
-  
-  /* Hide UI elements that don't make sense in print */
-  .print\:hidden {
-    display: none !important;
-  }
-  
-  /* Add URLs after links for print version */
-  a[href^="http"]:after {
-    content: " (" attr(href) ")";
-    font-size: 90%;
-    color: #333;
-  }
-  
-  /* Ensure page breaks don't occur inside cards */
-  .card, .section {
-    page-break-inside: avoid;
+
+  .guide-print-avoid-break {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
-  
-  /* Improve spacing */
-  .space-y-4 > * + * {
-    margin-top: 16pt !important;
-  }
-  
-  /* Ensure dark backgrounds are printed properly */
-  .bg-blue-50\/50, .bg-amber-50, .bg-blue-50, .bg-gray-50 {
-    background-color: #f9f9f9 !important;
-    border: 1px solid #eee !important;
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 85%;
+    color: #3f3f46;
+    overflow-wrap: anywhere;
   }
 }

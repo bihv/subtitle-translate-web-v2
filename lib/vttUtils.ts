@@ -1,90 +1,77 @@
-interface VttItem {
-  id: number;
-  startTime: string;
-  endTime: string;
-  text: string;
-}
+import type { SubtitleItem } from './types';
+import { srtTimeToVttTime, stripBom, vttTimeToSrtTime } from './utils';
+
+export type VttItem = SubtitleItem;
+
+const VTT_TIME_REGEX =
+  /^((?:\d{1,2}:)?\d{2}:\d{2}\.\d{3})\s+-->\s+((?:\d{1,2}:)?\d{2}:\d{2}\.\d{3})(?:\s+.*)?$/;
 
 /**
- * Parse WebVTT file content into array of subtitle items
+ * Parse WebVTT file content into an array of SubtitleItem.
+ * Properly skips WEBVTT header metadata (Kind:, Language:, etc.), NOTE, STYLE, and REGION blocks,
+ * and supports both H:MM:SS.mmm and MM:SS.mmm timestamps.
  */
-export function parse(content: string): VttItem[] {
-  // Split the content by double newlines (subtitle blocks)
-  const lines = content.trim().split(/\r?\n/);
-  const subtitles: VttItem[] = [];
-  let currentSubtitle: Partial<VttItem> | null = null;
-  let id = 1;
-  let isHeader = true;
+export function parse(content: string): SubtitleItem[] {
+  const cleaned = stripBom(content).replace(/\r\n?/g, '\n').trim();
+  if (!cleaned) return [];
 
-  // Process line by line
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+  const blocks = cleaned.split(/\n\s*\n/);
+  const subtitles: SubtitleItem[] = [];
+  let nextId = 1;
 
-    // Skip the WEBVTT header line and any header comments/settings
-    if (isHeader) {
-      if (line === '' && lines[i-1]?.includes('WEBVTT')) {
-        isHeader = false;
+  for (let blockIdx = 0; blockIdx < blocks.length; blockIdx++) {
+    const rawLines = blocks[blockIdx]
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+
+    if (rawLines.length === 0) continue;
+
+    const firstLine = rawLines[0];
+
+    // Skip WEBVTT file header block (including Kind:, Language:, etc.)
+    if (blockIdx === 0 && /^WEBVTT(?:\s|$)/i.test(firstLine)) {
+      // Defensive: if a malformed file has cue timestamps in the first block without a blank line, keep those lines
+      const arrowIndex = rawLines.findIndex((l) => VTT_TIME_REGEX.test(l));
+      if (arrowIndex === -1) {
+        continue;
       }
+      rawLines.splice(0, arrowIndex);
+    }
+
+    const head = rawLines[0];
+    if (/^(?:NOTE|STYLE|REGION)(?:\s|$)/i.test(head)) {
       continue;
     }
 
-    // Skip empty lines between cues
-    if (line === '') {
-      if (currentSubtitle && currentSubtitle.startTime && currentSubtitle.endTime && currentSubtitle.text) {
-        subtitles.push({
-          id: currentSubtitle.id || id++,
-          startTime: currentSubtitle.startTime,
-          endTime: currentSubtitle.endTime,
-          text: currentSubtitle.text
-        });
-      }
-      currentSubtitle = {};
+    // Determine whether the block starts with a cue identifier or directly with a timestamp line
+    let cueId: number | null = null;
+    let timeLineIdx = -1;
+
+    if (VTT_TIME_REGEX.test(rawLines[0])) {
+      timeLineIdx = 0;
+    } else if (rawLines.length >= 2 && VTT_TIME_REGEX.test(rawLines[1])) {
+      const parsedId = /^\d+$/.test(rawLines[0]) ? Number.parseInt(rawLines[0], 10) : NaN;
+      cueId = Number.isFinite(parsedId) && parsedId > 0 ? parsedId : null;
+      timeLineIdx = 1;
+    } else {
       continue;
     }
 
-    // Check if line is a timestamp
-    const timeMatch = line.match(/(\d{2}:\d{2}:\d{2}\.\d{3}|\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3}|\d{2}:\d{2}\.\d{3})/);
-    if (timeMatch) {
-      if (!currentSubtitle) currentSubtitle = {};
-      
-      // Convert timestamps to SRT format (replace . with ,)
-      currentSubtitle.startTime = timeMatch[1].replace('.', ',');
-      currentSubtitle.endTime = timeMatch[2].replace('.', ',');
-      
-      // Ensure HH:MM:SS,mmm format
-      if (currentSubtitle.startTime.split(':').length === 2) {
-        currentSubtitle.startTime = `00:${currentSubtitle.startTime}`;
-      }
-      if (currentSubtitle.endTime.split(':').length === 2) {
-        currentSubtitle.endTime = `00:${currentSubtitle.endTime}`;
-      }
-      
-      continue;
-    }
+    const timeMatch = rawLines[timeLineIdx].match(VTT_TIME_REGEX);
+    if (!timeMatch) continue;
 
-    // Check if line contains the cue identifier/ID
-    if (!currentSubtitle) {
-      currentSubtitle = { id: parseInt(line, 10) || id };
-      continue;
-    }
+    const text = rawLines.slice(timeLineIdx + 1).join('\n').trim();
+    if (!text) continue;
 
-    // If we have a timestamp but no text yet, this is the subtitle text
-    if (currentSubtitle && currentSubtitle.startTime && currentSubtitle.endTime) {
-      if (!currentSubtitle.text) {
-        currentSubtitle.text = line;
-      } else {
-        currentSubtitle.text += '\n' + line;
-      }
-    }
-  }
+    const id = cueId ?? nextId;
+    nextId = Math.max(nextId + 1, id + 1);
 
-  // Add the last subtitle if there is one
-  if (currentSubtitle && currentSubtitle.startTime && currentSubtitle.endTime && currentSubtitle.text) {
     subtitles.push({
-      id: currentSubtitle.id || id,
-      startTime: currentSubtitle.startTime,
-      endTime: currentSubtitle.endTime,
-      text: currentSubtitle.text
+      id,
+      startTime: vttTimeToSrtTime(timeMatch[1]),
+      endTime: vttTimeToSrtTime(timeMatch[2]),
+      text,
     });
   }
 
@@ -92,18 +79,18 @@ export function parse(content: string): VttItem[] {
 }
 
 /**
- * Generate WebVTT content from subtitle items
+ * Generate WebVTT content from SubtitleItem array
  */
-export function stringify(subtitles: VttItem[]): string {
-  let output = 'WEBVTT\n\n';
-  
-  output += subtitles.map(subtitle => {
-    // Convert timestamps from SRT format (HH:MM:SS,mmm) to WebVTT format (HH:MM:SS.mmm)
-    const startTime = subtitle.startTime.replace(',', '.');
-    const endTime = subtitle.endTime.replace(',', '.');
-    
-    return `${subtitle.id}\n${startTime} --> ${endTime}\n${subtitle.text}`;
-  }).join('\n\n');
-  
-  return output;
-} 
+export function stringify(subtitles: SubtitleItem[]): string {
+  const cues = subtitles
+    .map((subtitle) => {
+      const startTime = srtTimeToVttTime(subtitle.startTime);
+      const endTime = srtTimeToVttTime(subtitle.endTime);
+      return `${subtitle.id}\n${startTime} --> ${endTime}\n${subtitle.text}`;
+    })
+    .join('\n\n');
+
+  return cues ? `WEBVTT\n\n${cues}` : 'WEBVTT\n\n';
+}
+
+export { parse as parseVTT, stringify as stringifyVTT };

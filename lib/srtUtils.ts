@@ -1,59 +1,67 @@
-interface SrtItem {
-  id: number;
-  startTime: string;
-  endTime: string;
-  text: string;
-}
+import type { SubtitleItem } from './types';
+import { normalizeSrtTimestamp, stripBom } from './utils';
+
+export type SrtItem = SubtitleItem;
+
+const SRT_TIME_REGEX =
+  /(\d{1,2}:\d{2}:\d{2}[,\.]\d{3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}[,\.]\d{3})/;
 
 /**
- * Parse SRT file content into array of subtitle items
+ * Parse SRT file content into an array of SubtitleItem
  */
-export function parse(content: string): SrtItem[] {
-  // Split the content by double newlines (subtitle blocks)
-  const blocks = content.trim().split(/\r?\n\r?\n/);
-  const subtitles: SrtItem[] = [];
+export function parse(content: string): SubtitleItem[] {
+  const cleaned = stripBom(content).trim();
+  if (!cleaned) return [];
 
-  blocks.forEach(block => {
+  const blocks = cleaned.split(/\r?\n\s*\r?\n/);
+  const subtitles: SubtitleItem[] = [];
+  let fallbackId = 1;
+
+  for (const block of blocks) {
     const lines = block.split(/\r?\n/);
-    if (lines.length < 3) return; // Skip invalid blocks
+    if (lines.length < 2) continue;
 
-    // First line is the subtitle ID
-    const id = parseInt(lines[0].trim(), 10);
-    if (isNaN(id)) return; // Skip if ID is not a number
+    let timeLineIndex = 0;
+    let id = fallbackId;
 
-    // Second line is the timestamp (support 1 or 2 digits for hours)
-    const timeMatch = lines[1].match(/(\d{1,2}:\d{2}:\d{2},\d{3}) --> (\d{1,2}:\d{2}:\d{2},\d{3})/);
-    if (!timeMatch) return; // Skip if timestamp format is invalid
+    const firstLine = lines[0].trim();
+    if (/^\d+$/.test(firstLine)) {
+      id = Number.parseInt(firstLine, 10);
+      timeLineIndex = 1;
+    }
 
-    // Normalize time format to 2 digits for hours
-    const normalizeTime = (time: string): string => {
-      const parts = time.split(':');
-      parts[0] = parts[0].padStart(2, '0');
-      return parts.join(':');
-    };
+    if (timeLineIndex >= lines.length) continue;
 
-    const startTime = normalizeTime(timeMatch[1]);
-    const endTime = normalizeTime(timeMatch[2]);
+    const timeMatch = lines[timeLineIndex].match(SRT_TIME_REGEX);
+    if (!timeMatch) continue;
 
-    // Remaining lines are the subtitle text
-    const text = lines.slice(2).join("\n");
+    const startTime = normalizeSrtTimestamp(timeMatch[1]);
+    const endTime = normalizeSrtTimestamp(timeMatch[2]);
+    const text = lines.slice(timeLineIndex + 1).join('\n').trim();
+    if (!text) continue;
 
     subtitles.push({
       id,
       startTime,
       endTime,
-      text
+      text,
     });
-  });
+    fallbackId = Math.max(fallbackId + 1, id + 1);
+  }
 
   return subtitles;
 }
 
 /**
- * Generate SRT content from subtitle items
+ * Generate SRT content from SubtitleItem array
  */
-export function stringify(subtitles: SrtItem[]): string {
-  return subtitles.map(subtitle => {
-    return `${subtitle.id}\n${subtitle.startTime} --> ${subtitle.endTime}\n${subtitle.text}`;
-  }).join("\n\n");
-} 
+export function stringify(subtitles: SubtitleItem[]): string {
+  return subtitles
+    .map(
+      (subtitle) =>
+        `${subtitle.id}\n${normalizeSrtTimestamp(subtitle.startTime)} --> ${normalizeSrtTimestamp(subtitle.endTime)}\n${subtitle.text}`
+    )
+    .join('\n\n');
+}
+
+export { parse as parseSRT, stringify as stringifySRT };

@@ -6,9 +6,6 @@ module.exports = {
   changefreq: 'weekly',
   priority: 0.7,
   robotsTxtOptions: {
-    additionalSitemaps: [
-      'https://translate.io.vn/server-sitemap.xml', // Optional: Nếu bạn có sitemap động
-    ],
     policies: [
       {
         userAgent: '*',

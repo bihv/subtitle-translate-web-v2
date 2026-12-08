@@ -1,128 +1,265 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useMemo, useId } from "react";
 import { Input } from "@/components/ui/input";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nContext";
+import { cn } from "@/lib/utils";
 
 interface LanguageSelectorProps {
   value: string;
   onChange: (language: string) => void;
+  disabled?: boolean;
 }
 
-// Common languages for translation with country flags
 const LANGUAGES = [
-  { code: "🇿🇦", name: "Afrikaans", display: "🇿🇦 Afrikaans" },
-  { code: "🇦🇱", name: "Albanian", display: "🇦🇱 Albanian" },
-  { code: "🇸🇦", name: "Arabic", display: "🇸🇦 Arabic" },
-  { code: "🇦🇲", name: "Armenian", display: "🇦🇲 Armenian" },
-  { code: "🇧🇩", name: "Bengali", display: "🇧🇩 Bengali" },
-  { code: "🇧🇬", name: "Bulgarian", display: "🇧🇬 Bulgarian" },
-  { code: "🇨🇳", name: "Chinese (Simplified)", display: "🇨🇳 Chinese (Simplified)" },
-  { code: "🇹🇼", name: "Chinese (Traditional)", display: "🇹🇼 Chinese (Traditional)" },
-  { code: "🇭🇷", name: "Croatian", display: "🇭🇷 Croatian" },
-  { code: "🇨🇿", name: "Czech", display: "🇨🇿 Czech" },
-  { code: "🇩🇰", name: "Danish", display: "🇩🇰 Danish" },
-  { code: "🇳🇱", name: "Dutch", display: "🇳🇱 Dutch" },
-  { code: "🇺🇸", name: "English", display: "🇺🇸 English" },
-  { code: "🇪🇪", name: "Estonian", display: "🇪🇪 Estonian" },
-  { code: "🇵🇭", name: "Filipino", display: "🇵🇭 Filipino" },
-  { code: "🇫🇮", name: "Finnish", display: "🇫🇮 Finnish" },
-  { code: "🇫🇷", name: "French", display: "🇫🇷 French" },
-  { code: "🇩🇪", name: "German", display: "🇩🇪 German" },
-  { code: "🇬🇷", name: "Greek", display: "🇬🇷 Greek" },
-  { code: "🇮🇱", name: "Hebrew", display: "🇮🇱 Hebrew" },
-  { code: "🇮🇳", name: "Hindi", display: "🇮🇳 Hindi" },
-  { code: "🇭🇺", name: "Hungarian", display: "🇭🇺 Hungarian" },
-  { code: "🇮🇸", name: "Icelandic", display: "🇮🇸 Icelandic" },
-  { code: "🇮🇩", name: "Indonesian", display: "🇮🇩 Indonesian" },
-  { code: "🇮🇹", name: "Italian", display: "🇮🇹 Italian" },
-  { code: "🇯🇵", name: "Japanese", display: "🇯🇵 Japanese" },
-  { code: "🇰🇷", name: "Korean", display: "🇰🇷 Korean" },
-  { code: "🇱🇻", name: "Latvian", display: "🇱🇻 Latvian" },
-  { code: "🇱🇹", name: "Lithuanian", display: "🇱🇹 Lithuanian" },
-  { code: "🇲🇾", name: "Malay", display: "🇲🇾 Malay" },
-  { code: "🇳🇴", name: "Norwegian", display: "🇳🇴 Norwegian" },
-  { code: "🇮🇷", name: "Persian", display: "🇮🇷 Persian" },
-  { code: "🇵🇱", name: "Polish", display: "🇵🇱 Polish" },
-  { code: "🇵🇹", name: "Portuguese", display: "🇵🇹 Portuguese" },
-  { code: "🇷🇴", name: "Romanian", display: "🇷🇴 Romanian" },
-  { code: "🇷🇺", name: "Russian", display: "🇷🇺 Russian" },
-  { code: "🇷🇸", name: "Serbian", display: "🇷🇸 Serbian" },
-  { code: "🇸🇰", name: "Slovak", display: "🇸🇰 Slovak" },
-  { code: "🇸🇮", name: "Slovenian", display: "🇸🇮 Slovenian" },
-  { code: "🇪🇸", name: "Spanish", display: "🇪🇸 Spanish" },
-  { code: "🇹🇿", name: "Swahili", display: "🇹🇿 Swahili" },
-  { code: "🇸🇪", name: "Swedish", display: "🇸🇪 Swedish" },
-  { code: "🇹🇭", name: "Thai", display: "🇹🇭 Thai" },
-  { code: "🇹🇷", name: "Turkish", display: "🇹🇷 Turkish" },
-  { code: "🇺🇦", name: "Ukrainian", display: "🇺🇦 Ukrainian" },
-  { code: "🇵🇰", name: "Urdu", display: "🇵🇰 Urdu" },
-  { code: "🇻🇳", name: "Vietnamese", display: "🇻🇳 Vietnamese" },
+  { flag: "🇿🇦", name: "Afrikaans" },
+  { flag: "🇦🇱", name: "Albanian" },
+  { flag: "🇸🇦", name: "Arabic" },
+  { flag: "🇦🇲", name: "Armenian" },
+  { flag: "🇧🇩", name: "Bengali" },
+  { flag: "🇧🇬", name: "Bulgarian" },
+  { flag: "🇨🇳", name: "Chinese (Simplified)" },
+  { flag: "🇹🇼", name: "Chinese (Traditional)" },
+  { flag: "🇭🇷", name: "Croatian" },
+  { flag: "🇨🇿", name: "Czech" },
+  { flag: "🇩🇰", name: "Danish" },
+  { flag: "🇳🇱", name: "Dutch" },
+  { flag: "🇺🇸", name: "English" },
+  { flag: "🇪🇪", name: "Estonian" },
+  { flag: "🇵🇭", name: "Filipino" },
+  { flag: "🇫🇮", name: "Finnish" },
+  { flag: "🇫🇷", name: "French" },
+  { flag: "🇩🇪", name: "German" },
+  { flag: "🇬🇷", name: "Greek" },
+  { flag: "🇮🇱", name: "Hebrew" },
+  { flag: "🇮🇳", name: "Hindi" },
+  { flag: "🇭🇺", name: "Hungarian" },
+  { flag: "🇮🇸", name: "Icelandic" },
+  { flag: "🇮🇩", name: "Indonesian" },
+  { flag: "🇮🇹", name: "Italian" },
+  { flag: "🇯🇵", name: "Japanese" },
+  { flag: "🇰🇷", name: "Korean" },
+  { flag: "🇱🇻", name: "Latvian" },
+  { flag: "🇱🇹", name: "Lithuanian" },
+  { flag: "🇲🇾", name: "Malay" },
+  { flag: "🇳🇴", name: "Norwegian" },
+  { flag: "🇮🇷", name: "Persian" },
+  { flag: "🇵🇱", name: "Polish" },
+  { flag: "🇵🇹", name: "Portuguese" },
+  { flag: "🇷🇴", name: "Romanian" },
+  { flag: "🇷🇺", name: "Russian" },
+  { flag: "🇷🇸", name: "Serbian" },
+  { flag: "🇸🇰", name: "Slovak" },
+  { flag: "🇸🇮", name: "Slovenian" },
+  { flag: "🇪🇸", name: "Spanish" },
+  { flag: "🇹🇿", name: "Swahili" },
+  { flag: "🇸🇪", name: "Swedish" },
+  { flag: "🇹🇭", name: "Thai" },
+  { flag: "🇹🇷", name: "Turkish" },
+  { flag: "🇺🇦", name: "Ukrainian" },
+  { flag: "🇵🇰", name: "Urdu" },
+  { flag: "🇻🇳", name: "Vietnamese" },
 ];
 
-export default function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
+export default function LanguageSelector({
+  value,
+  onChange,
+  disabled = false,
+}: LanguageSelectorProps) {
   const { t } = useI18n();
-  // Filter languages based on input
+  const listboxId = useId();
+  const inputId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
   const [filter, setFilter] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  
-  const filteredLanguages = filter
-    ? LANGUAGES.filter(lang => 
-        lang.name.toLowerCase().includes(filter.toLowerCase()) ||
-        lang.display.toLowerCase().includes(filter.toLowerCase())
-      )
-    : LANGUAGES;
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  // Find the selected language to display with flag
-  const selectedLanguage = LANGUAGES.find(lang => lang.name === value);
-  const displayValue = selectedLanguage ? selectedLanguage.display : value;
+  const filteredLanguages = useMemo(() => {
+    const query = filter.trim().toLowerCase();
+    if (!query) return LANGUAGES;
+    return LANGUAGES.filter((lang) => lang.name.toLowerCase().includes(query));
+  }, [filter]);
+
+  const selectedLanguage = useMemo(
+    () => LANGUAGES.find((lang) => lang.name.toLowerCase() === value.trim().toLowerCase()),
+    [value]
+  );
+
+  // Close on click outside without any setTimeout blur hacks
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+        setFilter("");
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
+  }, [isOpen]);
+
+  // Keep keyboard-highlighted option scrolled into view
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeItem = listRef.current.children[activeIndex] as HTMLElement | undefined;
+    activeItem?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, isOpen]);
+
+  const selectLanguage = (name: string) => {
+    onChange(name);
+    setFilter("");
+    setIsOpen(false);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") {
+      setIsOpen(false);
+      setFilter("");
+      return;
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!isOpen) {
+        setIsOpen(true);
+        setActiveIndex(0);
+      } else if (filteredLanguages.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % filteredLanguages.length);
+      }
+      return;
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (isOpen && filteredLanguages.length > 0) {
+        setActiveIndex(
+          (prev) => (prev - 1 + filteredLanguages.length) % filteredLanguages.length
+        );
+      }
+      return;
+    }
+
+    if (event.key === "Enter" && isOpen && filteredLanguages.length > 0) {
+      event.preventDefault();
+      const target = filteredLanguages[activeIndex];
+      if (target) {
+        selectLanguage(target.name);
+      }
+    }
+  };
 
   return (
-    <div className="space-y-3">
-      <label className="text-sm font-medium block mb-2">
-        {t('translationSettings.targetLanguage')}
+    <div ref={containerRef} className="space-y-2">
+      <label htmlFor={inputId} className="text-sm font-medium text-foreground block">
+        {t("translationSettings.targetLanguage")}
       </label>
-      <div className="relative w-full">
-      <div className="flex gap-2">
-        <Input
-          type="text"
-          value={displayValue}
-          onChange={(e) => {
-            onChange(e.target.value);
-            setFilter(e.target.value);
-            setIsOpen(true);
-          }}
-          onFocus={() => setIsOpen(true)}
-          onBlur={() => {
-            // Delay closing to allow for selection
-            setTimeout(() => setIsOpen(false), 200);
-          }}
-          placeholder={t('translationSettings.selectLanguage')}
-          className="w-full text-left"
-        />
-      </div>
 
-      {isOpen && filteredLanguages.length > 0 && (
-        <div className="absolute z-10 mt-1 w-full max-w-[400px] max-w-[90vw] bg-white dark:bg-gray-800 shadow-lg max-h-[400px] rounded-md py-1 text-base overflow-auto focus:outline-none sm:text-sm custom-scrollbar border border-gray-200 dark:border-gray-600">
-          <ul className="divide-y divide-gray-200 dark:divide-gray-600">
-            {filteredLanguages.map((language) => (
-              <li
-                key={language.name}
-                className={`cursor-pointer select-none relative py-2 pl-3 pr-9 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-200 ${
-                  value === language.name ? "bg-gray-100 dark:bg-gray-700" : ""
-                }`}
-                onMouseDown={() => {
-                  onChange(language.name);
-                  setIsOpen(false);
-                }}
-              >
-                {language.display}
-              </li>
-            ))}
-          </ul>
+      <div className="relative w-full">
+        <div className="relative flex items-center">
+          <span
+            className="pointer-events-none absolute left-3 flex items-center text-sm select-none"
+            aria-hidden="true"
+          >
+            {selectedLanguage ? (
+              selectedLanguage.flag
+            ) : (
+              <Globe className="h-4 w-4 text-muted-foreground" />
+            )}
+          </span>
+
+          <Input
+            id={inputId}
+            type="text"
+            role="combobox"
+            aria-expanded={isOpen}
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            disabled={disabled}
+            value={value}
+            onChange={(e) => {
+              const nextValue = e.target.value;
+              onChange(nextValue);
+              setFilter(nextValue);
+              setActiveIndex(0);
+              setIsOpen(true);
+            }}
+            onFocus={() => {
+              setFilter("");
+              setActiveIndex(0);
+              setIsOpen(true);
+            }}
+            onKeyDown={handleKeyDown}
+            placeholder={t("translationSettings.selectLanguage")}
+            autoComplete="off"
+            className="h-10 w-full rounded-xl bg-background/80 pl-9 pr-9 font-medium"
+          />
+
+          <button
+            type="button"
+            tabIndex={-1}
+            disabled={disabled}
+            aria-label={t("translationSettings.selectLanguage")}
+            onClick={() => {
+              setFilter("");
+              setIsOpen((prev) => !prev);
+            }}
+            className="absolute right-2.5 flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 transition-transform duration-150",
+                isOpen && "rotate-180"
+              )}
+              aria-hidden="true"
+            />
+          </button>
         </div>
-      )}
+
+        {isOpen && filteredLanguages.length > 0 && (
+          <ul
+            ref={listRef}
+            id={listboxId}
+            role="listbox"
+            className="absolute left-0 right-0 z-50 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg custom-scrollbar"
+          >
+            {filteredLanguages.map((language, index) => {
+              const isSelected = language.name.toLowerCase() === value.trim().toLowerCase();
+              const isHighlighted = index === activeIndex;
+
+              return (
+                <li
+                  key={language.name}
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    selectLanguage(language.name);
+                  }}
+                  className={cn(
+                    "flex cursor-pointer select-none items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors",
+                    isHighlighted
+                      ? "bg-accent text-accent-foreground"
+                      : "hover:bg-accent/60",
+                    isSelected && "bg-primary/10 font-medium ring-1 ring-inset ring-primary/25"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5 truncate">
+                    <span aria-hidden="true">{language.flag}</span>
+                    <span>{language.name}</span>
+                  </span>
+                  {isSelected && (
+                    <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </div>
   );
-} 
+}

@@ -14,4 +14,3 @@ Host: https://translate.io.vn
 
 # Sitemaps
 Sitemap: https://translate.io.vn/sitemap.xml
-Sitemap: https://translate.io.vn/server-sitemap.xml

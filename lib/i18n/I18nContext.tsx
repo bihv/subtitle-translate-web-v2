@@ -1,15 +1,65 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Locale, Translations, locales, translateWithParams, getNestedValue } from './index';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
+  ReactNode,
+} from 'react';
+import {
+  Locale,
+  Translations,
+  locales,
+  translateWithParams,
+  getNestedValue,
+} from './index';
 
-// Khóa trong localStorage để lưu ngôn ngữ
 const LOCALE_STORAGE_KEY = 'subtitle_translator_locale';
-
-// Default locale
 const DEFAULT_LOCALE: Locale = 'en';
 
-// Định nghĩa context
+function isValidLocale(value: string | null): value is Locale {
+  return value !== null && Object.prototype.hasOwnProperty.call(locales, value);
+}
+
+const localeListeners = new Set<() => void>();
+let memoryLocale: Locale | null = null;
+
+function notifyLocaleListeners() {
+  localeListeners.forEach((listener) => listener());
+}
+
+function subscribeLocale(listener: () => void) {
+  localeListeners.add(listener);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === LOCALE_STORAGE_KEY || event.key === null) {
+      memoryLocale = isValidLocale(event.newValue) ? event.newValue : null;
+      notifyLocaleListeners();
+    }
+  };
+
+  window.addEventListener('storage', handleStorage);
+  return () => {
+    localeListeners.delete(listener);
+    window.removeEventListener('storage', handleStorage);
+  };
+}
+
+function readStoredLocale(fallback: Locale): Locale {
+  try {
+    const savedLocale = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (isValidLocale(savedLocale)) {
+      return savedLocale;
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments
+  }
+  return memoryLocale ?? fallback;
+}
+
 interface I18nContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
@@ -18,76 +68,85 @@ interface I18nContextType {
   formatParams: (text: string, params?: Record<string, string | number>) => string;
 }
 
-// Tạo context
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
-// Provider component
 interface I18nProviderProps {
   children: ReactNode;
   defaultLocale?: Locale;
 }
 
-export function I18nProvider({ children, defaultLocale = DEFAULT_LOCALE }: I18nProviderProps) {
-  // State để lưu ngôn ngữ hiện tại
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
-  const [isLoaded, setIsLoaded] = useState(false);
+export function I18nProvider({
+  children,
+  defaultLocale = DEFAULT_LOCALE,
+}: I18nProviderProps) {
+  const getLocaleSnapshot = useCallback(
+    () => readStoredLocale(defaultLocale),
+    [defaultLocale]
+  );
+  const getLocaleServerSnapshot = useCallback(() => defaultLocale, [defaultLocale]);
 
-  // Tải ngôn ngữ đã lưu từ localStorage khi component mount
+  const locale = useSyncExternalStore(
+    subscribeLocale,
+    getLocaleSnapshot,
+    getLocaleServerSnapshot
+  );
+
+  // Keep <html lang="..."> synchronized with the active locale.
   useEffect(() => {
-    // Chỉ chạy ở client
-    const savedLocale = localStorage.getItem(LOCALE_STORAGE_KEY) as Locale | null;
-    if (savedLocale && Object.keys(locales).includes(savedLocale)) {
-      setLocaleState(savedLocale);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = useCallback((newLocale: Locale) => {
+    memoryLocale = newLocale;
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, newLocale);
+    } catch {
+      // Ignore storage access errors in restricted environments
     }
-    setIsLoaded(true);
+    document.documentElement.lang = newLocale;
+    notifyLocaleListeners();
   }, []);
 
-  // Hàm để cập nhật ngôn ngữ và lưu vào localStorage
-  const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
-    localStorage.setItem(LOCALE_STORAGE_KEY, newLocale);
-  };
+  const t = useCallback(
+    (key: string, params?: Record<string, string | number>): string => {
+      const value =
+        getNestedValue(locales[locale], key) ??
+        getNestedValue(locales[DEFAULT_LOCALE], key);
 
-  // Hàm t() để lấy chuỗi dịch
-  const t = (key: string, params?: Record<string, string | number>): string => {
-    const value = getNestedValue(locales[locale], key);
-    if (value === undefined) {
-      console.warn(`Translation key "${key}" not found for locale "${locale}"`);
-      return key;
-    }
-    
-    if (params) {
-      return translateWithParams(value, params);
-    }
-    
-    return value;
-  };
+      if (value === undefined) {
+        if (process.env.NODE_ENV !== 'production') {
+          console.warn(`Translation key "${key}" not found for locale "${locale}"`);
+        }
+        return key;
+      }
 
-  // Hàm format chuỗi riêng lẻ với tham số
-  const formatParams = (text: string, params?: Record<string, string | number>): string => {
-    if (!params) return text;
-    return translateWithParams(text, params);
-  };
-
-  // Chỉ render khi đã tải xong ngôn ngữ (tránh hydration mismatch)
-  if (!isLoaded) {
-    return null;
-  }
-
-  return (
-    <I18nContext.Provider value={{ 
-      locale, 
-      setLocale, 
-      t, 
-      translations: locales[locale],
-      formatParams 
-    }}>
-      {children}
-    </I18nContext.Provider>
+      return params ? translateWithParams(value, params) : value;
+    },
+    [locale]
   );
+
+  const formatParams = useCallback(
+    (text: string, params?: Record<string, string | number>): string => {
+      if (!params) return text;
+      return translateWithParams(text, params);
+    },
+    []
+  );
+
+  const value = useMemo<I18nContextType>(
+    () => ({
+      locale,
+      setLocale,
+      t,
+      translations: locales[locale],
+      formatParams,
+    }),
+    [locale, setLocale, t, formatParams]
+  );
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
-// Hook để sử dụng trong các component
 export function useI18n() {
   const context = useContext(I18nContext);
   if (context === undefined) {
@@ -95,14 +154,3 @@ export function useI18n() {
   }
   return context;
 }
-
-// Higher order component (HOC) để wrap các component cần dịch
-export function withI18n<P extends object>(Component: React.ComponentType<P & I18nContextType>) {
-  return function WithI18nComponent(props: P) {
-    return (
-      <I18nProvider>
-        <Component {...props} {...useI18n()} />
-      </I18nProvider>
-    );
-  };
-} 

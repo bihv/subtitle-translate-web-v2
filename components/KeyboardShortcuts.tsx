@@ -3,22 +3,20 @@
 import { useEffect } from 'react';
 import { useTheme } from '@/lib/hooks/useTheme';
 
+const THEME_CYCLE: Record<'light' | 'dark' | 'system', 'light' | 'dark' | 'system'> = {
+  light: 'dark',
+  dark: 'system',
+  system: 'light',
+};
+
 export function useKeyboardShortcuts() {
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ctrl/Cmd + Shift + T để toggle theme
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 't') {
         e.preventDefault();
-        
-        if (theme === 'light') {
-          setTheme('dark');
-        } else if (theme === 'dark') {
-          setTheme('system');
-        } else {
-          setTheme('light');
-        }
+        setTheme(THEME_CYCLE[theme]);
       }
     };
 

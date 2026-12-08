@@ -1,119 +1,87 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import React from "react";
+import { Cpu, Globe } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nContext";
-import { Badge } from "@/components/ui/badge";
-import { Sparkles, ExternalLink } from "lucide-react";
+import type { AIProvider } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-// Storage key for localStorage
+export type { AIProvider } from "@/lib/types";
+
 const STORAGE_KEY = "ai_provider";
-
-export type AIProvider = "gemini" | "openrouter";
 
 interface AIProviderSelectorProps {
   value: AIProvider;
   onProviderChange: (provider: AIProvider) => void;
+  disabled?: boolean;
 }
 
-export default function AIProviderSelector({ value, onProviderChange }: AIProviderSelectorProps) {
-  const { t } = useI18n();
-  const [selectedProvider, setSelectedProvider] = useState<AIProvider>(value);
+const PROVIDERS: Array<{
+  id: AIProvider;
+  nameKey: string;
+}> = [
+  {
+    id: "gemini",
+    nameKey: "aiProvider.gemini",
+  },
+  {
+    id: "openrouter",
+    nameKey: "aiProvider.openrouter",
+  },
+];
 
-  // Load saved provider from localStorage
-  useEffect(() => {
+export default function AIProviderSelector({
+  value,
+  onProviderChange,
+  disabled = false,
+}: AIProviderSelectorProps) {
+  const { t } = useI18n();
+
+  const handleSelect = (provider: AIProvider) => {
+    if (disabled) return;
+    onProviderChange(provider);
     if (typeof window !== "undefined") {
-      const savedProvider = localStorage.getItem(STORAGE_KEY) as AIProvider;
-      if (savedProvider && (savedProvider === "gemini" || savedProvider === "openrouter")) {
-        setSelectedProvider(savedProvider);
-        onProviderChange(savedProvider);
+      try {
+        localStorage.setItem(STORAGE_KEY, provider);
+      } catch {
+        // Ignore restricted storage errors
       }
     }
-  }, [onProviderChange]);
-
-  // Update local state when prop changes
-  useEffect(() => {
-    setSelectedProvider(value);
-  }, [value]);
-
-  const handleProviderChange = (provider: AIProvider) => {
-    setSelectedProvider(provider);
-    onProviderChange(provider);
-    
-    // Save to localStorage
-    if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEY, provider);
-    }
-  };
-
-  // Get display name for selected provider
-  const getSelectedProviderDisplay = () => {
-    if (!selectedProvider) return "";
-    
-    if (selectedProvider === "gemini") {
-      return t('aiProvider.gemini');
-    } else if (selectedProvider === "openrouter") {
-      return t('aiProvider.openrouter');
-    }
-    
-    return selectedProvider;
-  };
-
-  // Get icon for provider
-  const getProviderIcon = (provider: AIProvider) => {
-    if (provider === "gemini") {
-      return <Sparkles className="h-4 w-4 text-purple-600" />;
-    } else if (provider === "openrouter") {
-      return <ExternalLink className="h-4 w-4 text-blue-600" />;
-    }
-    return null;
   };
 
   return (
-    <div className="space-y-3">
-      <label className="text-sm font-medium block mb-2">
-        {t('aiProvider.title')}
-      </label>
-      <Select value={selectedProvider} onValueChange={handleProviderChange}>
-        <SelectTrigger className="w-full text-left">
-          <SelectValue placeholder={t('aiProvider.selectProvider')}>
-            {selectedProvider && (
-              <div className="flex items-center gap-2 w-full">
-                {getProviderIcon(selectedProvider)}
-                <span className="truncate text-sm">{getSelectedProviderDisplay()}</span>
-              </div>
+    <div
+      role="radiogroup"
+      aria-label={t("aiProvider.selectProvider")}
+      className="inline-flex max-w-full items-center rounded-lg border border-border bg-muted/60 p-1 gap-1"
+    >
+      {PROVIDERS.map((item) => {
+        const isSelected = value === item.id;
+        const Icon = item.id === "gemini" ? Cpu : Globe;
+
+        return (
+          <button
+            key={item.id}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            disabled={disabled}
+            onClick={() => handleSelect(item.id)}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-md px-2 sm:px-2.5 py-1 text-xs font-medium whitespace-nowrap cursor-pointer",
+              "transition-[background-color,color,box-shadow] duration-150",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-1",
+              "disabled:cursor-not-allowed disabled:opacity-50",
+              isSelected
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
             )}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent className="max-h-[400px] overflow-auto w-[400px] max-w-[90vw]">
-          <SelectItem value="gemini" className="cursor-pointer py-4 px-6 min-h-[80px] flex items-start pl-12">
-            <div className="flex flex-col gap-2 w-full">
-              <div className="font-medium flex items-center gap-2 flex-wrap">
-                <div className="flex items-center gap-2">
-                  {getProviderIcon("gemini")}
-                  <span className="text-base">{t('aiProvider.gemini')}</span>
-                </div>
-              </div>
-              <div className="text-xs text-muted-foreground leading-relaxed">
-                {t('aiProvider.geminiDescription')}
-              </div>
-            </div>
-          </SelectItem>
-          <SelectItem value="openrouter" className="cursor-pointer py-4 px-6 min-h-[80px] flex items-start pl-12">
-            <div className="flex flex-col gap-2 w-full">
-              <div className="font-medium flex items-center gap-2 flex-wrap">
-                <div className="flex items-center gap-2">
-                  {getProviderIcon("openrouter")}
-                  <span className="text-base">{t('aiProvider.openrouter')}</span>
-                </div>
-              </div>
-              <div className="text-xs text-muted-foreground leading-relaxed">
-                {t('aiProvider.openrouterDescription')}
-              </div>
-            </div>
-          </SelectItem>
-        </SelectContent>
-      </Select>
+          >
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t(item.nameKey)}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

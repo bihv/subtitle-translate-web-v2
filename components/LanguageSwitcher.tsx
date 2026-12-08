@@ -3,59 +3,66 @@
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { Locale, localeNames } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Globe } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 
 export default function LanguageSwitcher() {
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, t } = useI18n();
 
   const handleLanguageChange = (newLocale: Locale) => {
-    // Chỉ theo dõi khi ngôn ngữ thực sự thay đổi
     if (newLocale !== locale) {
-      trackEvent('language_change', {
+      trackEvent("language_change", {
         from: locale,
-        to: newLocale
+        to: newLocale,
       });
+      setLocale(newLocale);
     }
-    
-    // Cập nhật ngôn ngữ
-    setLocale(newLocale);
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="flex items-center gap-1.5 h-9 px-2.5 rounded-md border border-gray-200 hover:bg-gray-50"
+        <Button
+          variant="outline"
+          size="sm"
+          aria-label={t("languageSwitcher.label")}
+          className="flex items-center gap-1.5 h-9 px-2.5 cursor-pointer"
         >
-          <Globe className="w-4 h-4 text-gray-600" />
-          <span className="text-gray-700 font-medium">{localeNames[locale]}</span>
+          <Globe className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+          <span className="font-medium text-sm">{localeNames[locale]}</span>
+          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-32">
-        {Object.entries(localeNames).map(([key, name]) => (
-          <DropdownMenuItem 
-            key={key}
-            onClick={() => handleLanguageChange(key as Locale)}
-            className={`px-3 py-2 ${locale === key ? "bg-primary/5 font-medium" : ""}`}
-          >
-            <div className="flex items-center">
-              {locale === key && (
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></div>
+      <DropdownMenuContent
+        align="end"
+        className="min-w-40 rounded-lg p-1 bg-popover text-popover-foreground border-border shadow-md"
+      >
+        {Object.entries(localeNames).map(([key, name]) => {
+          const isSelected = locale === key;
+          return (
+            <DropdownMenuItem
+              key={key}
+              onClick={() => handleLanguageChange(key as Locale)}
+              className={cn(
+                "cursor-pointer rounded-md px-2.5 py-2 flex items-center justify-between text-sm transition-colors duration-150",
+                isSelected && "bg-muted text-foreground font-medium"
               )}
-              <span className={locale === key ? "ml-0" : "ml-3.5"}>{name}</span>
-            </div>
-          </DropdownMenuItem>
-        ))}
+            >
+              <span>{name}</span>
+              {isSelected && (
+                <Check className="w-4 h-4 ml-2 text-primary shrink-0" aria-hidden="true" />
+              )}
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );
-} 
+}

@@ -1,224 +1,417 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { AlertCircle, CheckCircle2, Key, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Loader2,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nContext";
+import { validateGeminiApiKey } from "@/lib/geminiApi";
+import { validateOpenRouterApiKey } from "@/lib/openrouterApi";
+import type { AIProvider } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-// Tên key để lưu trong localStorage
-const STORAGE_KEY = "gemini_api_key";
-const SAVE_KEY_PREFERENCE = "save_gemini_api_key";
+const STORAGE_CONFIG: Record<
+  AIProvider,
+  { keyStorage: string; savePrefStorage: string; docsUrl: string }
+> = {
+  gemini: {
+    keyStorage: "gemini_api_key",
+    savePrefStorage: "save_gemini_api_key",
+    docsUrl: "https://aistudio.google.com/app/apikey",
+  },
+  openrouter: {
+    keyStorage: "openrouter_api_key",
+    savePrefStorage: "save_openrouter_api_key",
+    docsUrl: "https://openrouter.ai/keys",
+  },
+};
 
-interface ApiKeyInputProps {
+export interface ApiKeyInputProps {
+  provider?: AIProvider;
+  value?: string;
   onApiKeyChange: (apiKey: string) => void;
+  onValidated?: () => void;
+  disabled?: boolean;
+  autoFocus?: boolean;
 }
 
-export default function ApiKeyInput({ onApiKeyChange }: ApiKeyInputProps) {
+export default function ApiKeyInput({
+  provider = "gemini",
+  value = "",
+  onApiKeyChange,
+  onValidated,
+  disabled = false,
+  autoFocus = false,
+}: ApiKeyInputProps) {
   const { t } = useI18n();
-  const [apiKey, setApiKey] = useState<string>("");
-  const [saveKey, setSaveKey] = useState<boolean>(false);
-  const [isKeyValid, setIsKeyValid] = useState<boolean | null>(null);
-  const [isValidating, setIsValidating] = useState<boolean>(false);
-  const [showKey, setShowKey] = useState<boolean>(false);
-  const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
+  const storage = STORAGE_CONFIG[provider];
 
-  // Tải API key từ localStorage khi component được khởi tạo
-  useEffect(() => {
-    const savedKey = localStorage.getItem(STORAGE_KEY);
-    const savePreference = localStorage.getItem(SAVE_KEY_PREFERENCE) === "true";
-
-    if (savedKey) {
-      setApiKey(savedKey);
-      setSaveKey(savePreference);
-      setIsKeyValid(true);
-      setIsCollapsed(true); // Thu gọn section nếu đã có API key
-      onApiKeyChange(savedKey); // Thông báo key đã được tải lên
+  const [apiKey, setApiKey] = useState<string>(() => {
+    if (value) return value;
+    if (typeof window === "undefined") return "";
+    try {
+      return localStorage.getItem(storage.keyStorage) || "";
+    } catch {
+      return "";
     }
-  }, [onApiKeyChange]);
-
-  // Xác thực API key bằng cách gọi một request kiểm tra đơn giản
-  const validateApiKey = async (key: string) => {
-    if (!key.trim()) {
-      setIsKeyValid(false);
+  });
+  const [saveKey, setSaveKey] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const savedKey = localStorage.getItem(storage.keyStorage) || "";
+      const savePref = localStorage.getItem(storage.savePrefStorage) === "true";
+      return savePref || Boolean(savedKey);
+    } catch {
       return false;
+    }
+  });
+  const [showKey, setShowKey] = useState<boolean>(false);
+  const [isValidating, setIsValidating] = useState<boolean>(false);
+  const [validationState, setValidationState] = useState<"idle" | "valid" | "invalid">(() => {
+    const initial =
+      value ||
+      (typeof window !== "undefined" ? localStorage.getItem(storage.keyStorage) || "" : "");
+    return initial.trim() ? "valid" : "idle";
+  });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [warningMessage, setWarningMessage] = useState<string | null>(null);
+  const [showWarningPopup, setShowWarningPopup] = useState<boolean>(false);
+
+  // Close low-credits modal on Escape
+  useEffect(() => {
+    if (!showWarningPopup) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowWarningPopup(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showWarningPopup]);
+
+  const persistKeyPreference = useCallback(
+    (keyToSave: string, shouldSave: boolean) => {
+      if (typeof window === "undefined") return;
+      try {
+        if (shouldSave && keyToSave.trim()) {
+          localStorage.setItem(storage.keyStorage, keyToSave.trim());
+          localStorage.setItem(storage.savePrefStorage, "true");
+        } else {
+          localStorage.removeItem(storage.keyStorage);
+          localStorage.setItem(storage.savePrefStorage, "false");
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    [storage.keyStorage, storage.savePrefStorage]
+  );
+
+  const handleSaveKey = async () => {
+    const trimmed = apiKey.trim();
+    if (!trimmed) {
+      setValidationState("invalid");
+      setErrorMessage(
+        provider === "gemini" ? t("apiKey.isInvalid") : t("openrouter.invalid")
+      );
+      return;
     }
 
     setIsValidating(true);
+    setErrorMessage(null);
+    setWarningMessage(null);
 
     try {
-      const { GoogleGenerativeAI } = await import("@google/generative-ai");
-      const genAI = new GoogleGenerativeAI(key);
-      // Sử dụng model gemma-4-31b-it để kiểm tra API key
-      const model = genAI.getGenerativeModel({ model: "gemma-4-31b-it" });
+      if (provider === "gemini") {
+        const result = await validateGeminiApiKey(trimmed);
+        if (!result.valid) {
+          setValidationState("invalid");
+          setErrorMessage(result.error || t("apiKey.isInvalid"));
+          return;
+        }
+        setValidationState("valid");
+      } else {
+        const result = await validateOpenRouterApiKey(trimmed);
+        if (!result.valid) {
+          setValidationState("invalid");
+          setErrorMessage(result.error || t("openrouter.invalid"));
+          return;
+        }
+        setValidationState("valid");
+        if (result.warning) {
+          const msg =
+            result.warning === "LOW_CREDITS"
+              ? t("openrouter.lowCreditsWarning")
+              : result.warning;
+          setWarningMessage(msg);
+          setShowWarningPopup(true);
+        }
+      }
 
-      // Gửi một prompt đơn giản để kiểm tra key có hoạt động không
-      const result = await model.generateContent("Hello, test");
-      const response = await result.response;
-      const text = response.text();
-
-      setIsKeyValid(true);
-      return true;
+      persistKeyPreference(trimmed, saveKey);
+      onApiKeyChange(trimmed);
+      onValidated?.();
     } catch (error) {
-      console.error("API key validation error:", error);
-      setIsKeyValid(false);
-      return false;
+      setValidationState("invalid");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : provider === "gemini"
+            ? t("apiKey.isInvalid")
+            : t("openrouter.invalid")
+      );
     } finally {
       setIsValidating(false);
     }
   };
 
-  const handleSaveKey = async () => {
-    const isValid = await validateApiKey(apiKey);
-
-    if (isValid) {
-      // Lưu key vào localStorage nếu người dùng chọn lưu
-      if (saveKey) {
-        localStorage.setItem(STORAGE_KEY, apiKey);
-        localStorage.setItem(SAVE_KEY_PREFERENCE, "true");
-      } else {
-        // Xóa key khỏi localStorage nếu người dùng không chọn lưu
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.setItem(SAVE_KEY_PREFERENCE, "false");
-      }
-
-      // Thông báo cho component cha biết key đã thay đổi
-      onApiKeyChange(apiKey);
-
-      // Thu gọn section sau khi lưu thành công
-      setIsCollapsed(true);
-    }
-  };
-
   const handleClearKey = () => {
     setApiKey("");
-    setIsKeyValid(null);
-    setSaveKey(false);
-    setIsCollapsed(false);
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(SAVE_KEY_PREFERENCE);
+    setValidationState("idle");
+    setErrorMessage(null);
+    setWarningMessage(null);
+    setShowWarningPopup(false);
+    persistKeyPreference("", false);
     onApiKeyChange("");
   };
 
-  const toggleCollapse = () => {
-    setIsCollapsed(!isCollapsed);
+  const handleToggleSavePreference = (checked: boolean) => {
+    setSaveKey(checked);
+    if (validationState === "valid" && apiKey.trim()) {
+      persistKeyPreference(apiKey, checked);
+    }
   };
 
+  const title = provider === "gemini" ? t("apiKey.title") : t("openrouter.title");
+  const placeholder =
+    provider === "gemini" ? t("apiKey.enterKey") : t("openrouter.placeholder");
+  const validLabel =
+    provider === "gemini" ? t("apiKey.isValid") : t("openrouter.valid");
+  const invalidFallback =
+    provider === "gemini" ? t("apiKey.isInvalid") : t("openrouter.invalid");
+  const inputId = `api-key-input-${provider}`;
+  const saveCheckboxId = `save-api-key-${provider}`;
+
   return (
-    <div className="bg-background rounded-lg shadow-sm border border-border overflow-hidden transition-all duration-300">
-      <div
-        className="p-4 flex items-start justify-between cursor-pointer hover:bg-muted/50 transition-colors"
-        onClick={toggleCollapse}
-      >
-        <div className="flex items-start gap-3">
-          <Key className="w-5 h-5 text-primary mt-1" />
-          <div>
-            <h2 className="text-lg font-medium text-foreground">{t('apiKey.title')}</h2>
-            {isKeyValid === true && isCollapsed ? (
-              <p className="text-sm text-green-600 dark:text-green-400 flex items-center">
-                <CheckCircle2 className="h-4 w-4 mr-1" />
-                {t('apiKey.configuredAndReady')}
-              </p>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {t('apiKey.description')}
-                <a
-                  href="https://aistudio.google.com/app/apikey"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline inline-flex items-center ml-1"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {t('apiKey.getKey')} <ExternalLink className="w-3 h-3 ml-1" />
-                </a>
-              </p>
+    <div className="space-y-2">
+      <label htmlFor={inputId} className="sr-only">
+        {title}
+      </label>
+
+      {/* Row 2: Input + Actions on ONE row */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div className="relative flex flex-1 min-w-0 items-center">
+          <Input
+            id={inputId}
+            type={showKey ? "text" : "password"}
+            value={apiKey}
+            autoFocus={autoFocus}
+            disabled={disabled || isValidating}
+            onChange={(e) => {
+              setApiKey(e.target.value);
+              if (validationState !== "idle") setValidationState("idle");
+              if (errorMessage) setErrorMessage(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && apiKey.trim() && !isValidating) {
+                e.preventDefault();
+                void handleSaveKey();
+              }
+            }}
+            placeholder={placeholder}
+            autoComplete="off"
+            className={cn(
+              "h-9 rounded-lg pr-9 font-mono text-xs sm:text-sm bg-background/80",
+              validationState === "valid" &&
+                "border-emerald-500/70 focus-visible:ring-emerald-500/30",
+              validationState === "invalid" &&
+                "border-destructive focus-visible:ring-destructive/30"
             )}
-          </div>
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            disabled={disabled}
+            onClick={() => setShowKey((prev) => !prev)}
+            aria-label={showKey ? t("apiKey.hide") : t("apiKey.show")}
+            title={showKey ? t("apiKey.hide") : t("apiKey.show")}
+            className="absolute right-1 h-7 w-7 rounded-md text-muted-foreground hover:text-foreground cursor-pointer"
+          >
+            {showKey ? (
+              <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </Button>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full text-muted-foreground hover:text-foreground"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleCollapse();
-          }}
-        >
-          {isCollapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
-        </Button>
+
+        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+          {apiKey.trim() && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleClearKey}
+              disabled={disabled || isValidating}
+              className="h-9 rounded-lg flex-1 sm:flex-initial cursor-pointer"
+            >
+              {t("common.clear")}
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => void handleSaveKey()}
+            disabled={disabled || !apiKey.trim() || isValidating}
+            className="h-9 rounded-lg flex-1 sm:flex-initial cursor-pointer"
+          >
+            {isValidating ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                {t("apiKey.validating")}
+              </>
+            ) : validationState === "valid" ? (
+              t("apiKey.update")
+            ) : (
+              t("apiKey.saveAndUse")
+            )}
+          </Button>
+        </div>
       </div>
 
-      {!isCollapsed && (
-        <div className="px-4 pb-4 pt-1 space-y-3 border-t border-border">
-          <div className="relative">
-            <Input
-              type={showKey ? "text" : "password"}
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder={t('apiKey.enterKey')}
-              className={`pr-20 ${isKeyValid === true ? 'border-green-500' : isKeyValid === false ? 'border-red-500' : ''}`}
-            />
-            <Button
-              variant="ghost"
-              type="button"
-              onClick={() => setShowKey(!showKey)}
-              className="absolute right-0 top-0 h-full px-3 py-2 text-xs"
-            >
-              {showKey ? t('apiKey.hide') : t('apiKey.show')}
-            </Button>
-          </div>
-
-          {isKeyValid === true && (
-            <div className="flex items-center text-green-600 dark:text-green-400 text-sm">
-              <CheckCircle2 className="h-4 w-4 mr-1" />
-              {t('apiKey.isValid')}
-            </div>
-          )}
-
-          {isKeyValid === false && (
-            <div className="flex items-center text-red-600 dark:text-red-400 text-sm">
-              <AlertCircle className="h-4 w-4 mr-1" />
-              {t('apiKey.isInvalid')}
-            </div>
-          )}
-
-          <div className="flex items-center space-x-2">
+      {/* Row 3: Compact 1-line Footer */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+          <div className="flex items-center gap-2">
             <Checkbox
-              id="save-key"
+              id={saveCheckboxId}
               checked={saveKey}
-              onCheckedChange={(checked) => setSaveKey(checked as boolean)}
+              disabled={disabled || isValidating}
+              onCheckedChange={(checked) => handleToggleSavePreference(Boolean(checked))}
+              className="cursor-pointer"
             />
             <label
-              htmlFor="save-key"
-              className="text-sm text-muted-foreground leading-none cursor-pointer"
+              htmlFor={saveCheckboxId}
+              className="text-muted-foreground cursor-pointer select-none"
             >
-              {t('apiKey.saveInBrowser')}
+              {t("apiKey.saveInBrowser")}
             </label>
           </div>
 
-          <div className="flex justify-end gap-2 mt-2">
-            {apiKey && (
+          <a
+            href={storage.docsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={provider === "gemini" ? t("apiKey.getKey") : t("openrouter.getKey")}
+            className="inline-flex items-center gap-1 font-medium text-primary hover:underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          >
+            <span>{t("apiKey.getKey")}</span>
+            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="flex items-center min-w-0">
+          {isValidating ? (
+            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+              <Loader2 className="h-3 w-3 animate-spin shrink-0" aria-hidden="true" />
+              <span>{t("apiKey.validating")}</span>
+            </span>
+          ) : validationState === "valid" ? (
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{validLabel}</span>
+            </span>
+          ) : validationState === "invalid" ? (
+            <span className="inline-flex items-center gap-1.5 font-medium text-destructive">
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="break-words">{errorMessage || invalidFallback}</span>
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Row 4: Client-side & third-party processing notice */}
+      <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted-foreground">
+        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+        <span>
+          {t("apiKey.privacyNotice")}{" "}
+          <Link
+            href="/privacy"
+            className="font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm"
+          >
+            {t("apiKey.privacyPolicyLink")}
+          </Link>
+        </span>
+      </p>
+
+      {showWarningPopup && warningMessage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="openrouter-low-credits-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={() => setShowWarningPopup(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-500">
+                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3
+                  id="openrouter-low-credits-title"
+                  className="text-base font-semibold font-display text-amber-700 dark:text-amber-300"
+                >
+                  {t("openrouter.warningTitle")}
+                </h3>
+                <p className="mt-2 text-sm text-foreground leading-relaxed">
+                  {warningMessage}
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  {t("openrouter.freeModelsRecommendation")}
+                </p>
+              </div>
               <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={t("common.close")}
+                onClick={() => setShowWarningPopup(false)}
+                className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+            <div className="mt-5 flex justify-end">
+              <Button
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={handleClearKey}
-                disabled={!apiKey || isValidating}
+                onClick={() => setShowWarningPopup(false)}
+                className="rounded-lg cursor-pointer"
               >
-                {t('common.clear')}
+                {t("common.close")}
               </Button>
-            )}
-            <Button
-              size="sm"
-              onClick={handleSaveKey}
-              disabled={!apiKey || isValidating}
-              className={isValidating ? "opacity-80" : ""}
-            >
-              {isValidating ? t('apiKey.validating') : isKeyValid === true ? t('apiKey.update') : t('apiKey.saveAndUse')}
-            </Button>
+            </div>
           </div>
         </div>
       )}
     </div>
   );
-} 
+}
