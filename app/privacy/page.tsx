@@ -25,6 +25,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | SubtitleAI",
+    description:
+      "Learn how SubtitleAI handles API keys, subtitle files, browser localStorage, and opt-in Google Analytics with 100% client-side processing.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function PrivacyPolicyPage() {

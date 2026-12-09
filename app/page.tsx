@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SubtitleTranslator from "@/components/SubtitleTranslator";
+import HomeSeoSection, { HOME_FAQS } from "@/components/HomeSeoSection";
 
 export const metadata: Metadata = {
   title: {
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
     "Translate SRT, VTT, and ASS subtitle files into 47+ languages free in your browser using Google Gemini or OpenRouter AI, with live video preview and bilingual export.",
   alternates: {
     canonical: "/",
+    languages: {
+      en: "/",
+      vi: "/vi",
+      "x-default": "/",
+    },
   },
   openGraph: {
     title: "SubtitleAI - Free AI Subtitle Translator",
@@ -26,6 +32,13 @@ export const metadata: Metadata = {
     ],
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SubtitleAI - Free AI Subtitle Translator",
+    description:
+      "Translate SRT, VTT, and ASS subtitles into 47+ languages 100% client-side with Google Gemini or OpenRouter, live video preview, and bilingual export.",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -54,6 +67,19 @@ const softwareApplicationJsonLd = {
   ],
 };
 
+const faqPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: HOME_FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -63,9 +89,16 @@ export default function Home() {
           __html: JSON.stringify(softwareApplicationJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqPageJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section id="translator" className="scroll-mt-20">
         <SubtitleTranslator />
       </section>
+      <HomeSeoSection />
     </div>
   );
 }

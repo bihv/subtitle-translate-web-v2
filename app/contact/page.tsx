@@ -25,6 +25,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | SubtitleAI",
+    description:
+      "Get in touch with the SubtitleAI team via GitHub, email, or Facebook to report bugs, request features, or share feedback.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function ContactPage() {

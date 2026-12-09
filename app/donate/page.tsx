@@ -25,6 +25,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Support & Donate | SubtitleAI",
+    description:
+      "Support SubtitleAI to help keep free AI subtitle translation running and fund new features, model integrations, and improvements.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function DonatePage() {

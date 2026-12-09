@@ -36,17 +36,20 @@ export const metadata: Metadata = {
     template: "%s | SubtitleAI",
   },
   description:
-    "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter). Free, fast, and 100% browser-based subtitle translation tool.",
+    "Translate SRT, VTT, and ASS subtitles into 47+ languages with 100% client-side BYOK AI (Google Gemini & OpenRouter), bilingual export, and live video preview.",
   keywords: [
     "subtitle translator",
-    "ai subtitle",
+    "ai subtitle translator",
     "srt translator",
     "vtt translator",
     "ass translator",
-    "translate subtitles",
-    "gemini ai",
-    "openrouter",
-    "subtitle translation",
+    "bilingual subtitles",
+    "client-side subtitle translator",
+    "byok ai translator",
+    "47+ languages subtitle",
+    "live video subtitle preview",
+    "google gemini subtitle translator",
+    "openrouter subtitle translator",
   ],
   authors: [{ name: "SubtitleAI Team" }],
   creator: "SubtitleAI Team",
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SubtitleAI - Free AI Subtitle Translator",
     description:
-      "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter). Free, fast, and 100% browser-based.",
+      "Translate SRT, VTT, and ASS subtitles into 47+ languages with 100% client-side BYOK AI (Google Gemini & OpenRouter), bilingual export, and live video preview.",
     url: "/",
     siteName: "SubtitleAI",
     images: [
@@ -75,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SubtitleAI - Free AI Subtitle Translator",
     description:
-      "Translate SRT, VTT, and ASS subtitles into multiple languages using AI (Google Gemini, OpenRouter).",
+      "100% client-side BYOK subtitle translator for SRT, VTT & ASS into 47+ languages via Google Gemini & OpenRouter, with bilingual export and live video preview.",
     images: ["/og-image.jpg"],
   },
   icons: {

@@ -1,3 +1,12 @@
+const HIGH_PRIORITY_PATHS = new Set([
+  '/guide',
+  '/translate-srt',
+  '/translate-vtt',
+  '/translate-ass',
+  '/bilingual-subtitles',
+  '/vi',
+]);
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: 'https://translate.io.vn',
@@ -27,8 +36,8 @@ module.exports = {
     if (path === '/') {
       priority = 1.0;
     } 
-    // Trang /guide có độ ưu tiên cao
-    else if (path === '/guide') {
+    // Trang hướng dẫn và các landing page mục tiêu có độ ưu tiên cao
+    else if (HIGH_PRIORITY_PATHS.has(path)) {
       priority = 0.9;
     }
     
@@ -40,4 +49,4 @@ module.exports = {
       alternateRefs: config.alternateRefs ?? [],
     };
   },
-}; 
+};
