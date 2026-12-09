@@ -3,7 +3,7 @@ import type { FormatLandingPageProps } from "@/components/FormatLandingPage";
 import type { LocalizedLandingContent } from "@/components/FormatLandingView";
 import type { Locale } from "@/lib/i18n";
 
-export type FormatPageId = "srt" | "vtt" | "ass" | "bilingual";
+export type FormatPageId = "features" | "srt" | "vtt" | "ass" | "bilingual";
 
 interface LocalizedFormatPageData {
   metadata: {
@@ -29,6 +29,340 @@ interface FormatPageDefinition {
 }
 
 const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
+  features: {
+    enPath: "/features",
+    viPath: "/vi/features",
+    en: {
+      metadata: {
+        title: "Features — Free Client-Side AI Subtitle Translator",
+        description:
+          "Explore SubtitleAI features: 100% client-side BYOK translation with Google Gemini & OpenRouter, 3-line rolling context, 15–45 cue dynamic batching, SRT/VTT/ASS & bilingual export, and live video preview.",
+        ogAlt: "SubtitleAI Features Overview",
+        twitterDescription:
+          "100% browser-based AI subtitle translator using your own Gemini or OpenRouter API key. Supports SRT, VTT & ASS, 47+ languages, 3-line rolling context, bilingual export, and live video preview.",
+      },
+      content: {
+        badge: "Client-Side AI Subtitle Studio",
+        title: "SubtitleAI Features — Free, Private & Context-Aware Subtitle Translation",
+        subtitle:
+          "Translate SRT, WebVTT, and ASS subtitle files into 47+ languages 100% inside your browser using your own Google Gemini or OpenRouter API key. Keep dialogue cohesive with 3-line rolling context, preview cues over live video, and export monolingual or bilingual subtitles in one click.",
+        primaryCtaLabel: "Open Translator",
+        primaryCtaHref: "/",
+        secondaryCtaLabel: "Read User Guide",
+        secondaryCtaHref: "/guide",
+        trustPills: [
+          "100% Client-Side BYOK",
+          "Gemini & OpenRouter",
+          "3-Line Rolling Context",
+          "SRT / VTT / ASS & Bilingual",
+        ],
+        highlightsTitle: "Core Capabilities",
+        highlights: [
+          {
+            title: "100% Client-Side BYOK Privacy",
+            description:
+              "Bring your own Google Gemini or OpenRouter API key—both offer free-tier models such as Gemma 4 31B IT and OpenRouter :free models. Subtitles are sent directly from your browser to the AI provider, and keys stay in session memory unless you opt in to browser storage.",
+          },
+          {
+            title: "3-Line Rolling Context & 15–45 Dynamic Batching",
+            description:
+              "Automatically batches 15–45 cues across 2 concurrent workers and includes the previous 3 translated lines for consistent names and tone, backed by automatic HTTP 429 exponential backoff and 3-style AI Suggestions (Natural, Formal, Creative).",
+          },
+          {
+            title: "SRT, VTT & ASS Import with Cross & Bilingual Export",
+            description:
+              "Import .srt, .vtt, or .ass files (with automatic UTF-8 BOM removal and ASS {...} tag stripping), convert across formats on export, copy to clipboard, or download dual-language _bilingual_<language>.<ext> tracks.",
+          },
+          {
+            title: "Live Video Preview & Click-to-Seek",
+            description:
+              "Load a local MP4/WebM file or a direct CORS-enabled video URL inside Video Preview or desktop Split View. Switch overlays between Translated, Bilingual, and Original, and click any subtitle row to seek straight to that moment.",
+          },
+        ],
+        formatDetailsTitle: "Supported Formats & Workflow Tools",
+        formatDetails: [
+          {
+            label: "SubRip (.srt)",
+            detail:
+              "Preserves HH:MM:SS,mmm (and dot-separated millisecond) cue timestamps, keeps multi-line cues intact, and strips UTF-8 BOM headers automatically.",
+          },
+          {
+            label: "WebVTT (.vtt)",
+            detail:
+              "Recognizes WEBVTT headers, skips non-dialogue NOTE, STYLE, and REGION blocks, and supports both MM:SS.mmm and HH:MM:SS.mmm timestamps.",
+          },
+          {
+            label: "ASS / SSA (.ass)",
+            detail:
+              "Extracts [Events] Dialogue cues dynamically, strips inline {...} override tags and converts \\N/\\n breaks for clean AI translation, and writes clean v4.00+ ASS on export.",
+          },
+          {
+            label: "Prompts, Editing & Languages",
+            detail:
+              "Choose from 47+ preset languages or enter any custom language, customize the {language} prompt, edit lines inline (Enter to save, Shift+Enter for newline), and inspect pre-run token estimates.",
+          },
+        ],
+        workflowTitle: "4-Step Subtitle Translation Workflow",
+        workflowSteps: [
+          {
+            title: "Connect Gemini or OpenRouter",
+            description:
+              "Paste your own Google AI Studio Gemini key or OpenRouter API key in the Provider Setup Bar—no SubtitleAI account required.",
+          },
+          {
+            title: "Drop Your SRT, VTT, or ASS File",
+            description:
+              "Upload or drag and drop a subtitle file (or load the 1-click Sample SRT). SubtitleAI parses every cue locally in your browser.",
+          },
+          {
+            title: "Pick Language & Launch Batching",
+            description:
+              "Select from 47+ languages, tailor the {language} prompt if needed, review token estimates, and monitor live progress across workers.",
+          },
+          {
+            title: "Preview Video, Refine & Export",
+            description:
+              "Verify timing with click-to-seek Video Preview, refine phrasing with inline edit or 3-style AI Suggestions, and export SRT, VTT, ASS, or bilingual.",
+          },
+        ],
+        limitationsTitle: "Honest Limitations & Requirements",
+        limitations: [
+          "SubtitleAI processes one subtitle file at a time to keep rolling context and video preview aligned; drop a new file anytime to replace the current workspace.",
+          "For .ass files, inline {...} override tags (animations, karaoke, colors, or \\pos positioning) are stripped on import and are not preserved; exported .ass files use a standard Default style (and WebVTT NOTE/STYLE/REGION blocks are skipped on import).",
+          "Requires your own Google Gemini or OpenRouter API key and an internet connection. Live video preview supports local video files or direct CORS-enabled HTTP/HTTPS video URLs only (YouTube page links are not supported).",
+        ],
+        faqTitle: "Frequently Asked Questions",
+        faqs: [
+          {
+            question: "Is SubtitleAI free and private?",
+            answer:
+              "Yes. SubtitleAI is free to use with no sign-up and runs 100% in your browser. Your subtitle files and API keys never go through a SubtitleAI server—requests go straight from your browser to Google Gemini or OpenRouter, both of which offer free-tier models.",
+          },
+          {
+            question: "Can I translate one format and export to another or bilingual?",
+            answer:
+              "Yes. You can import .srt, .vtt, or .ass and export your translated or dual-language _bilingual_<language> file in any of those three formats.",
+          },
+          {
+            question: "Why can't I paste a YouTube link into Video Preview?",
+            answer:
+              "Browsers can only overlay local WebVTT tracks directly onto a local video file (such as MP4 or WebM) or a direct CORS-enabled HTTP/HTTPS video stream URL. Download the subtitle file first and pair it with a local video file or CORS-enabled URL to preview.",
+          },
+        ],
+        relatedLinksTitle: "Explore Tools, Formats & Guides",
+        relatedLinks: [
+          {
+            href: "/",
+            label: "Subtitle Translator",
+            description: "Open the browser-based AI studio workspace",
+          },
+          {
+            href: "/guide",
+            label: "User Guide",
+            description: "API key setup, prompt tips & keyboard shortcuts",
+          },
+          {
+            href: "/translate-srt",
+            label: "Translate SRT (.srt)",
+            description: "SubRip timing preservation & export",
+          },
+          {
+            href: "/translate-vtt",
+            label: "Translate WebVTT (.vtt)",
+            description: "HTML5 & course caption translation",
+          },
+          {
+            href: "/translate-ass",
+            label: "Translate ASS (.ass)",
+            description: "SubStation Alpha dialogue parsing",
+          },
+          {
+            href: "/bilingual-subtitles",
+            label: "Bilingual Subtitles",
+            description: "Dual-language export & video overlay mode",
+          },
+        ],
+      },
+      jsonLd: {
+        softwareName: "SubtitleAI - Free AI Subtitle Translator",
+        softwareDescription:
+          "Free 100% client-side AI subtitle translator for SRT, VTT, and ASS using Google Gemini and OpenRouter (BYOK) with 3-line rolling context, 47+ languages, bilingual export, and live video preview.",
+        breadcrumbName: "Features",
+        featureList: [
+          "100% client-side BYOK privacy with Google Gemini and OpenRouter",
+          "3-line rolling context and dynamic 15-45 cue batching",
+          "SRT, VTT, and ASS import with cross-format and bilingual export",
+          "47+ preset languages and customizable {language} prompts",
+          "Live video preview with click-to-seek and bilingual overlay",
+        ],
+      },
+    },
+    vi: {
+      metadata: {
+        title: "Tính năng — Trình Dịch Phụ Đề AI Miễn Phí",
+        description:
+          "Khám phá tính năng của SubtitleAI: dịch phụ đề SRT, VTT và ASS sang hơn 47 ngôn ngữ miễn phí 100% trên trình duyệt với Google Gemini hoặc OpenRouter (BYOK), ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
+        ogAlt: "Tổng quan tính năng SubtitleAI - Công cụ dịch phụ đề AI miễn phí",
+        twitterDescription:
+          "Công cụ dịch phụ đề SRT, VTT, ASS sang 47+ ngôn ngữ chạy 100% trên trình duyệt với Gemini & OpenRouter, ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
+      },
+      content: {
+        badge: "Công cụ dịch phụ đề AI phía trình duyệt",
+        title: "Tính năng SubtitleAI — Dịch Phụ Đề SRT, VTT & ASS Miễn Phí, Chuẩn Ngữ Cảnh",
+        subtitle:
+          "Dịch tệp phụ đề sang Tiếng Việt hoặc hơn 47 ngôn ngữ ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của chính bạn. Không tải tệp lên máy chủ trung gian, giữ ngữ cảnh hội thoại 3 dòng, xem trước trực tiếp cùng video và xuất phụ đề song ngữ chỉ với 1 nhấp chuột.",
+        primaryCtaLabel: "Mở công cụ dịch ngay",
+        primaryCtaHref: "/vi",
+        secondaryCtaLabel: "Xem hướng dẫn chi tiết",
+        secondaryCtaHref: "/vi/guide",
+        trustPills: [
+          "Miễn phí & Không cần đăng ký",
+          "100% phía trình duyệt (BYOK)",
+          "Gemini & OpenRouter",
+          "47+ Ngôn ngữ & Xuất song ngữ",
+        ],
+        highlightsTitle: "Tính năng nổi bật của SubtitleAI",
+        highlights: [
+          {
+            title: "Riêng tư tuyệt đối với kiến trúc BYOK 100% trình duyệt",
+            description:
+              "Bạn tự dùng khóa API Google Gemini hoặc OpenRouter (đều có các mô hình miễn phí như Gemma 4 31B IT hoặc OpenRouter Free). Tệp phụ đề gửi thẳng tới nhà cung cấp AI, khóa chỉ lưu trong phiên mặc định và chỉ lưu localStorage khi bạn chọn.",
+          },
+          {
+            title: "Ngữ cảnh nối tiếp 3 dòng & Chia lô 15–45 dòng thông minh",
+            description:
+              "Tự động chia lô 15–45 dòng trên 2 luồng song song, kèm 3 câu dịch liền trước để giữ nhất quán đại từ xưng hô, tên nhân vật và văn phong—cộng thêm tự động giãn cách HTTP 429 và Gợi ý AI 3 sắc thái.",
+          },
+          {
+            title: "Nhập SRT, VTT, ASS & Xuất chuyển đổi song ngữ",
+            description:
+              "Hỗ trợ .srt, .vtt và .ass, tự động xóa UTF-8 BOM và làm sạch thẻ {...} của ASS. Bạn có thể xuất chuyển đổi qua lại giữa 3 định dạng, sao chép nhanh hoặc xuất tệp song ngữ _bilingual_<ngôn_ngữ>.",
+          },
+          {
+            title: "Xem trước video trực tiếp & Nhấp từng dòng để tua",
+            description:
+              "Mở Xem trước video hoặc Chia đôi màn hình với tệp MP4/WebM từ máy hoặc URL video trực tiếp có hỗ trợ CORS. Chuyển lớp phủ Bản dịch, Song ngữ, Nguyên bản và nhấp từng dòng để tua video.",
+          },
+        ],
+        formatDetailsTitle: "Hỗ trợ chi tiết các định dạng phụ đề",
+        formatDetails: [
+          {
+            label: "SubRip (.srt)",
+            detail:
+              "Giữ nguyên chính xác mốc thời gian HH:MM:SS,mmm, hỗ trợ phụ đề nhiều dòng và đánh số lại thứ tự gọn gàng.",
+          },
+          {
+            label: "WebVTT (.vtt)",
+            detail:
+              "Xử lý phần đầu WEBVTT, bỏ qua khối NOTE/STYLE/REGION và hỗ trợ cả định dạng MM:SS.mmm lẫn HH:MM:SS.mmm.",
+          },
+          {
+            label: "ASS / SSA (.ass)",
+            detail:
+              "Đọc các dòng Dialogue trong [Events], tự động lọc thẻ định dạng {...} và chuyển đổi \\N/\\n để dịch sạch sẽ.",
+          },
+          {
+            label: "Xuất song ngữ & Tùy chỉnh Prompt",
+            detail:
+              "Chọn từ 47 ngôn ngữ cài sẵn hoặc nhập bất kỳ ngôn ngữ nào, chỉnh sửa mẫu prompt chứa biến {language} cho phim, anime hoặc tài liệu chuyên ngành.",
+          },
+        ],
+        workflowTitle: "Quy trình dịch phụ đề 4 bước",
+        workflowSteps: [
+          {
+            title: "Kết nối Gemini hoặc OpenRouter",
+            description:
+              "Dán khóa API miễn phí từ Google AI Studio (Gemini / Gemma 4) hoặc OpenRouter vào Thanh cấu hình nhà cung cấp.",
+          },
+          {
+            title: "Tải lên tệp SRT, VTT hoặc ASS",
+            description:
+              "Kéo thả tệp phụ đề của bạn (hoặc nhấn Thử phụ đề mẫu .srt để kiểm tra ngay trong 1 nhấp chuột).",
+          },
+          {
+            title: "Chọn ngôn ngữ & Bắt đầu dịch",
+            description:
+              "Chọn Tiếng Việt hoặc ngôn ngữ đích bất kỳ, xem ước tính token/chi phí trước khi chạy và theo dõi tiến độ từng lô.",
+          },
+          {
+            title: "Tinh chỉnh, xem thử & Xuất tệp",
+            description:
+              "Sửa trực tiếp trong bảng, thử 3 phương án Gợi ý từ AI, xem thử với video và tải xuống bản dịch đơn ngữ hoặc song ngữ.",
+          },
+        ],
+        limitationsTitle: "Lưu ý minh bạch khi sử dụng",
+        limitations: [
+          "SubtitleAI xử lý từng tệp phụ đề một để đảm bảo ngữ cảnh nối tiếp và xem trước video chính xác; khi xong bạn có thể kéo thả tệp mới để thay thế.",
+          "Với tệp .ass, các thẻ định dạng nội dòng dạng {...} (như hiệu ứng karaoke, vị trí, màu sắc) được loại bỏ khi nhập để AI dịch chính xác và tệp .ass xuất ra dùng style mặc định.",
+          "Cần kết nối internet và khóa API Google Gemini hoặc OpenRouter của chính bạn. Xem trước video qua URL chỉ hỗ trợ liên kết video trực tiếp có CORS (không hỗ trợ link trang YouTube).",
+        ],
+        faqTitle: "Câu hỏi thường gặp",
+        faqs: [
+          {
+            question: "SubtitleAI có miễn phí và bảo mật tệp phụ đề không?",
+            answer:
+              "Có. Công cụ SubtitleAI hoàn toàn miễn phí và chạy 100% trên trình duyệt của bạn. Phụ đề và khóa API không được tải lên máy chủ của SubtitleAI mà gửi trực tiếp tới Google Gemini hoặc OpenRouter; cả hai đều có các mô hình miễn phí.",
+          },
+          {
+            question: "Tôi có thể xuất phụ đề song ngữ Anh – Việt không?",
+            answer:
+              "Có. Sau khi dịch xong, nhấn Xuất phụ đề song ngữ để tải xuống tệp .srt, .vtt hoặc .ass chứa cả câu gốc và bản dịch Tiếng Việt (hoặc ngôn ngữ khác) trên mỗi mốc thời gian.",
+          },
+          {
+            question: "Vì sao không dán được link YouTube vào khung xem trước video?",
+            answer:
+              "Trình duyệt chỉ phát trực tiếp được tệp video nội bộ (MP4/WebM) hoặc URL video trực tiếp cho phép CORS. Bạn có thể tải xuống tệp phụ đề từ video trước rồi dùng video trên máy để xem trước.",
+          },
+        ],
+        relatedLinksTitle: "Khám phá thêm trang hướng dẫn & định dạng",
+        relatedLinks: [
+          {
+            href: "/vi",
+            label: "Công cụ dịch phụ đề",
+            description: "Mở trình dịch AI tiếng Việt ngay trên trình duyệt",
+          },
+          {
+            href: "/vi/guide",
+            label: "Hướng dẫn sử dụng",
+            description: "Cách lấy API key, tùy chỉnh prompt & phím tắt",
+          },
+          {
+            href: "/vi/translate-srt",
+            label: "Dịch tệp SRT",
+            description: "Hướng dẫn chi tiết định dạng SubRip (.srt)",
+          },
+          {
+            href: "/vi/translate-vtt",
+            label: "Dịch tệp WebVTT",
+            description: "Dịch phụ đề khóa học & HTML5 (.vtt)",
+          },
+          {
+            href: "/vi/translate-ass",
+            label: "Dịch tệp ASS",
+            description: "Xử lý hội thoại SubStation Alpha (.ass)",
+          },
+          {
+            href: "/vi/bilingual-subtitles",
+            label: "Tạo phụ đề song ngữ",
+            description: "Xuất song ngữ & xem trước song ngữ",
+          },
+        ],
+      },
+      jsonLd: {
+        softwareName: "SubtitleAI - Tính năng trình dịch phụ đề AI",
+        softwareDescription:
+          "Công cụ dịch phụ đề SRT, VTT và ASS miễn phí bằng AI (Google Gemini & OpenRouter) chạy 100% trên trình duyệt, hỗ trợ 47+ ngôn ngữ, xuất song ngữ và xem trước video.",
+        breadcrumbName: "Tính năng",
+        featureList: [
+          "Dịch phụ đề SRT, VTT và ASS miễn phí trên trình duyệt",
+          "Hỗ trợ khóa API Google Gemini và OpenRouter (BYOK)",
+          "Ngữ cảnh nối tiếp 3 dòng và chia lô 15–45 dòng",
+          "Xuất phụ đề đơn ngữ, song ngữ và chuyển đổi định dạng",
+          "Xem trước video trực tiếp đồng bộ từng dòng phụ đề",
+        ],
+      },
+    },
+  },
   srt: {
     enPath: "/translate-srt",
     viPath: "/vi/translate-srt",

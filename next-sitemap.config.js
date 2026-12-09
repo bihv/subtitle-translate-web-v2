@@ -1,10 +1,12 @@
 const HIGH_PRIORITY_PATHS = new Set([
+  '/features',
   '/guide',
   '/translate-srt',
   '/translate-vtt',
   '/translate-ass',
   '/bilingual-subtitles',
   '/vi',
+  '/vi/features',
   '/vi/guide',
   '/vi/translate-srt',
   '/vi/translate-vtt',

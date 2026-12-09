@@ -34,6 +34,7 @@ const vi = {
   },
   footer: {
     toolsNavigation: "Công cụ định dạng phụ đề và trang ngôn ngữ",
+    features: "Tính năng",
     translateSrt: "Dịch file SRT",
     translateVtt: "Dịch file VTT",
     translateAss: "Dịch file ASS",

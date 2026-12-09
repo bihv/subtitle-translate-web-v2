@@ -34,6 +34,7 @@ const en = {
   },
   footer: {
     toolsNavigation: "Subtitle format tools and language pages",
+    features: "Features",
     translateSrt: "SRT Translator",
     translateVtt: "VTT Translator",
     translateAss: "ASS Translator",

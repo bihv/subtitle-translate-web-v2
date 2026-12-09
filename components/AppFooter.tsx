@@ -33,6 +33,11 @@ const FOOTER_TOOL_LINKS: FooterToolLink[] = [
     labelKey: "footer.bilingualSubtitles",
   },
   {
+    href: "/features",
+    viHref: "/vi/features",
+    labelKey: "footer.features",
+  },
+  {
     href: "/vi",
     viHref: "/",
     labelKey: "footer.vietnamesePage",
