@@ -1,16 +1,24 @@
 import FormatLandingView, {
+  type LandingCodeSample,
+  type LandingComparisonRow,
+  type LandingComparisonSection,
   type LandingFaq,
   type LandingFormatDetail,
   type LandingHighlight,
+  type LandingPromptTemplate,
   type LandingRelatedLink,
   type LandingWorkflowStep,
   type LocalizedLandingContent,
 } from "@/components/FormatLandingView";
 
 export type {
+  LandingCodeSample,
+  LandingComparisonRow,
+  LandingComparisonSection,
   LandingFaq,
   LandingFormatDetail,
   LandingHighlight,
+  LandingPromptTemplate,
   LandingRelatedLink,
   LandingWorkflowStep,
   LocalizedLandingContent,

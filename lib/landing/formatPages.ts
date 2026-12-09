@@ -36,78 +36,104 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
       metadata: {
         title: "Features — Free Client-Side AI Subtitle Translator",
         description:
-          "Explore SubtitleAI features: 100% client-side BYOK translation with Google Gemini & OpenRouter, 3-line rolling context, 15–45 cue dynamic batching, SRT/VTT/ASS & bilingual export, and live video preview.",
+          "Explore SubtitleAI features: 100% client-side BYOK translation with 7 Google Gemini models & OpenRouter, 3-line rolling context, 15–45 cue dynamic batching, live Video Preview, and bilingual export.",
         ogAlt: "SubtitleAI Features Overview",
         twitterDescription:
           "100% browser-based AI subtitle translator using your own Gemini or OpenRouter API key. Supports SRT, VTT & ASS, 47+ languages, 3-line rolling context, bilingual export, and live video preview.",
       },
       content: {
         badge: "Client-Side AI Subtitle Studio",
-        title: "SubtitleAI Features — Free, Private & Context-Aware Subtitle Translation",
+        title:
+          "SubtitleAI Features — Free, Private & Context-Aware Subtitle Translation",
         subtitle:
-          "Translate SRT, WebVTT, and ASS subtitle files into 47+ languages 100% inside your browser using your own Google Gemini or OpenRouter API key. Keep dialogue cohesive with 3-line rolling context, preview cues over live video, and export monolingual or bilingual subtitles in one click.",
+          "Translate SRT, WebVTT, and ASS subtitle files into 47+ languages 100% inside your browser using your own Google Gemini or OpenRouter API key. Keep dialogue cohesive with 3-line rolling context, preview cues over live video, and export monolingual or bilingual tracks in one click.",
         primaryCtaLabel: "Open Translator",
         primaryCtaHref: "/",
         secondaryCtaLabel: "Read User Guide",
         secondaryCtaHref: "/guide",
         trustPills: [
           "100% Client-Side BYOK",
-          "Gemini & OpenRouter",
+          "7 Gemini & OpenRouter Models",
           "3-Line Rolling Context",
-          "SRT / VTT / ASS & Bilingual",
+          "15–45 Cue Dynamic Batching",
         ],
         highlightsTitle: "Core Capabilities",
         highlights: [
           {
             title: "100% Client-Side BYOK Privacy",
             description:
-              "Bring your own Google Gemini or OpenRouter API key—both offer free-tier models such as Gemma 4 31B IT and OpenRouter :free models. Subtitles are sent directly from your browser to the AI provider, and keys stay in session memory unless you opt in to browser storage.",
+              "Bring your own Google Gemini key (7 built-in models: Gemma 4 31B IT, Gemma 4 26B A4B IT, Gemini 3.8 Flash, Gemini 3.1 Flash-Lite, and Gemini 4 Hydrogen/Neon/Carbon) or OpenRouter key. Files go straight from your browser to the provider, and keys stay in session memory unless you opt in to browser storage.",
           },
           {
             title: "3-Line Rolling Context & 15–45 Dynamic Batching",
             description:
-              "Automatically batches 15–45 cues across 2 concurrent workers and includes the previous 3 translated lines for consistent names and tone, backed by automatic HTTP 429 exponential backoff and 3-style AI Suggestions (Natural, Formal, Creative).",
+              "Automatically sizes batches from 15 to 45 cues across 2 concurrent workers, feeds the previous 3 translated lines forward for consistent names and pronouns, applies HTTP 429 exponential backoff, and estimates token cost before you run.",
           },
           {
             title: "SRT, VTT & ASS Import with Cross & Bilingual Export",
             description:
-              "Import .srt, .vtt, or .ass files (with automatic UTF-8 BOM removal and ASS {...} tag stripping), convert across formats on export, copy to clipboard, or download dual-language _bilingual_<language>.<ext> tracks.",
+              "Drop .srt, .vtt, or .ass files (with automatic UTF-8 BOM stripping and ASS {...} tag cleaning), convert between formats on download, copy to clipboard, or export dual-language _bilingual_<language>.<ext> tracks.",
           },
           {
-            title: "Live Video Preview & Click-to-Seek",
+            title: "Live Video Preview, Split View & Click-to-Seek",
             description:
-              "Load a local MP4/WebM file or a direct CORS-enabled video URL inside Video Preview or desktop Split View. Switch overlays between Translated, Bilingual, and Original, and click any subtitle row to seek straight to that moment.",
+              "Pair a local MP4/WebM file or CORS-enabled video URL inside Video Preview or desktop Split View. Switch overlays between Translated, Bilingual, and Original, click any cue row to seek, or polish lines with 3-style AI Suggestions.",
           },
         ],
-        formatDetailsTitle: "Supported Formats & Workflow Tools",
+        formatDetailsTitle: "Workspace Architecture & Model Controls",
         formatDetails: [
           {
-            label: "SubRip (.srt)",
+            label: "Provider & Model Lineup",
             detail:
-              "Preserves HH:MM:SS,mmm (and dot-separated millisecond) cue timestamps, keeps multi-line cues intact, and strips UTF-8 BOM headers automatically.",
+              "Supports 7 Google AI Studio models (including free-tier Gemma 4 31B IT and Gemma 4 26B A4B IT) plus live OpenRouter model discovery with free :free community fallbacks.",
           },
           {
-            label: "WebVTT (.vtt)",
+            label: "Token & Cost Estimator",
             detail:
-              "Recognizes WEBVTT headers, skips non-dialogue NOTE, STYLE, and REGION blocks, and supports both MM:SS.mmm and HH:MM:SS.mmm timestamps.",
+              "Calculates projected input/output tokens and USD cost using the exact same dynamic batch size (15–45 cues) before starting translation.",
           },
           {
-            label: "ASS / SSA (.ass)",
+            label: "Inline Edit & AI Suggestions",
             detail:
-              "Extracts [Events] Dialogue cues dynamically, strips inline {...} override tags and converts \\N/\\n breaks for clean AI translation, and writes clean v4.00+ ASS on export.",
+              "Edit any row inline (Enter to save, Shift+Enter for newline), retry failed cues individually, or request Natural / Everyday, Formal / Academic, and Creative / Expressive rewrites.",
           },
           {
-            label: "Prompts, Editing & Languages",
+            label: "47+ Languages & Prompt Vars",
             detail:
-              "Choose from 47+ preset languages or enter any custom language, customize the {language} prompt, edit lines inline (Enter to save, Shift+Enter for newline), and inspect pre-run token estimates.",
+              "Pick from 47 preset target languages or type a custom language, and tailor the {language} prompt template for genre tone or domain terminology.",
           },
         ],
+        comparisonSection: {
+          title: "SubtitleAI vs. Cloud SaaS Tools vs. Raw AI Chat",
+          rows: [
+            {
+              label: "Privacy & File Handling",
+              summary:
+                "SubtitleAI processes files locally in your browser and sends requests straight to Gemini or OpenRouter. Cloud SaaS translators upload your scripts to third-party servers.",
+            },
+            {
+              label: "Pricing & Rate Limits",
+              summary:
+                "Zero SubtitleAI subscription or per-minute markup—use free-tier Gemma/Gemini or OpenRouter :free keys, or pay standard API token rates directly to your provider.",
+            },
+            {
+              label: "Timestamps & Cue Alignment",
+              summary:
+                "Unlike copy-pasting chunks into raw AI chat (which often merges cues or drifts timestamps), SubtitleAI indexes every cue in JSON batches and enforces exact length validation.",
+            },
+            {
+              label: "Video Review & Cross-Export",
+              summary:
+                "Built-in Video Preview, Split View, and cross-format export (.srt, .vtt, .ass, or bilingual) eliminate manual post-processing scripts.",
+            },
+          ],
+        },
         workflowTitle: "4-Step Subtitle Translation Workflow",
         workflowSteps: [
           {
             title: "Connect Gemini or OpenRouter",
             description:
-              "Paste your own Google AI Studio Gemini key or OpenRouter API key in the Provider Setup Bar—no SubtitleAI account required.",
+              "Paste your Google AI Studio Gemini key or OpenRouter API key in the Provider Setup Bar—no SubtitleAI account required.",
           },
           {
             title: "Drop Your SRT, VTT, or ASS File",
@@ -117,39 +143,39 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             title: "Pick Language & Launch Batching",
             description:
-              "Select from 47+ languages, tailor the {language} prompt if needed, review token estimates, and monitor live progress across workers.",
+              "Select from 47+ languages, customize the {language} prompt if needed, review pre-run token estimates, and monitor live progress.",
           },
           {
             title: "Preview Video, Refine & Export",
             description:
-              "Verify timing with click-to-seek Video Preview, refine phrasing with inline edit or 3-style AI Suggestions, and export SRT, VTT, ASS, or bilingual.",
+              "Verify timing with click-to-seek Video Preview, polish lines via inline edit or 3-style AI Suggestions, and export SRT, VTT, ASS, or bilingual.",
           },
         ],
-        limitationsTitle: "Honest Limitations & Requirements",
+        limitationsTitle: "Honest Limitations & Boundaries",
         limitations: [
-          "SubtitleAI processes one subtitle file at a time to keep rolling context and video preview aligned; drop a new file anytime to replace the current workspace.",
-          "For .ass files, inline {...} override tags (animations, karaoke, colors, or \\pos positioning) are stripped on import and are not preserved; exported .ass files use a standard Default style (and WebVTT NOTE/STYLE/REGION blocks are skipped on import).",
-          "Requires your own Google Gemini or OpenRouter API key and an internet connection. Live video preview supports local video files or direct CORS-enabled HTTP/HTTPS video URLs only (YouTube page links are not supported).",
+          "SubtitleAI processes one subtitle file at a time so rolling context and video preview remain synchronized; drop a new file anytime to replace the workspace.",
+          "Inline ASS {...} override tags (karaoke, animations, \\pos coordinates) and WebVTT NOTE/STYLE/REGION blocks are stripped on import; exported ASS uses a standard Default style.",
+          "Requires an active internet connection and your own Gemini or OpenRouter API key. Video Preview supports local video files or direct CORS-enabled URLs (YouTube page links are not supported).",
         ],
         faqTitle: "Frequently Asked Questions",
         faqs: [
           {
             question: "Is SubtitleAI free and private?",
             answer:
-              "Yes. SubtitleAI is free to use with no sign-up and runs 100% in your browser. Your subtitle files and API keys never go through a SubtitleAI server—requests go straight from your browser to Google Gemini or OpenRouter, both of which offer free-tier models.",
+              "Yes. SubtitleAI has no sign-up or subscription fee and runs 100% client-side. Your subtitle files and API keys never pass through a SubtitleAI server—requests go straight to Google Gemini or OpenRouter, both of which offer free-tier models.",
           },
           {
             question: "Can I translate one format and export to another or bilingual?",
             answer:
-              "Yes. You can import .srt, .vtt, or .ass and export your translated or dual-language _bilingual_<language> file in any of those three formats.",
+              "Yes. You can import .srt, .vtt, or .ass and download translated or dual-language _bilingual_<language> output in any of those three formats.",
           },
           {
             question: "Why can't I paste a YouTube link into Video Preview?",
             answer:
-              "Browsers can only overlay local WebVTT tracks directly onto a local video file (such as MP4 or WebM) or a direct CORS-enabled HTTP/HTTPS video stream URL. Download the subtitle file first and pair it with a local video file or CORS-enabled URL to preview.",
+              "Browsers can only render local WebVTT tracks directly over a local video file (MP4/WebM) or a direct CORS-enabled HTTP/HTTPS video stream URL. Download the subtitle file first and pair it with a local video file or CORS-enabled URL to preview.",
           },
         ],
-        relatedLinksTitle: "Explore Tools, Formats & Guides",
+        relatedLinksTitle: "Explore Format Guides & Specialized Workflows",
         relatedLinks: [
           {
             href: "/",
@@ -164,22 +190,22 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/translate-srt",
             label: "Translate SRT (.srt)",
-            description: "SubRip timing preservation & export",
+            description: "SubRip timing normalization & NLE editor workflows",
           },
           {
             href: "/translate-vtt",
             label: "Translate WebVTT (.vtt)",
-            description: "HTML5 & course caption translation",
+            description: "HTML5 <track>, LMS courses & NOTE/STYLE parsing",
           },
           {
             href: "/translate-ass",
             label: "Translate ASS (.ass)",
-            description: "SubStation Alpha dialogue parsing",
+            description: "Anime fansubbing, [Events] parsing & Aegisub notes",
           },
           {
             href: "/bilingual-subtitles",
             label: "Bilingual Subtitles",
-            description: "Dual-language export & video overlay mode",
+            description: "Dual-language immersion, shadowing & Split View",
           },
         ],
       },
@@ -189,11 +215,11 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           "Free 100% client-side AI subtitle translator for SRT, VTT, and ASS using Google Gemini and OpenRouter (BYOK) with 3-line rolling context, 47+ languages, bilingual export, and live video preview.",
         breadcrumbName: "Features",
         featureList: [
-          "100% client-side BYOK privacy with Google Gemini and OpenRouter",
+          "100% client-side BYOK privacy with 7 Google Gemini models and OpenRouter",
           "3-line rolling context and dynamic 15-45 cue batching",
           "SRT, VTT, and ASS import with cross-format and bilingual export",
           "47+ preset languages and customizable {language} prompts",
-          "Live video preview with click-to-seek and bilingual overlay",
+          "Live video preview, Split View, and 3-style AI Suggestions",
         ],
       },
     },
@@ -201,83 +227,109 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
       metadata: {
         title: "Tính năng — Trình Dịch Phụ Đề AI Miễn Phí",
         description:
-          "Khám phá tính năng của SubtitleAI: dịch phụ đề SRT, VTT và ASS sang hơn 47 ngôn ngữ miễn phí 100% trên trình duyệt với Google Gemini hoặc OpenRouter (BYOK), ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
+          "Khám phá tính năng SubtitleAI: dịch phụ đề SRT, VTT và ASS 100% trên trình duyệt với 7 mô hình Google Gemini & OpenRouter (BYOK), ngữ cảnh 3 dòng, chia lô 15–45 dòng, xem trước video và xuất song ngữ.",
         ogAlt: "Tổng quan tính năng SubtitleAI - Công cụ dịch phụ đề AI miễn phí",
         twitterDescription:
-          "Công cụ dịch phụ đề SRT, VTT, ASS sang 47+ ngôn ngữ chạy 100% trên trình duyệt với Gemini & OpenRouter, ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
+          "Trình dịch phụ đề SRT, VTT, ASS sang 47+ ngôn ngữ chạy 100% trên trình duyệt với Gemini & OpenRouter, ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
       },
       content: {
         badge: "Công cụ dịch phụ đề AI phía trình duyệt",
-        title: "Tính năng SubtitleAI — Dịch Phụ Đề SRT, VTT & ASS Miễn Phí, Chuẩn Ngữ Cảnh",
+        title:
+          "Tính năng SubtitleAI — Dịch Phụ Đề Miễn Phí, Riêng Tư & Chuẩn Ngữ Cảnh",
         subtitle:
-          "Dịch tệp phụ đề sang Tiếng Việt hoặc hơn 47 ngôn ngữ ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của chính bạn. Không tải tệp lên máy chủ trung gian, giữ ngữ cảnh hội thoại 3 dòng, xem trước trực tiếp cùng video và xuất phụ đề song ngữ chỉ với 1 nhấp chuột.",
+          "Dịch tệp SRT, WebVTT và ASS sang Tiếng Việt hoặc hơn 47 ngôn ngữ 100% ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của chính bạn. Giữ mạch hội thoại với ngữ cảnh 3 dòng, xem trước video trực tiếp và xuất bản đơn ngữ hoặc song ngữ chỉ với 1 nhấp chuột.",
         primaryCtaLabel: "Mở công cụ dịch ngay",
         primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn chi tiết",
         secondaryCtaHref: "/vi/guide",
         trustPills: [
-          "Miễn phí & Không cần đăng ký",
-          "100% phía trình duyệt (BYOK)",
-          "Gemini & OpenRouter",
-          "47+ Ngôn ngữ & Xuất song ngữ",
+          "100% Trình duyệt (BYOK)",
+          "7 Mô hình Gemini & OpenRouter",
+          "Ngữ cảnh nối tiếp 3 dòng",
+          "Chia lô 15–45 dòng",
         ],
         highlightsTitle: "Tính năng nổi bật của SubtitleAI",
         highlights: [
           {
             title: "Riêng tư tuyệt đối với kiến trúc BYOK 100% trình duyệt",
             description:
-              "Bạn tự dùng khóa API Google Gemini hoặc OpenRouter (đều có các mô hình miễn phí như Gemma 4 31B IT hoặc OpenRouter Free). Tệp phụ đề gửi thẳng tới nhà cung cấp AI, khóa chỉ lưu trong phiên mặc định và chỉ lưu localStorage khi bạn chọn.",
+              "Tự dùng khóa API Google Gemini (tích hợp sẵn 7 mô hình: Gemma 4 31B IT, Gemma 4 26B A4B IT, Gemini 3.8 Flash, Gemini 3.1 Flash-Lite và Gemini 4 Hydrogen/Neon/Carbon) hoặc OpenRouter. Tệp gửi thẳng tới nhà cung cấp AI và khóa chỉ lưu trong phiên trừ khi bạn chọn lưu trên trình duyệt.",
           },
           {
             title: "Ngữ cảnh nối tiếp 3 dòng & Chia lô 15–45 dòng thông minh",
             description:
-              "Tự động chia lô 15–45 dòng trên 2 luồng song song, kèm 3 câu dịch liền trước để giữ nhất quán đại từ xưng hô, tên nhân vật và văn phong—cộng thêm tự động giãn cách HTTP 429 và Gợi ý AI 3 sắc thái.",
+              "Tự động chọn kích thước lô 15–45 dòng trên 2 luồng song song, truyền kèm 3 câu dịch liền trước để giữ nhất quán đại từ xưng hô và tên riêng, tự động giãn cách HTTP 429 và ước tính token/chi phí trước khi chạy.",
           },
           {
             title: "Nhập SRT, VTT, ASS & Xuất chuyển đổi song ngữ",
             description:
-              "Hỗ trợ .srt, .vtt và .ass, tự động xóa UTF-8 BOM và làm sạch thẻ {...} của ASS. Bạn có thể xuất chuyển đổi qua lại giữa 3 định dạng, sao chép nhanh hoặc xuất tệp song ngữ _bilingual_<ngôn_ngữ>.",
+              "Hỗ trợ .srt, .vtt và .ass (tự xóa UTF-8 BOM và lọc thẻ {...} của ASS), chuyển đổi qua lại giữa 3 định dạng khi tải về, sao chép nhanh hoặc xuất tệp song ngữ _bilingual_<ngôn_ngữ>.<đuôi>.",
           },
           {
-            title: "Xem trước video trực tiếp & Nhấp từng dòng để tua",
+            title: "Xem trước video, Chia đôi màn hình & Nhấp để tua",
             description:
-              "Mở Xem trước video hoặc Chia đôi màn hình với tệp MP4/WebM từ máy hoặc URL video trực tiếp có hỗ trợ CORS. Chuyển lớp phủ Bản dịch, Song ngữ, Nguyên bản và nhấp từng dòng để tua video.",
+              "Mở tệp MP4/WebM từ máy hoặc URL video hỗ trợ CORS trong Xem trước video hoặc Chia đôi màn hình. Đổi lớp phủ Bản dịch / Song ngữ / Nguyên bản, nhấp từng dòng để tua video và tinh chỉnh bằng Gợi ý AI 3 sắc thái.",
           },
         ],
-        formatDetailsTitle: "Hỗ trợ chi tiết các định dạng phụ đề",
+        formatDetailsTitle: "Kiến trúc không gian làm việc & Điều khiển mô hình",
         formatDetails: [
           {
-            label: "SubRip (.srt)",
+            label: "Danh sách mô hình AI",
             detail:
-              "Giữ nguyên chính xác mốc thời gian HH:MM:SS,mmm, hỗ trợ phụ đề nhiều dòng và đánh số lại thứ tự gọn gàng.",
+              "Hỗ trợ 7 mô hình Google AI Studio (gồm Gemma 4 31B IT và Gemma 4 26B A4B IT miễn phí) cùng danh mục OpenRouter trực tiếp kèm các mô hình :free dự phòng.",
           },
           {
-            label: "WebVTT (.vtt)",
+            label: "Ước tính token & chi phí",
             detail:
-              "Xử lý phần đầu WEBVTT, bỏ qua khối NOTE/STYLE/REGION và hỗ trợ cả định dạng MM:SS.mmm lẫn HH:MM:SS.mmm.",
+              "Tính trước tổng token đầu vào/đầu ra và chi phí USD dựa trên đúng thuật toán chia lô 15–45 dòng trước khi bạn bấm dịch.",
           },
           {
-            label: "ASS / SSA (.ass)",
+            label: "Sửa trực tiếp & Gợi ý AI",
             detail:
-              "Đọc các dòng Dialogue trong [Events], tự động lọc thẻ định dạng {...} và chuyển đổi \\N/\\n để dịch sạch sẽ.",
+              "Chỉnh từng dòng trực tiếp (Enter để lưu, Shift+Enter xuống dòng), dịch lại từng dòng lỗi hoặc gọi 3 sắc thái Gợi ý AI: Tự nhiên, Trang trọng, Sáng tạo.",
           },
           {
-            label: "Xuất song ngữ & Tùy chỉnh Prompt",
+            label: "47+ ngôn ngữ & Biến {language}",
             detail:
-              "Chọn từ 47 ngôn ngữ cài sẵn hoặc nhập bất kỳ ngôn ngữ nào, chỉnh sửa mẫu prompt chứa biến {language} cho phim, anime hoặc tài liệu chuyên ngành.",
+              "Chọn từ 47 ngôn ngữ cài sẵn hoặc tự nhập ngôn ngữ đích bất kỳ, đồng thời tùy chỉnh prompt chứa {language} cho từng thể loại phim hoặc tài liệu.",
           },
         ],
+        comparisonSection: {
+          title: "So sánh SubtitleAI với Công cụ SaaS & Dán vào Chat AI thô",
+          rows: [
+            {
+              label: "Quyền riêng tư & Tải tệp",
+              summary:
+                "SubtitleAI xử lý tệp ngay trên trình duyệt và gọi thẳng tới Gemini hoặc OpenRouter. Công cụ SaaS đám mây tải kịch bản của bạn lên máy chủ bên thứ ba.",
+            },
+            {
+              label: "Chi phí & Giới hạn",
+              summary:
+                "Không phí thuê bao hay phụ thu mỗi phút—dùng miễn phí với Gemma/Gemini gói free hoặc mô hình :free trên OpenRouter, hoặc trả đúng giá token gốc cho nhà cung cấp.",
+            },
+            {
+              label: "Khớp mốc thời gian & Số dòng",
+              summary:
+                "Khác với việc dán từng đoạn vào chat AI dễ bị gộp dòng hoặc lệch timestamp, SubtitleAI đánh chỉ mục JSON từng câu và kiểm tra chặt số lượng dòng trả về.",
+            },
+            {
+              label: "Kiểm duyệt video & Xuất đa định dạng",
+              summary:
+                "Tích hợp sẵn Xem trước video, Chia đôi màn hình và xuất chuyển đổi .srt, .vtt, .ass hoặc song ngữ mà không cần script hậu kỳ.",
+            },
+          ],
+        },
         workflowTitle: "Quy trình dịch phụ đề 4 bước",
         workflowSteps: [
           {
             title: "Kết nối Gemini hoặc OpenRouter",
             description:
-              "Dán khóa API miễn phí từ Google AI Studio (Gemini / Gemma 4) hoặc OpenRouter vào Thanh cấu hình nhà cung cấp.",
+              "Dán khóa API miễn phí từ Google AI Studio (Gemini / Gemma 4) hoặc OpenRouter vào Thanh cấu hình nhà cung cấp—không cần đăng ký tài khoản.",
           },
           {
             title: "Tải lên tệp SRT, VTT hoặc ASS",
             description:
-              "Kéo thả tệp phụ đề của bạn (hoặc nhấn Thử phụ đề mẫu .srt để kiểm tra ngay trong 1 nhấp chuột).",
+              "Kéo thả tệp phụ đề của bạn (hoặc bấm Thử phụ đề mẫu .srt để kiểm tra ngay trong 1 nhấp chuột).",
           },
           {
             title: "Chọn ngôn ngữ & Bắt đầu dịch",
@@ -287,34 +339,34 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             title: "Tinh chỉnh, xem thử & Xuất tệp",
             description:
-              "Sửa trực tiếp trong bảng, thử 3 phương án Gợi ý từ AI, xem thử với video và tải xuống bản dịch đơn ngữ hoặc song ngữ.",
+              "Kiểm tra khớp thoại với video qua Chia đôi màn hình, sửa nhanh bằng Gợi ý AI 3 sắc thái và xuất bản dịch đơn ngữ hoặc song ngữ.",
           },
         ],
         limitationsTitle: "Lưu ý minh bạch khi sử dụng",
         limitations: [
-          "SubtitleAI xử lý từng tệp phụ đề một để đảm bảo ngữ cảnh nối tiếp và xem trước video chính xác; khi xong bạn có thể kéo thả tệp mới để thay thế.",
-          "Với tệp .ass, các thẻ định dạng nội dòng dạng {...} (như hiệu ứng karaoke, vị trí, màu sắc) được loại bỏ khi nhập để AI dịch chính xác và tệp .ass xuất ra dùng style mặc định.",
-          "Cần kết nối internet và khóa API Google Gemini hoặc OpenRouter của chính bạn. Xem trước video qua URL chỉ hỗ trợ liên kết video trực tiếp có CORS (không hỗ trợ link trang YouTube).",
+          "SubtitleAI xử lý từng tệp phụ đề một để giữ ngữ cảnh nối tiếp và xem trước video chính xác; kéo thả tệp mới bất kỳ lúc nào để thay thế.",
+          "Các thẻ định dạng nội dòng {...} của ASS (karaoke, hiệu ứng, tọa độ \\pos) và khối NOTE/STYLE/REGION của WebVTT được bỏ qua khi nhập; tệp .ass xuất ra dùng style Default.",
+          "Cần kết nối internet và khóa API Google Gemini hoặc OpenRouter của bạn. Xem trước video hỗ trợ tệp trên máy hoặc URL video trực tiếp có CORS (không hỗ trợ link YouTube).",
         ],
         faqTitle: "Câu hỏi thường gặp",
         faqs: [
           {
             question: "SubtitleAI có miễn phí và bảo mật tệp phụ đề không?",
             answer:
-              "Có. Công cụ SubtitleAI hoàn toàn miễn phí và chạy 100% trên trình duyệt của bạn. Phụ đề và khóa API không được tải lên máy chủ của SubtitleAI mà gửi trực tiếp tới Google Gemini hoặc OpenRouter; cả hai đều có các mô hình miễn phí.",
+              "Có. SubtitleAI hoàn toàn miễn phí, không cần tạo tài khoản và chạy 100% trên trình duyệt. Phụ đề và khóa API không qua máy chủ SubtitleAI mà gửi thẳng tới Google Gemini hoặc OpenRouter; cả hai đều có mô hình miễn phí.",
           },
           {
-            question: "Tôi có thể xuất phụ đề song ngữ Anh – Việt không?",
+            question: "Tôi có thể chuyển đổi định dạng hoặc xuất song ngữ Anh – Việt không?",
             answer:
-              "Có. Sau khi dịch xong, nhấn Xuất phụ đề song ngữ để tải xuống tệp .srt, .vtt hoặc .ass chứa cả câu gốc và bản dịch Tiếng Việt (hoặc ngôn ngữ khác) trên mỗi mốc thời gian.",
+              "Có. Bạn có thể nhập .srt, .vtt hoặc .ass rồi tải xuống bản dịch đơn ngữ hoặc song ngữ _bilingual_<ngôn_ngữ> ở bất kỳ định dạng nào trong 3 định dạng trên.",
           },
           {
             question: "Vì sao không dán được link YouTube vào khung xem trước video?",
             answer:
-              "Trình duyệt chỉ phát trực tiếp được tệp video nội bộ (MP4/WebM) hoặc URL video trực tiếp cho phép CORS. Bạn có thể tải xuống tệp phụ đề từ video trước rồi dùng video trên máy để xem trước.",
+              "Trình duyệt chỉ phát trực tiếp được lớp phủ WebVTT trên tệp video nội bộ (MP4/WebM) hoặc URL video HTTP/HTTPS cho phép CORS. Hãy tải tệp phụ đề về trước và ghép với tệp video trên máy để xem trước.",
           },
         ],
-        relatedLinksTitle: "Khám phá thêm trang hướng dẫn & định dạng",
+        relatedLinksTitle: "Khám phá thêm trang chuyên sâu theo định dạng",
         relatedLinks: [
           {
             href: "/vi",
@@ -329,22 +381,22 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/vi/translate-srt",
             label: "Dịch tệp SRT",
-            description: "Hướng dẫn chi tiết định dạng SubRip (.srt)",
+            description: "Chuẩn hóa mốc thời gian SubRip & quy trình dựng phim",
           },
           {
             href: "/vi/translate-vtt",
             label: "Dịch tệp WebVTT",
-            description: "Dịch phụ đề khóa học & HTML5 (.vtt)",
+            description: "HTML5 <track>, bài giảng LMS & lọc khối NOTE/STYLE",
           },
           {
             href: "/vi/translate-ass",
             label: "Dịch tệp ASS",
-            description: "Xử lý hội thoại SubStation Alpha (.ass)",
+            description: "Dịch anime/phim bộ, tách [Events] & so sánh Aegisub",
           },
           {
             href: "/vi/bilingual-subtitles",
             label: "Tạo phụ đề song ngữ",
-            description: "Xuất song ngữ & xem trước song ngữ",
+            description: "Học ngoại ngữ, shadowing & Chia đôi màn hình",
           },
         ],
       },
@@ -355,268 +407,333 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         breadcrumbName: "Tính năng",
         featureList: [
           "Dịch phụ đề SRT, VTT và ASS miễn phí trên trình duyệt",
-          "Hỗ trợ khóa API Google Gemini và OpenRouter (BYOK)",
+          "Hỗ trợ 7 mô hình Google Gemini và OpenRouter (BYOK)",
           "Ngữ cảnh nối tiếp 3 dòng và chia lô 15–45 dòng",
           "Xuất phụ đề đơn ngữ, song ngữ và chuyển đổi định dạng",
-          "Xem trước video trực tiếp đồng bộ từng dòng phụ đề",
+          "Xem trước video trực tiếp, Chia đôi màn hình và Gợi ý AI",
         ],
       },
     },
   },
+
   srt: {
     enPath: "/translate-srt",
     viPath: "/vi/translate-srt",
     en: {
       metadata: {
-        title: "Translate SRT Files Free with AI",
+        title: "Translate SRT Files Free — SubRip Parser & NLE Workflows",
         description:
-          "Translate SubRip (.srt) subtitle files into 47+ languages 100% client-side using your own Google Gemini or OpenRouter API key, with 3-line rolling context, video preview, and bilingual export.",
+          "Translate SubRip (.srt) files in your browser while normalizing dot timestamps, recovering missing cue IDs, stripping UTF-8 BOMs, and exporting clean .srt for YouTube Studio, CapCut, and Premiere Pro.",
         ogAlt: "Translate SRT Subtitles with SubtitleAI",
         twitterDescription:
-          "Free browser-based SRT subtitle translator powered by BYOK Gemini & OpenRouter. Preserves SubRip timestamps, supports 47+ languages, bilingual export, and live video preview.",
+          "SubRip (.srt) AI translator for YouTube, CapCut, and Premiere Pro. Normalizes H:MM:SS.mmm timings, recovers missing cue numbers, strips UTF-8 BOM, and exports clean or bilingual SRT.",
       },
       content: {
-        badge: "SubRip (.srt) AI Translator",
-        title: "Translate SRT Subtitle Files Online — Free & Client-Side",
+        badge: "SubRip (.srt) Engineering & NLE Guide",
+        title:
+          "Translate SRT Files — Built for YouTube, CapCut & Premiere Pro",
         subtitle:
-          "Upload any .srt file and translate dialogue into 47+ languages directly in your browser using Google Gemini or OpenRouter. SubRip timestamps stay intact while 3-line rolling context keeps names and tone consistent.",
+          "Real-world .srt files from auto-captioners and video editors often arrive with UTF-8 BOM headers, dot-separated milliseconds, or missing cue numbers. SubtitleAI normalizes every SubRip block locally before translating dialogue with 3-line rolling context.",
         primaryCtaLabel: "Translate SRT Now",
+        primaryCtaHref: "/",
+        secondaryCtaLabel: "Read User Guide",
+        secondaryCtaHref: "/guide",
+        trustPills: [
+          "HH:MM:SS,mmm Normalization",
+          "Auto Cue ID Recovery",
+          "UTF-8 BOM Stripping",
+          "YouTube / CapCut / Premiere Ready",
+        ],
+        highlightsTitle: "How SubtitleAI Handles Real-World .srt Files",
         highlights: [
           {
-            title: "Exact SubRip Timing Preservation",
+            title: "Timestamp & Separator Normalization",
             description:
-              "Parses cue IDs, HH:MM:SS,mmm timestamps (including dot-separated millisecond variants), and multi-line cues while stripping UTF-8 BOM headers automatically.",
+              "Accepts single-digit hours (0:00:01.500) and dot-separated milliseconds exported by web tools, then normalizes every cue to strict HH:MM:SS,mmm SubRip format.",
           },
           {
-            title: "3-Line Rolling Context & Dynamic Batches",
+            title: "Missing Cue ID Recovery",
             description:
-              "Automatically batches 15–45 cues across 2 concurrent workers and passes the previous 3 translated lines so character pronouns and terminology stay consistent.",
+              "If a block omits its numeric index line, the SubRip parser assigns sequential fallback IDs automatically without dropping dialogue or shifting timing offsets.",
           },
           {
-            title: "100% Client-Side BYOK Privacy",
+            title: "UTF-8 BOM & Multi-Line Safety",
             description:
-              "Your .srt files and Gemini or OpenRouter API keys never touch a SubtitleAI server. Keys stay in session memory unless you opt in to browser storage.",
+              "Strips leading UTF-8 BOM bytes (0xFEFF) on import and keeps intentional multi-line speaker turns inside the same cue block intact across export.",
           },
           {
-            title: "Cross-Format & Bilingual SRT Export",
+            title: "One-Click NLE & Bilingual Export",
             description:
-              "Export translated lines as .srt, convert directly to .vtt or .ass, copy to clipboard, or download a dual-language _bilingual_<lang>.srt file.",
+              "Download clean <filename>_<language>.srt for YouTube Studio, CapCut, or Premiere Pro, export dual-language _bilingual_<language>.srt, or cross-convert to .vtt / .ass.",
           },
         ],
-        formatDetailsTitle: "SRT (.srt) Format Support Details",
+        codeSample: {
+          title: "Real SubRip (.srt) Normalization & Translation Example",
+          subtitle:
+            "How SubtitleAI's SubRip parser cleans single-digit hours, dot-separated milliseconds, and missing cue numbers while preserving line breaks.",
+          inputLabel: "Input (.srt with UTF-8 BOM, dot ms & missing cue #2)",
+          inputCode: `1
+0:00:01.500 --> 0:00:04.250
+Hey everyone, welcome back
+to the studio!
+
+00:00:05.100 --> 00:00:07.800
+Today we're testing SubRip timing.`,
+          outputLabel: "Exported (example_vietnamese.srt)",
+          outputCode: `1
+00:00:01,500 --> 00:00:04,250
+Xin chào mọi người, chào mừng trở lại
+phòng thu!
+
+2
+00:00:05,100 --> 00:00:07,800
+Hôm nay chúng ta sẽ kiểm tra mốc thời gian SubRip.`,
+        },
+        formatDetailsTitle: "SubRip (.srt) Parser Specifications",
         formatDetails: [
           {
-            label: "Timestamp Handling",
+            label: "Cue Timestamp Regex",
             detail:
-              "Normalizes HH:MM:SS,mmm and HH:MM:SS.mmm SubRip cue timings cleanly without altering start or end offsets.",
+              "Matches (\\d{1,2}:\\d{2}:\\d{2}[,.]\\d{3}) --> (\\d{1,2}:\\d{2}:\\d{2}[,.]\\d{3}) and pads hours/minutes/seconds to HH:MM:SS,mmm.",
           },
           {
-            label: "Multi-Line & BOM Safe",
+            label: "Empty-Block Filtering",
             detail:
-              "Preserves multi-line cues inside each block and strips UTF-8 BOM markers so media players render UTF-8 characters reliably.",
+              "Skips trailing blank blocks or cues whose dialogue text is empty so empty timestamps never waste AI batch tokens.",
           },
           {
-            label: "Cross-Format Export",
+            label: "Export Naming Pattern",
             detail:
-              "Download as .srt, or convert translated or bilingual cues into WebVTT (.vtt) or SubStation Alpha (.ass) in one click.",
-          },
-          {
-            label: "Inline Editing & AI Suggestions",
-            detail:
-              "Edit any SRT line directly (Enter to save, Shift+Enter for newline) or generate 3 AI phrasing alternatives (Natural, Formal, Creative).",
+              "Saves monolingual files as <name>_<language>.srt and bilingual files as <name>_bilingual_<language>.srt in clean UTF-8.",
           },
         ],
-        workflowSteps: [
-          {
-            title: "Connect Gemini or OpenRouter",
-            description:
-              "Paste your Google AI Studio Gemini key or OpenRouter API key—both providers offer free-tier models such as Gemma 4 31B IT.",
-          },
-          {
-            title: "Drop Your .srt File",
-            description:
-              "Upload or drag and drop your .srt subtitle file (or test with the 1-click sample SRT). SubtitleAI parses every cue locally.",
-          },
-          {
-            title: "Pick Language & Start Batching",
-            description:
-              "Choose from 47 preset languages or enter a custom language, optionally customize the {language} prompt, and launch translation.",
-          },
-          {
-            title: "Preview Video & Export",
-            description:
-              "Verify lines against a local MP4/WebM or direct CORS-enabled video URL, then export as SRT, VTT, ASS, or bilingual SRT.",
-          },
-        ],
-        limitations: [
-          "SubtitleAI processes one .srt file at a time to keep rolling context and video preview accurate; drag and drop a new file anytime to replace it.",
-          "An active internet connection and your own Google Gemini or OpenRouter API key are required.",
-          "Live video preview supports local video files or direct CORS-enabled HTTP/HTTPS video URLs (YouTube page links are not supported).",
-        ],
+        promptTemplate: {
+          title: "YouTube & Short-Form Editor Prompt Template",
+          description:
+            "Paste this into Customize prompt when translating vlogs, tutorials, or Shorts for YouTube Studio, CapCut, or Premiere Pro. Keep {language} intact.",
+          promptLabel: "Prompt for tight NLE pacing (keep {language})",
+          promptText:
+            "Translate the following subtitle to {language} using natural spoken phrasing for video viewers. Keep each line concise (around 42 characters per line when possible) to match fast editing cuts, preserve any existing line breaks, and avoid adding speaker names or extra explanations.",
+        },
+        comparisonSection: {
+          title: "SRT Editor & Player Pitfalls Solved",
+          rows: [
+            {
+              label: "YouTube Studio Captions",
+              summary:
+                "YouTube rejects files with broken cue numbering or mixed timestamp separators. SubtitleAI outputs sequentially numbered HH:MM:SS,mmm blocks ready for direct upload.",
+            },
+            {
+              label: "CapCut Desktop & Web",
+              summary:
+                "CapCut exports sometimes use dot milliseconds or non-sequential IDs after manual trims. Re-exporting through SubtitleAI restores strict comma-millisecond SubRip numbering.",
+            },
+            {
+              label: "Premiere Pro & DaVinci Resolve",
+              summary:
+                "NLE caption tracks choke on stray whitespace blocks and encoding glitches. Clean UTF-8 export with normalized line endings imports cleanly onto your timeline.",
+            },
+            {
+              label: "VLC & Desktop Media Players",
+              summary:
+                "Accented characters (Vietnamese, French, Turkish, Polish) stay readable in UTF-8 without leftover BOM artifacts before cue #1.",
+            },
+          ],
+        },
+        faqTitle: "SubRip (.srt) Frequently Asked Questions",
         faqs: [
           {
-            question: "Will translating my .srt file change the subtitle timestamps?",
+            question:
+              "What if my .srt file uses dots (00:01:02.500) or is missing cue numbers?",
             answer:
-              "No. SubtitleAI translates only the dialogue text while keeping every cue's start and end timestamp aligned to the original .srt file.",
+              "SubtitleAI accepts both comma and dot millisecond separators (with 1- or 2-digit hours) and automatically recovers missing numeric cue IDs sequentially while keeping start and end timestamps unchanged.",
           },
           {
-            question: "Can I convert my translated SRT into VTT or ASS?",
+            question:
+              "Will multi-line dialogue inside a single SRT cue stay on separate lines?",
             answer:
-              "Yes. Use the export format selector to download your translated or bilingual subtitles as .srt, .vtt, or .ass regardless of the uploaded format.",
+              "Yes. Lines inside the same blank-line-delimited SubRip block are joined with newlines during parsing and written back inside the same timed cue on export.",
           },
           {
-            question: "Is there a free way to translate large SRT files?",
+            question:
+              "Can I clean up an auto-generated SRT without paying per video minute?",
             answer:
-              "SubtitleAI itself is free, and both Google Gemini (Gemma 4 31B IT, Gemma 4 26B A4B IT, free-tier Gemini Flash/Lite) and OpenRouter free models allow zero-cost translation within provider rate limits.",
+              "Yes. SubtitleAI runs locally in your browser at zero cost, and using free-tier Google Gemini (such as Gemma 4 31B IT) or OpenRouter :free models lets you translate long SRT files without per-minute SaaS fees.",
           },
         ],
+        relatedLinksTitle: "Other Formats & Guides",
         relatedLinks: [
           {
             href: "/translate-vtt",
             label: "Translate WebVTT (.vtt)",
-            description: "For HTML5 video players and online courses",
+            description: "HTML5 <track>, LMS courses & NOTE/STYLE parsing",
           },
           {
             href: "/translate-ass",
             label: "Translate ASS (.ass)",
-            description: "SubStation Alpha dialogue translation",
+            description: "Anime fansubbing, [Events] parsing & Aegisub notes",
           },
           {
             href: "/bilingual-subtitles",
             label: "Bilingual Subtitles",
-            description: "Dual-language export & video overlay mode",
+            description: "Dual-language export & Split View review",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI SRT Translator",
         softwareDescription:
-          "Free 100% client-side AI SRT subtitle translator using Google Gemini and OpenRouter with 3-line rolling context, 47+ languages, video preview, and bilingual export.",
+          "Free browser-based SubRip (.srt) AI translator for YouTube Studio, CapCut, and Premiere Pro. Normalizes dot-millisecond timestamps, recovers missing cue IDs, strips UTF-8 BOM, and exports clean or bilingual SRT.",
         breadcrumbName: "Translate SRT",
         featureList: [
-          "Parse and translate SubRip (.srt) files in the browser",
-          "Preserve exact SRT timestamps and multi-line cues",
-          "3-line rolling context and dynamic 15-45 cue batching",
-          "Export translated or bilingual SRT, VTT, and ASS files",
-          "Supports Google Gemini and OpenRouter BYOK API keys",
+          "Normalize H:MM:SS.mmm and HH:MM:SS,mmm SubRip timestamps",
+          "Automatic sequential cue ID recovery and UTF-8 BOM stripping",
+          "Preserve multi-line SubRip cues for YouTube, CapCut, and Premiere Pro",
+          "3-line rolling context and customizable {language} NLE prompt",
+          "Cross-export translated or bilingual SRT to VTT and ASS",
         ],
       },
     },
     vi: {
       metadata: {
-        title: "Dịch Tệp Phụ Đề SRT Miễn Phí Bằng AI",
+        title: "Dịch Tệp SRT Miễn Phí — Chuẩn Hóa SubRip cho YouTube, CapCut & Premiere",
         description:
-          "Dịch phụ đề SubRip (.srt) sang hơn 47 ngôn ngữ hoàn toàn trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn, giữ nguyên mốc thời gian, ngữ cảnh 3 dòng và xuất song ngữ.",
+          "Dịch phụ đề SubRip (.srt) ngay trên trình duyệt, tự chuẩn hóa mốc thời gian dùng dấu chấm, khôi phục số thứ tự bị thiếu, xóa UTF-8 BOM và xuất .srt sạch cho YouTube Studio, CapCut và Premiere Pro.",
         ogAlt: "Dịch phụ đề SRT miễn phí với SubtitleAI",
         twitterDescription:
-          "Công cụ dịch phụ đề SRT miễn phí chạy 100% trên trình duyệt với Gemini & OpenRouter. Giữ chuẩn mốc thời gian SubRip, hỗ trợ 47+ ngôn ngữ, xuất song ngữ và xem trước video.",
+          "Trình dịch phụ đề SRT (.srt) cho YouTube, CapCut & Premiere Pro. Chuẩn hóa H:MM:SS.mmm, khôi phục ID dòng bị thiếu, xóa UTF-8 BOM và xuất SRT đơn ngữ hoặc song ngữ.",
       },
       content: {
-        badge: "Trình dịch AI cho SubRip (.srt)",
-        title: "Dịch Tệp Phụ Đề SRT Trực Tuyến — Miễn Phí & Bảo Mật Trình Duyệt",
+        badge: "Kỹ thuật SubRip (.srt) & Quy trình dựng phim",
+        title:
+          "Dịch Tệp SRT — Tối Ưu cho YouTube Studio, CapCut & Premiere Pro",
         subtitle:
-          "Tải lên tệp .srt bất kỳ và dịch hội thoại sang hơn 47 ngôn ngữ ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. Mốc thời gian SubRip được giữ nguyên vẹn trong khi ngữ cảnh nối tiếp 3 dòng giúp tên nhân vật và văn phong luôn nhất quán.",
+          "Các tệp .srt từ công cụ tách lời tự động hay phần mềm dựng phim thường dính UTF-8 BOM, mốc thời gian dùng dấu chấm hoặc thiếu số thứ tự. SubtitleAI chuẩn hóa toàn bộ khối SubRip ngay trên trình duyệt trước khi dịch kèm ngữ cảnh 3 dòng.",
         primaryCtaLabel: "Dịch tệp SRT ngay",
         primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
         secondaryCtaHref: "/vi/guide",
         trustPills: [
-          "100% Trình duyệt (BYOK)",
-          "Gemini & OpenRouter",
-          "47+ Ngôn ngữ",
-          "Xuất song ngữ & Đa định dạng",
+          "Chuẩn hóa HH:MM:SS,mmm",
+          "Khôi phục số thứ tự dòng",
+          "Xóa ký tự UTF-8 BOM",
+          "Sẵn sàng cho YouTube / CapCut / Premiere",
         ],
-        highlightsTitle: "Tính năng nổi bật",
+        highlightsTitle: "Cách SubtitleAI xử lý các tệp .srt thực tế",
         highlights: [
           {
-            title: "Giữ nguyên chính xác mốc thời gian SubRip",
+            title: "Chuẩn hóa mốc thời gian & dấu phân cách",
             description:
-              "Phân tích số thứ tự dòng, mốc thời gian HH:MM:SS,mmm (bao gồm cả biến thể dùng dấu chấm) và phụ đề nhiều dòng, đồng thời tự động loại bỏ ký tự UTF-8 BOM.",
+              "Chấp nhận giờ 1 chữ số (0:00:01.500) và dấu chấm mili-giây từ các công cụ web, sau đó chuẩn hóa toàn bộ về chuẩn SubRip HH:MM:SS,mmm nghiêm ngặt.",
           },
           {
-            title: "Ngữ cảnh nối tiếp 3 dòng & Chia lô linh hoạt",
+            title: "Tự khôi phục số thứ tự dòng bị thiếu",
             description:
-              "Tự động chia lô 15–45 dòng trên 2 luồng xử lý song song và truyền kèm 3 câu dịch liền trước để giữ nhất quán đại từ xưng hô và thuật ngữ.",
+              "Nếu một khối phụ đề bị thiếu dòng số thứ tự phía trên, trình phân tích SubRip sẽ tự gán ID tuần tự mà không bỏ sót câu thoại hay làm lệch thời gian.",
           },
           {
-            title: "Riêng tư tuyệt đối với BYOK 100% phía trình duyệt",
+            title: "An toàn UTF-8 BOM & Phụ đề nhiều dòng",
             description:
-              "Tệp .srt và khóa API Gemini hoặc OpenRouter của bạn không bao giờ đi qua máy chủ SubtitleAI. Khóa chỉ lưu trong bộ nhớ phiên trừ khi bạn chọn lưu trên trình duyệt.",
+              "Loại bỏ byte UTF-8 BOM (0xFEFF) ở đầu tệp khi nhập và giữ nguyên ngắt dòng có chủ đích bên trong từng khối thoại khi xuất ra.",
           },
           {
-            title: "Xuất chuyển đổi định dạng & SRT song ngữ",
+            title: "Xuất chuẩn NLE & Song ngữ chỉ với 1 nhấp chuột",
             description:
-              "Xuất bản dịch ra .srt, chuyển đổi trực tiếp sang .vtt hoặc .ass, sao chép vào khay nhớ tạm hoặc tải về tệp song ngữ _bilingual_<ngôn_ngữ>.srt.",
+              "Tải về <tên_tệp>_<ngôn_ngữ>.srt sạch cho YouTube Studio, CapCut, Premiere Pro, xuất _bilingual_<ngôn_ngữ>.srt hoặc chuyển sang .vtt / .ass.",
           },
         ],
-        formatDetailsTitle: "Chi tiết hỗ trợ định dạng SRT (.srt)",
+        codeSample: {
+          title: "Ví dụ chuẩn hóa & dịch tệp SubRip (.srt) thực tế",
+          subtitle:
+            "Cách trình phân tích của SubtitleAI làm sạch giờ 1 chữ số, mili-giây dùng dấu chấm và khối thiếu số thứ tự nhưng vẫn giữ nguyên ngắt dòng.",
+          inputLabel: "Đầu vào (.srt có UTF-8 BOM, dấu chấm ms & thiếu số #2)",
+          inputCode: `1
+0:00:01.500 --> 0:00:04.250
+Hey everyone, welcome back
+to the studio!
+
+00:00:05.100 --> 00:00:07.800
+Today we're testing SubRip timing.`,
+          outputLabel: "Đầu ra xuất tệp (example_vietnamese.srt)",
+          outputCode: `1
+00:00:01,500 --> 00:00:04,250
+Xin chào mọi người, chào mừng trở lại
+phòng thu!
+
+2
+00:00:05,100 --> 00:00:07,800
+Hôm nay chúng ta sẽ kiểm tra mốc thời gian SubRip.`,
+        },
+        formatDetailsTitle: "Thông số kỹ thuật trình phân tích SubRip (.srt)",
         formatDetails: [
           {
-            label: "Xử lý mốc thời gian",
+            label: "Biểu thức mốc thời gian",
             detail:
-              "Chuẩn hóa sạch sẽ mốc thời gian SubRip HH:MM:SS,mmm và HH:MM:SS.mmm mà không làm lệch thời điểm bắt đầu hay kết thúc.",
+              "Khớp chuẩn (\\d{1,2}:\\d{2}:\\d{2}[,.]\\d{3}) --> (\\d{1,2}:\\d{2}:\\d{2}[,.]\\d{3}) và tự đệm số 0 về dạng HH:MM:SS,mmm.",
           },
           {
-            label: "Hỗ trợ nhiều dòng & BOM",
+            label: "Lọc khối rỗng",
             detail:
-              "Giữ nguyên phụ đề nhiều dòng trong mỗi khối và xóa ký tự UTF-8 BOM để mọi trình phát hiển thị chữ UTF-8 ổn định.",
+              "Bỏ qua các khối trống cuối tệp hoặc mốc thời gian không có lời thoại để không tốn token khi chạy lô AI.",
           },
           {
-            label: "Xuất chuyển đổi định dạng",
+            label: "Quy ước tên tệp xuất",
             detail:
-              "Tải xuống dưới dạng .srt hoặc chuyển đổi phụ đề đã dịch/song ngữ sang WebVTT (.vtt) hay SubStation Alpha (.ass) chỉ với 1 nhấp chuột.",
-          },
-          {
-            label: "Sửa trực tiếp & Gợi ý AI",
-            detail:
-              "Chỉnh sửa từng dòng SRT trực tiếp (Enter để lưu, Shift+Enter để xuống dòng) hoặc tạo 3 phương án diễn đạt từ AI (Tự nhiên, Trang trọng, Sáng tạo).",
+              "Lưu bản đơn ngữ là <tên>_<ngôn_ngữ>.srt và bản song ngữ là <tên>_bilingual_<ngôn_ngữ>.srt ở định dạng UTF-8 sạch.",
           },
         ],
-        workflowTitle: "Quy trình 4 bước",
-        workflowSteps: [
-          {
-            title: "Kết nối Gemini hoặc OpenRouter",
-            description:
-              "Dán khóa API Google AI Studio Gemini hoặc OpenRouter của bạn—cả hai đều có các mô hình miễn phí như Gemma 4 31B IT.",
-          },
-          {
-            title: "Tải lên tệp .srt của bạn",
-            description:
-              "Chọn hoặc kéo thả tệp phụ đề .srt (hoặc dùng thử phụ đề mẫu SRT với 1 nhấp chuột). SubtitleAI đọc toàn bộ dòng phụ đề ngay trên máy.",
-          },
-          {
-            title: "Chọn ngôn ngữ & Chạy dịch theo lô",
-            description:
-              "Chọn từ 47 ngôn ngữ cài sẵn hoặc tự nhập ngôn ngữ tùy chọn, chỉnh sửa mẫu prompt {language} nếu muốn và bắt đầu dịch.",
-          },
-          {
-            title: "Xem trước video & Xuất tệp",
-            description:
-              "Kiểm tra khớp thoại với tệp MP4/WebM trên máy hoặc URL video trực tiếp có CORS, rồi xuất ra SRT, VTT, ASS hoặc SRT song ngữ.",
-          },
-        ],
-        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
-        limitations: [
-          "SubtitleAI xử lý từng tệp .srt một để đảm bảo ngữ cảnh nối tiếp và xem trước video chính xác; bạn có thể kéo thả tệp mới bất kỳ lúc nào để thay thế.",
-          "Cần có kết nối internet và khóa API Google Gemini hoặc OpenRouter của chính bạn.",
-          "Tính năng xem trước video trực tiếp chỉ hỗ trợ tệp video trên máy hoặc URL HTTP/HTTPS video trực tiếp cho phép CORS (không hỗ trợ link trang YouTube).",
-        ],
-        faqTitle: "Câu hỏi thường gặp",
+        promptTemplate: {
+          title: "Mẫu Prompt tối ưu cho YouTube & Dựng phim ngắn",
+          description:
+            "Dán mẫu này vào mục Tùy chỉnh prompt khi dịch vlog, video hướng dẫn hoặc Shorts cho YouTube Studio, CapCut, Premiere Pro. Giữ nguyên biến {language}.",
+          promptLabel: "Prompt giữ nhịp cắt cảnh gọn (giữ {language})",
+          promptText:
+            "Dịch phụ đề sau sang {language} bằng văn nói tự nhiên cho người xem video. Giữ mỗi dòng ngắn gọn (khoảng dưới 42 ký tự mỗi dòng khi có thể) để khớp nhịp cắt cảnh nhanh, giữ nguyên các dấu xuống dòng sẵn có và không thêm tên người nói hay giải thích thừa.",
+        },
+        comparisonSection: {
+          title: "Khắc phục lỗi phổ biến trên phần mềm dựng phim & trình phát",
+          rows: [
+            {
+              label: "YouTube Studio Captions",
+              summary:
+                "YouTube từ chối tệp có số thứ tự lỗi hoặc lẫn dấu chấm/phẩy ở timestamp. SubtitleAI xuất lại từng khối HH:MM:SS,mmm đánh số tuần tự chuẩn xác.",
+            },
+            {
+              label: "CapCut Desktop & Web",
+              summary:
+                "Tệp xuất từ CapCut đôi khi sai số thứ tự sau khi cắt ghép. Chạy qua SubtitleAI giúp khôi phục đánh số SubRip và dấu phẩy mili-giây chuẩn.",
+            },
+            {
+              label: "Premiere Pro & DaVinci Resolve",
+              summary:
+                "Timeline dựng phim dễ lỗi khi gặp dòng trắng thừa hoặc lỗi mã hóa ký tự. Bản xuất UTF-8 sạch không BOM nhập thẳng vào timeline mượt mà.",
+            },
+            {
+              label: "VLC & Trình phát máy tính",
+              summary:
+                "Chữ tiếng Việt có dấu hiển thị sắc nét bằng UTF-8 mà không bị ký tự lạ ở đầu dòng phụ đề số 1.",
+            },
+          ],
+        },
+        faqTitle: "Câu hỏi thường gặp về định dạng SRT (.srt)",
         faqs: [
           {
-            question: "Dịch tệp .srt có làm thay đổi mốc thời gian phụ đề không?",
+            question:
+              "Nếu tệp .srt của tôi dùng dấu chấm (00:01:02.500) hoặc thiếu số thứ tự thì sao?",
             answer:
-              "Không. SubtitleAI chỉ dịch phần lời thoại và giữ nguyên mốc thời gian bắt đầu/kết thúc của từng dòng khớp với tệp .srt gốc.",
+              "SubtitleAI đọc được cả dấu phẩy lẫn dấu chấm mili-giây (với giờ 1 hoặc 2 chữ số) và tự khôi phục số thứ tự tuần tự bị thiếu mà vẫn giữ nguyên mốc thời gian bắt đầu và kết thúc.",
           },
           {
-            question: "Tôi có thể chuyển đổi tệp SRT đã dịch sang VTT hoặc ASS không?",
+            question:
+              "Phụ đề nhiều dòng trong cùng một khối SRT có giữ nguyên xuống dòng không?",
             answer:
-              "Có. Hãy dùng bộ chọn định dạng xuất để tải xuống phụ đề đơn ngữ hoặc song ngữ dưới dạng .srt, .vtt hoặc .ass bất kể định dạng tệp tải lên.",
+              "Có. Các dòng nằm trong cùng một khối SubRip được giữ nguyên dấu xuống dòng khi đọc và xuất lại đúng trong cùng mốc thời gian đó.",
           },
           {
-            question: "Có cách nào dịch miễn phí các tệp SRT dài không?",
+            question:
+              "Tôi có thể dịch tệp SRT dài mà không bị tính phí theo phút video không?",
             answer:
-              "Bản thân SubtitleAI hoàn toàn miễn phí, và cả Google Gemini (Gemma 4 31B IT, Gemma 4 26B A4B IT, Gemini Flash/Lite miễn phí) lẫn các mô hình miễn phí trên OpenRouter đều cho phép dịch không tốn phí trong giới hạn tốc độ của nhà cung cấp.",
+              "Có. SubtitleAI chạy miễn phí ngay trên trình duyệt, và khi dùng các mô hình miễn phí của Google Gemini (như Gemma 4 31B IT) hoặc OpenRouter :free, bạn có thể dịch tệp SRT dài mà không tốn phí SaaS theo phút.",
           },
         ],
         relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
@@ -624,289 +741,368 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/vi/translate-vtt",
             label: "Dịch WebVTT (.vtt)",
-            description: "Dành cho trình phát HTML5 và khóa học trực tuyến",
+            description: "HTML5 <track>, khóa học LMS & lọc khối NOTE/STYLE",
           },
           {
             href: "/vi/translate-ass",
             label: "Dịch ASS (.ass)",
-            description: "Dịch hội thoại SubStation Alpha (.ass)",
+            description: "Dịch anime, tách [Events] & so sánh với Aegisub",
           },
           {
             href: "/vi/bilingual-subtitles",
             label: "Phụ đề song ngữ",
-            description: "Xuất song ngữ & xem trước lớp phủ song ngữ",
+            description: "Xuất song ngữ & Chia đôi màn hình xem thử",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI - Trình dịch phụ đề SRT",
         softwareDescription:
-          "Công cụ dịch phụ đề SRT miễn phí chạy 100% trên trình duyệt với Google Gemini và OpenRouter, giữ ngữ cảnh 3 dòng, hỗ trợ 47+ ngôn ngữ, xem trước video và xuất song ngữ.",
+          "Công cụ dịch phụ đề SubRip (.srt) miễn phí trên trình duyệt cho YouTube Studio, CapCut và Premiere Pro. Chuẩn hóa mốc thời gian, khôi phục số thứ tự, xóa UTF-8 BOM và xuất SRT sạch hoặc song ngữ.",
         breadcrumbName: "Dịch SRT",
         featureList: [
-          "Phân tích và dịch tệp SubRip (.srt) ngay trên trình duyệt",
-          "Giữ nguyên chính xác mốc thời gian SRT và phụ đề nhiều dòng",
-          "Ngữ cảnh nối tiếp 3 dòng và chia lô tự động 15–45 dòng",
-          "Xuất bản dịch hoặc bản song ngữ sang SRT, VTT và ASS",
-          "Hỗ trợ khóa API BYOK Google Gemini và OpenRouter",
+          "Chuẩn hóa mốc thời gian SubRip H:MM:SS.mmm và HH:MM:SS,mmm",
+          "Khôi phục số thứ tự bị thiếu và xóa UTF-8 BOM tự động",
+          "Giữ nguyên phụ đề nhiều dòng cho YouTube, CapCut và Premiere Pro",
+          "Ngữ cảnh nối tiếp 3 dòng và prompt {language} tối ưu dựng phim",
+          "Chuyển đổi SRT đơn ngữ hoặc song ngữ sang VTT và ASS",
         ],
       },
     },
   },
+
   vtt: {
     enPath: "/translate-vtt",
     viPath: "/vi/translate-vtt",
     en: {
       metadata: {
-        title: "Translate WebVTT (.vtt) Subtitles with AI",
+        title: "Translate WebVTT (.vtt) Files — HTML5 <track> & LMS Course Captions",
         description:
-          "Translate WebVTT (.vtt) subtitles into 47+ languages free in your browser using Google Gemini or OpenRouter. Skips NOTE/STYLE/REGION blocks, supports MM:SS.mmm & HH:MM:SS.mmm, and exports VTT, SRT, ASS, or bilingual.",
+          "Translate WebVTT (.vtt) subtitles for HTML5 <track> players, Coursera/Udemy/LMS courses, and web accessibility. Automatically skips Kind:/Language: headers and NOTE/STYLE/REGION blocks while normalizing MM:SS.mmm cues.",
         ogAlt: "Translate WebVTT Subtitles with SubtitleAI",
         twitterDescription:
-          "Free client-side WebVTT (.vtt) AI translator powered by Gemini & OpenRouter. Skips NOTE/STYLE/REGION blocks, supports 47+ languages, and exports bilingual VTT or SRT/ASS.",
+          "WebVTT (.vtt) AI translator for HTML5 <track> and LMS courses. Skips WEBVTT metadata, NOTE, STYLE & REGION blocks, normalizes MM:SS.mmm cues, and exports valid WEBVTT or bilingual tracks.",
       },
       content: {
-        badge: "WebVTT (.vtt) AI Translator",
-        title: "Translate WebVTT (.vtt) Subtitles Online with AI",
+        badge: "WebVTT (.vtt) & HTML5 Accessibility Guide",
+        title:
+          "Translate WebVTT (.vtt) Files for HTML5 Video & Online Courses",
         subtitle:
-          "Translate HTML5 video captions, online course transcripts, and WebVTT (.vtt) files into 47+ languages 100% inside your browser using your own Gemini or OpenRouter API key.",
+          "WebVTT files carry header metadata, CSS STYLE rules, REGION layouts, and instructor NOTE comments that break naive translators. SubtitleAI strips non-dialogue blocks locally, normalizes MM:SS.mmm and H:MM:SS.mmm cues, and writes clean WEBVTT ready for <track> tags.",
         primaryCtaLabel: "Translate VTT Now",
+        primaryCtaHref: "/",
+        secondaryCtaLabel: "Read User Guide",
+        secondaryCtaHref: "/guide",
+        trustPills: [
+          "Skips NOTE / STYLE / REGION",
+          "MM:SS.mmm & HH:MM:SS.mmm",
+          "HTML5 <track> Ready",
+          "LMS & Accessibility Safe",
+        ],
+        highlightsTitle: "WebVTT Parsing Built for Web & Course Creators",
         highlights: [
           {
-            title: "Smart WebVTT Block Parsing",
+            title: "WEBVTT Header, Kind: & Language: Awareness",
             description:
-              "Handles WEBVTT headers (including Kind: and Language: metadata) and automatically skips NOTE, STYLE, and REGION blocks so comments and CSS are never sent as dialogue.",
+              "Recognizes top-of-file WEBVTT headers along with Kind: captions and Language: metadata so header lines never leak into cue #1.",
           },
           {
-            title: "Flexible VTT Timestamp Support",
+            title: "NOTE, STYLE & REGION Block Isolation",
             description:
-              "Supports both HH:MM:SS.mmm and MM:SS.mmm cue timestamps, strips UTF-8 BOM headers, and generates clean WEBVTT output.",
+              "Detects and skips NOTE reviewer comments, ::cue CSS STYLE blocks, and REGION definitions automatically—saving tokens and preventing translated CSS syntax errors.",
           },
           {
-            title: "Context-Aware & Rate-Limit Safe",
+            title: "Short MM:SS.mmm & Cue Settings Handling",
             description:
-              "Uses dynamic 15–45 cue batching with 3-line rolling context across 2 concurrent workers and automatic HTTP 429 exponential backoff.",
+              "Parses both compact MM:SS.mmm and full H:MM:SS.mmm timings even when trailing cue settings (such as align:start position:10%) appear on the timestamp line.",
           },
           {
-            title: "Live HTML5 Video Track Preview",
+            title: "HTML5 <track> & Cross-Format Flexibility",
             description:
-              "Watch your translated or bilingual WebVTT overlay directly on a local MP4/WebM file or CORS-enabled video URL, and click any row to seek.",
+              "Outputs valid WEBVTT for <video> elements, Coursera/Udemy/Moodle portals, or converts VTT lectures directly into .srt for desktop NLEs.",
           },
         ],
-        formatDetailsTitle: "WebVTT (.vtt) Format Support Details",
+        codeSample: {
+          title: "WebVTT Header/Block Filtering & HTML5 <track> Output",
+          subtitle:
+            "SubtitleAI skips WEBVTT metadata, NOTE comments, and STYLE CSS, normalizes MM:SS.mmm timings, and emits clean cues you can drop straight into an HTML5 <video> element.",
+          inputLabel: "Input (.vtt with Kind:, NOTE, STYLE & MM:SS.mmm)",
+          inputCode: `WEBVTT
+Kind: captions
+Language: en
+
+NOTE Instructor intro — do not translate
+
+STYLE
+::cue { color: #ffffff; }
+
+00:12.400 --> 00:15.850 align:start position:10%
+Welcome to Module 1: Web Accessibility.`,
+          outputLabel: "Exported (.vtt) + HTML5 <track> Integration",
+          outputCode: `WEBVTT
+
+1
+00:00:12.400 --> 00:00:15.850
+Chào mừng đến với Học phần 1: Khả năng tiếp cận Web.
+
+<!-- Embed in HTML5 <video> -->
+<video controls>
+  <source src="lesson-01.mp4" type="video/mp4" />
+  <track kind="captions" src="lesson-01_vietnamese.vtt" srclang="vi" label="Tiếng Việt" default />
+</video>`,
+        },
+        formatDetailsTitle: "WebVTT (.vtt) Technical Behavior",
         formatDetails: [
           {
-            label: "Header & Metadata",
+            label: "Header Metadata",
             detail:
-              "Recognizes WEBVTT headers with optional Kind: or Language: metadata and writes a valid WEBVTT header on export.",
+              "Reads WEBVTT headers (plus Kind:, Language:, etc.) and includes a defensive fallback if a malformed file omits the blank line before cue #1.",
           },
           {
-            label: "NOTE / STYLE / REGION",
+            label: "Non-Cue Blocks",
             detail:
-              "Automatically skips non-dialogue NOTE comments, STYLE CSS blocks, and REGION definitions during parsing.",
+              "Any block beginning with NOTE, STYLE, or REGION is skipped on import and is not re-emitted in exported .vtt output.",
           },
           {
-            label: "Timestamp Formats",
+            label: "Cue Settings & Output",
             detail:
-              "Accepts both MM:SS.mmm and HH:MM:SS.mmm timestamps (with optional cue settings) and formats valid WebVTT cue timings.",
-          },
-          {
-            label: "Cross-Format & Bilingual",
-            detail:
-              "Export translated output back to .vtt, convert to .srt or .ass, or download dual-language _bilingual_<lang>.vtt.",
+              "Trailing positioning attributes on timestamp lines are stripped during normalization, writing clean HH:MM:SS.mmm --> HH:MM:SS.mmm WEBVTT cues.",
           },
         ],
-        workflowSteps: [
-          {
-            title: "Configure Gemini or OpenRouter",
-            description:
-              "Add your own Google Gemini or OpenRouter API key in the Provider Setup Bar. Free community and Gemini models are supported.",
-          },
-          {
-            title: "Upload Your .vtt File",
-            description:
-              "Drag and drop a .vtt file onto the workspace. SubtitleAI strips BOM markers and isolates dialogue cues locally.",
-          },
-          {
-            title: "Translate with Rolling Context",
-            description:
-              "Select your target language from 47+ options, customize your prompt if needed, and monitor live token and progress stats.",
-          },
-          {
-            title: "Review & Export WebVTT",
-            description:
-              "Test cues with live Video Preview, refine lines with AI Suggestions, and download .vtt, .srt, .ass, or bilingual .vtt.",
-          },
-        ],
-        limitations: [
-          "SubtitleAI processes one .vtt file at a time; inline cue positioning settings on timestamp lines are not preserved in exported cues.",
-          "NOTE, STYLE, and REGION blocks are skipped on import and are not re-emitted in exported .vtt files.",
-          "Requires an internet connection and your own Gemini or OpenRouter API key; video preview requires a local file or direct CORS-enabled URL (no YouTube links).",
-        ],
+        promptTemplate: {
+          title: "Online Course & Technical Lecture Prompt Template",
+          description:
+            "Use this template in Customize prompt for Coursera/Udemy lectures, documentation walkthroughs, or accessible training videos. Keep {language} in place.",
+          promptLabel: "Prompt for LMS & technical captions (keep {language})",
+          promptText:
+            "Translate the following course subtitle to {language} in a clear, instructional tone suitable for accessible captions. Keep programming keywords, UI button labels, and technical acronyms accurate (retain English terms in parentheses where helpful) and avoid overly long sentences.",
+        },
+        comparisonSection: {
+          title: "WebVTT Integration & LMS Workflow Notes",
+          rows: [
+            {
+              label: "HTML5 <track> & CORS",
+              summary:
+                "Browsers block cross-origin .vtt <track> files unless the host returns Access-Control-Allow-Origin headers or the track is served from the same origin.",
+            },
+            {
+              label: "Coursera / Udemy / Moodle",
+              summary:
+                "Export clean UTF-8 WEBVTT with sequential cue IDs and HH:MM:SS.mmm timestamps—no stray NOTE blocks or malformed BOM headers to trigger LMS upload errors.",
+            },
+            {
+              label: "STYLE & Positioning Trade-off",
+              summary:
+                "Because STYLE, REGION, and inline cue positioning settings (like align:start) are stripped on import, re-add custom CSS ::cue styling afterward if your player requires fixed screen regions.",
+            },
+            {
+              label: "VTT-to-SRT Conversion",
+              summary:
+                "Need to bring a web lecture transcript into Premiere Pro or CapCut? Import .vtt and switch the export format dropdown to .srt in one click.",
+            },
+          ],
+        },
+        faqTitle: "WebVTT (.vtt) Frequently Asked Questions",
         faqs: [
           {
-            question: "Does SubtitleAI skip NOTE and STYLE blocks in WebVTT files?",
+            question:
+              "Does SubtitleAI translate NOTE comments or STYLE CSS blocks in .vtt files?",
             answer:
-              "Yes. The WebVTT parser skips WEBVTT header metadata, NOTE comments, STYLE blocks, and REGION blocks so only spoken subtitle cues are translated.",
+              "No. The WebVTT parser detects WEBVTT header metadata as well as NOTE, STYLE, and REGION blocks and skips them before batching, so only spoken subtitle cues reach the AI model.",
           },
           {
-            question: "Are MM:SS.mmm timestamps supported in .vtt files?",
+            question:
+              "Are short MM:SS.mmm timestamps and cue positioning tags supported?",
             answer:
-              "Yes. Both short MM:SS.mmm and full HH:MM:SS.mmm WebVTT timestamps are parsed accurately.",
+              "Yes. Both MM:SS.mmm and H:MM:SS.mmm timestamps (with optional trailing settings like align:start) are parsed accurately and normalized to HH:MM:SS.mmm on export.",
           },
           {
-            question: "Can I convert a WebVTT file into SRT after translating?",
+            question:
+              "Why won't my translated .vtt <track> load on an external CDN?",
             answer:
-              "Yes. You can import a .vtt file and choose SRT, VTT, or ASS in the export selector—both for monolingual and bilingual downloads.",
+              "HTML5 <video> <track> elements enforce CORS when the .vtt file is hosted on a different domain. Serve the .vtt file from the same origin or enable CORS headers on your CDN.",
           },
         ],
+        relatedLinksTitle: "Other Formats & Guides",
         relatedLinks: [
           {
             href: "/translate-srt",
             label: "Translate SRT (.srt)",
-            description: "SubRip subtitle translation & conversion",
+            description: "SubRip timing normalization & NLE workflows",
           },
           {
             href: "/translate-ass",
             label: "Translate ASS (.ass)",
-            description: "SubStation Alpha dialogue translation",
+            description: "Anime fansubbing, [Events] parsing & Aegisub notes",
           },
           {
             href: "/bilingual-subtitles",
             label: "Bilingual Subtitles",
-            description: "Dual-language WebVTT, SRT & ASS export",
+            description: "Dual-language study tracks & Split View review",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI WebVTT Translator",
         softwareDescription:
-          "Free 100% client-side AI WebVTT (.vtt) subtitle translator using Google Gemini and OpenRouter with NOTE/STYLE skipping, 47+ languages, and bilingual export.",
+          "Free browser-based WebVTT (.vtt) AI translator for HTML5 <track>, online courses, and web accessibility. Skips WEBVTT headers and NOTE/STYLE/REGION blocks, normalizes MM:SS.mmm cues, and exports VTT, SRT, or bilingual.",
         breadcrumbName: "Translate VTT",
         featureList: [
-          "Parse WebVTT (.vtt) headers and skip NOTE, STYLE, and REGION blocks",
-          "Support both HH:MM:SS.mmm and MM:SS.mmm VTT timestamps",
-          "3-line rolling context with Google Gemini and OpenRouter",
-          "Live HTML5 video preview and bilingual VTT export",
-          "Cross-export between VTT, SRT, and ASS",
+          "Skip WEBVTT headers (Kind:, Language:) and NOTE/STYLE/REGION blocks",
+          "Parse MM:SS.mmm, H:MM:SS.mmm, and trailing cue positioning settings",
+          "HTML5 <track> and LMS course-ready WEBVTT export",
+          "3-line rolling context and technical lecture {language} prompt",
+          "One-click VTT to SRT, ASS, or bilingual conversion",
         ],
       },
     },
     vi: {
       metadata: {
-        title: "Dịch Phụ Đề WebVTT (.vtt) Miễn Phí Bằng AI",
+        title: "Dịch WebVTT (.vtt) — Phụ Đề HTML5 <track> & Khóa Học LMS",
         description:
-          "Dịch phụ đề WebVTT (.vtt) sang hơn 47 ngôn ngữ miễn phí trên trình duyệt với Google Gemini hoặc OpenRouter. Tự động bỏ qua khối NOTE/STYLE/REGION, hỗ trợ MM:SS.mmm & HH:MM:SS.mmm, xuất VTT, SRT, ASS hoặc song ngữ.",
+          "Dịch phụ đề WebVTT (.vtt) cho trình phát HTML5 <track>, khóa học Coursera/Udemy/LMS và chuẩn tiếp cận web. Tự động bỏ qua phần đầu Kind:/Language: và các khối NOTE/STYLE/REGION, chuẩn hóa mốc MM:SS.mmm.",
         ogAlt: "Dịch phụ đề WebVTT với SubtitleAI",
         twitterDescription:
-          "Công cụ dịch phụ đề WebVTT (.vtt) chạy 100% trên trình duyệt với Gemini & OpenRouter. Bỏ qua khối NOTE/STYLE/REGION, hỗ trợ 47+ ngôn ngữ và xuất VTT song ngữ hoặc SRT/ASS.",
+          "Trình dịch WebVTT (.vtt) cho HTML5 <track> & khóa học LMS. Bỏ qua metadata WEBVTT, NOTE, STYLE, REGION, chuẩn hóa MM:SS.mmm và xuất WEBVTT sạch hoặc song ngữ.",
       },
       content: {
-        badge: "Trình dịch AI cho WebVTT (.vtt)",
-        title: "Dịch Phụ Đề WebVTT (.vtt) Trực Tuyến Bằng AI",
+        badge: "WebVTT (.vtt) & Hướng dẫn HTML5 / LMS",
+        title:
+          "Dịch Phụ Đề WebVTT (.vtt) cho Video HTML5 & Khóa Học Trực Tuyến",
         subtitle:
-          "Dịch phụ đề video HTML5, bài giảng trực tuyến và tệp WebVTT (.vtt) sang hơn 47 ngôn ngữ hoàn toàn trên trình duyệt bằng khóa API Gemini hoặc OpenRouter của chính bạn.",
+          "Tệp WebVTT thường chứa siêu dữ liệu đầu tệp, quy tắc CSS STYLE, vùng REGION và ghi chú NOTE dễ làm hỏng khi dịch thủ công. SubtitleAI tự lọc bỏ các khối phi hội thoại ngay trên trình duyệt, chuẩn hóa mốc MM:SS.mmm lẫn H:MM:SS.mmm và xuất tệp WEBVTT sạch cho thẻ <track>.",
         primaryCtaLabel: "Dịch tệp VTT ngay",
         primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
         secondaryCtaHref: "/vi/guide",
         trustPills: [
-          "100% Trình duyệt (BYOK)",
-          "Gemini & OpenRouter",
-          "47+ Ngôn ngữ",
-          "Xuất song ngữ & Đa định dạng",
+          "Bỏ qua NOTE / STYLE / REGION",
+          "MM:SS.mmm & HH:MM:SS.mmm",
+          "Chuẩn thẻ HTML5 <track>",
+          "Tối ưu khóa học LMS",
         ],
-        highlightsTitle: "Tính năng nổi bật",
+        highlightsTitle: "Xử lý WebVTT chuẩn cho lập trình web & giảng viên",
         highlights: [
           {
-            title: "Phân tích khối WebVTT thông minh",
+            title: "Nhận diện phần đầu WEBVTT, Kind: & Language:",
             description:
-              "Xử lý phần đầu WEBVTT (gồm siêu dữ liệu Kind: và Language:) và tự động bỏ qua các khối NOTE, STYLE, REGION để ghi chú hay CSS không bị gửi đi dịch như lời thoại.",
+              "Tự tách và bỏ qua dòng WEBVTT cùng các metadata như Kind: captions hay Language: để phần tiêu đề không bao giờ bị dịch nhầm thành câu thoại số 1.",
           },
           {
-            title: "Hỗ trợ linh hoạt mốc thời gian VTT",
+            title: "Tách biệt khối NOTE, STYLE & REGION",
             description:
-              "Hỗ trợ cả mốc thời gian HH:MM:SS.mmm và MM:SS.mmm, xóa ký tự UTF-8 BOM và xuất ra tệp WEBVTT chuẩn sạch.",
+              "Phát hiện và bỏ qua ghi chú NOTE, khối CSS ::cue STYLE và định nghĩa REGION tự động—tiết kiệm token và tránh lỗi cú pháp CSS bị dịch.",
           },
           {
-            title: "Giữ ngữ cảnh & Tự động tránh giới hạn tốc độ",
+            title: "Hỗ trợ mốc rút gọn MM:SS.mmm & tham số cue",
             description:
-              "Chia lô linh hoạt 15–45 dòng kèm ngữ cảnh nối tiếp 3 dòng trên 2 luồng song song, kết hợp tự động giãn cách theo cấp số nhân khi gặp HTTP 429.",
+              "Đọc chuẩn cả mốc ngắn MM:SS.mmm lẫn đầy đủ H:MM:SS.mmm ngay cả khi dòng thời gian có thêm tham số như align:start position:10%.",
           },
           {
-            title: "Xem trước trực tiếp trên video HTML5",
+            title: "Tương thích HTML5 <track> & Chuyển đổi sang SRT",
             description:
-              "Xem lớp phủ WebVTT đã dịch hoặc song ngữ trực tiếp trên tệp MP4/WebM từ máy hoặc URL video hỗ trợ CORS, và nhấp vào từng dòng để tua nhanh.",
+              "Xuất tệp WEBVTT hợp lệ cho thẻ <video>, hệ thống Coursera/Udemy/Moodle hoặc chuyển thẳng sang .srt cho phần mềm dựng phim.",
           },
         ],
-        formatDetailsTitle: "Chi tiết hỗ trợ định dạng WebVTT (.vtt)",
+        codeSample: {
+          title: "Ví dụ lọc khối WebVTT & Nhúng thẻ HTML5 <track>",
+          subtitle:
+            "SubtitleAI bỏ qua metadata WEBVTT, ghi chú NOTE và CSS STYLE, chuẩn hóa mốc MM:SS.mmm và tạo tệp .vtt sạch sẵn sàng nhúng vào thẻ <video>.",
+          inputLabel: "Đầu vào (.vtt có Kind:, NOTE, STYLE & MM:SS.mmm)",
+          inputCode: `WEBVTT
+Kind: captions
+Language: en
+
+NOTE Instructor intro — do not translate
+
+STYLE
+::cue { color: #ffffff; }
+
+00:12.400 --> 00:15.850 align:start position:10%
+Welcome to Module 1: Web Accessibility.`,
+          outputLabel: "Đầu ra (.vtt) + Nhúng HTML5 <track>",
+          outputCode: `WEBVTT
+
+1
+00:00:12.400 --> 00:00:15.850
+Chào mừng đến với Học phần 1: Khả năng tiếp cận Web.
+
+<!-- Nhúng vào HTML5 <video> -->
+<video controls>
+  <source src="lesson-01.mp4" type="video/mp4" />
+  <track kind="captions" src="lesson-01_vietnamese.vtt" srclang="vi" label="Tiếng Việt" default />
+</video>`,
+        },
+        formatDetailsTitle: "Chi tiết kỹ thuật trình phân tích WebVTT (.vtt)",
         formatDetails: [
           {
-            label: "Phần đầu & Siêu dữ liệu",
+            label: "Siêu dữ liệu đầu tệp",
             detail:
-              "Nhận diện phần đầu WEBVTT kèm metadata Kind: hoặc Language: tùy chọn và ghi lại phần đầu WEBVTT hợp lệ khi xuất tệp.",
+              "Đọc phần đầu WEBVTT (Kind:, Language:, v.v.) và có cơ chế dự phòng nếu tệp thiếu dòng trống trước câu thoại đầu tiên.",
           },
           {
-            label: "Khối NOTE / STYLE / REGION",
+            label: "Khối không phải hội thoại",
             detail:
-              "Tự động bỏ qua các khối chú thích NOTE, khối CSS STYLE và định nghĩa REGION không phải hội thoại trong lúc đọc tệp.",
+              "Mọi khối bắt đầu bằng NOTE, STYLE hoặc REGION đều bị bỏ qua khi nhập và không được ghi lại vào tệp .vtt xuất ra.",
           },
           {
-            label: "Định dạng mốc thời gian",
+            label: "Tham số vị trí & Đầu ra",
             detail:
-              "Chấp nhận cả mốc thời gian MM:SS.mmm lẫn HH:MM:SS.mmm (kèm thiết lập vị trí cue nếu có) và xuất lại đúng chuẩn WebVTT.",
-          },
-          {
-            label: "Đa định dạng & Song ngữ",
-            detail:
-              "Xuất bản dịch về .vtt, chuyển sang .srt hoặc .ass, hoặc tải về bản song ngữ _bilingual_<ngôn_ngữ>.vtt.",
+              "Các tham số căn chỉnh cuối dòng thời gian được làm sạch khi chuẩn hóa, xuất ra từng cue chuẩn HH:MM:SS.mmm --> HH:MM:SS.mmm.",
           },
         ],
-        workflowTitle: "Quy trình 4 bước",
-        workflowSteps: [
-          {
-            title: "Cấu hình Gemini hoặc OpenRouter",
-            description:
-              "Nhập khóa API Google Gemini hoặc OpenRouter của riêng bạn vào Thanh cấu hình nhà cung cấp. Hỗ trợ cả các mô hình miễn phí.",
-          },
-          {
-            title: "Tải lên tệp .vtt của bạn",
-            description:
-              "Kéo thả tệp .vtt vào không gian làm việc. SubtitleAI tự xóa BOM và tách riêng từng câu thoại ngay trên trình duyệt.",
-          },
-          {
-            title: "Dịch kèm ngữ cảnh nối tiếp",
-            description:
-              "Chọn ngôn ngữ đích trong hơn 47 lựa chọn, tùy chỉnh prompt nếu cần và theo dõi tiến độ cùng lượng token trực tiếp.",
-          },
-          {
-            title: "Kiểm tra & Xuất WebVTT",
-            description:
-              "Kiểm tra khớp thoại qua Xem trước video, tinh chỉnh bằng Gợi ý AI rồi tải xuống .vtt, .srt, .ass hoặc .vtt song ngữ.",
-          },
-        ],
-        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
-        limitations: [
-          "SubtitleAI xử lý từng tệp .vtt một; các tham số căn chỉnh vị trí nội dòng trên dòng thời gian không được giữ lại trong tệp xuất ra.",
-          "Các khối NOTE, STYLE và REGION được bỏ qua khi nhập và không được ghi lại vào tệp .vtt xuất ra.",
-          "Yêu cầu kết nối internet và khóa API Gemini hoặc OpenRouter của bạn; xem trước video cần tệp trên máy hoặc URL trực tiếp hỗ trợ CORS (không hỗ trợ link YouTube).",
-        ],
-        faqTitle: "Câu hỏi thường gặp",
+        promptTemplate: {
+          title: "Mẫu Prompt cho Bài giảng trực tuyến & Tài liệu kỹ thuật",
+          description:
+            "Dán mẫu này vào mục Tùy chỉnh prompt khi dịch bài giảng Coursera/Udemy, video lập trình hoặc đào tạo nội bộ. Giữ nguyên biến {language}.",
+          promptLabel: "Prompt cho phụ đề bài giảng LMS (giữ {language})",
+          promptText:
+            "Dịch phụ đề khóa học sau sang {language} với văn phong sư phạm rõ ràng, chuẩn mực cho phụ đề dễ tiếp cận. Giữ chính xác từ khóa lập trình, tên nút giao diện và thuật ngữ chuyên ngành (có thể giữ nguyên thuật ngữ tiếng Anh trong ngoặc nếu cần) và tránh câu quá dài.",
+        },
+        comparisonSection: {
+          title: "Lưu ý tích hợp WebVTT & Hệ thống LMS",
+          rows: [
+            {
+              label: "HTML5 <track> & CORS",
+              summary:
+                "Trình duyệt chặn tệp .vtt khác tên miền nếu máy chủ không bật header Access-Control-Allow-Origin hoặc không đặt cùng origin với trang web.",
+            },
+            {
+              label: "Coursera / Udemy / Moodle",
+              summary:
+                "Xuất bản WEBVTT UTF-8 sạch với số thứ tự liên tục và mốc HH:MM:SS.mmm—không dính khối NOTE hay ký tự BOM gây lỗi khi tải lên LMS.",
+            },
+            {
+              label: "Giới hạn với STYLE & REGION",
+              summary:
+                "Vì các khối STYLE, REGION và tham số vị trí như align:start bị bỏ qua khi nhập, hãy thêm lại CSS ::cue nếu trình phát của bạn cần cố định vị trí riêng.",
+            },
+            {
+              label: "Chuyển đổi VTT sang SRT",
+              summary:
+                "Cần đưa phụ đề khóa học web vào Premiere Pro hay CapCut? Nhập tệp .vtt và đổi định dạng xuất sang .srt chỉ với 1 nhấp chuột.",
+            },
+          ],
+        },
+        faqTitle: "Câu hỏi thường gặp về WebVTT (.vtt)",
         faqs: [
           {
-            question: "SubtitleAI có bỏ qua các khối NOTE và STYLE trong tệp WebVTT không?",
+            question:
+              "SubtitleAI có gửi các ghi chú NOTE hay khối CSS STYLE đi dịch không?",
             answer:
-              "Có. Trình phân tích WebVTT bỏ qua phần đầu metadata WEBVTT, ghi chú NOTE, khối STYLE và khối REGION để chỉ dịch những câu thoại thực sự.",
+              "Không. Trình phân tích WebVTT nhận diện phần đầu WEBVTT cũng như các khối NOTE, STYLE và REGION để bỏ qua trước khi chia lô, nên chỉ lời thoại thực sự được gửi tới mô hình AI.",
           },
           {
-            question: "Mốc thời gian dạng MM:SS.mmm trong tệp .vtt có được hỗ trợ không?",
+            question:
+              "Mốc thời gian rút gọn MM:SS.mmm và tham số căn lề cue có được hỗ trợ không?",
             answer:
-              "Có. Cả mốc thời gian rút gọn MM:SS.mmm và đầy đủ HH:MM:SS.mmm của WebVTT đều được đọc chính xác.",
+              "Có. Cả mốc MM:SS.mmm lẫn H:MM:SS.mmm (kèm các tham số cuối dòng như align:start) đều được đọc chuẩn và chuẩn hóa về HH:MM:SS.mmm khi xuất.",
           },
           {
-            question: "Tôi có thể chuyển đổi tệp WebVTT sang SRT sau khi dịch không?",
+            question:
+              "Vì sao thẻ <track> .vtt của tôi không hiển thị khi lưu trên CDN ngoài?",
             answer:
-              "Có. Bạn có thể nhập tệp .vtt rồi chọn SRT, VTT hoặc ASS ở mục định dạng xuất—áp dụng cho cả bản đơn ngữ lẫn bản song ngữ.",
+              "Thẻ <track> trong HTML5 <video> bắt buộc chính sách CORS khi tệp .vtt nằm ở tên miền khác. Hãy đặt tệp .vtt cùng tên miền hoặc bật header CORS trên CDN của bạn.",
           },
         ],
         relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
@@ -914,289 +1110,336 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/vi/translate-srt",
             label: "Dịch SRT (.srt)",
-            description: "Dịch và chuyển đổi phụ đề SubRip",
+            description: "Chuẩn hóa SubRip cho YouTube, CapCut & Premiere",
           },
           {
             href: "/vi/translate-ass",
             label: "Dịch ASS (.ass)",
-            description: "Dịch hội thoại SubStation Alpha (.ass)",
+            description: "Dịch anime, tách [Events] & so sánh với Aegisub",
           },
           {
             href: "/vi/bilingual-subtitles",
             label: "Phụ đề song ngữ",
-            description: "Xuất song ngữ WebVTT, SRT & ASS",
+            description: "Xuất song ngữ học ngoại ngữ & Chia đôi màn hình",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI - Trình dịch phụ đề WebVTT",
         softwareDescription:
-          "Công cụ dịch phụ đề WebVTT (.vtt) miễn phí 100% trên trình duyệt bằng Google Gemini và OpenRouter, tự động bỏ qua NOTE/STYLE, hỗ trợ 47+ ngôn ngữ và xuất song ngữ.",
+          "Công cụ dịch phụ đề WebVTT (.vtt) miễn phí trên trình duyệt cho HTML5 <track> và khóa học LMS. Tự động bỏ qua phần đầu WEBVTT và khối NOTE/STYLE/REGION, chuẩn hóa MM:SS.mmm và xuất VTT, SRT hoặc song ngữ.",
         breadcrumbName: "Dịch VTT",
         featureList: [
-          "Phân tích phần đầu WebVTT (.vtt) và bỏ qua khối NOTE, STYLE, REGION",
-          "Hỗ trợ cả mốc thời gian HH:MM:SS.mmm và MM:SS.mmm của VTT",
-          "Ngữ cảnh nối tiếp 3 dòng với Google Gemini và OpenRouter",
-          "Xem trước video HTML5 trực tiếp và xuất VTT song ngữ",
-          "Xuất chuyển đổi qua lại giữa VTT, SRT và ASS",
+          "Bỏ qua phần đầu WEBVTT (Kind:, Language:) và khối NOTE/STYLE/REGION",
+          "Hỗ trợ mốc MM:SS.mmm, H:MM:SS.mmm và tham số vị trí cue",
+          "Xuất WEBVTT hợp chuẩn cho HTML5 <track> và khóa học LMS",
+          "Ngữ cảnh nối tiếp 3 dòng và prompt {language} cho bài giảng",
+          "Chuyển đổi nhanh giữa VTT, SRT, ASS và phụ đề song ngữ",
         ],
       },
     },
   },
+
   ass: {
     enPath: "/translate-ass",
     viPath: "/vi/translate-ass",
     en: {
       metadata: {
-        title: "Translate ASS / SSA Subtitles with AI",
+        title: "Translate ASS / SSA Subtitles — Anime & Drama Fansubbing Guide",
         description:
-          "Translate SubStation Alpha (.ass) subtitles into 47+ languages free in your browser with Google Gemini or OpenRouter. Parses [Events] Dialogue lines, strips {...} override tags for clean translation, and exports ASS, SRT, or VTT.",
+          "Translate SubStation Alpha (.ass) subtitles in your browser for anime and drama fansubbing. Parses [Events] Dialogue columns dynamically, skips Comment: lines, strips {...} override tags while preserving \\N breaks, and writes clean v4.00+ ASS.",
         ogAlt: "Translate ASS Subtitles with SubtitleAI",
         twitterDescription:
-          "Free client-side ASS (.ass) subtitle translator using Gemini & OpenRouter. Extracts [Events] dialogue, strips {...} override tags cleanly, and exports ASS, SRT, VTT, or bilingual.",
+          "ASS (.ass) AI translator for anime & drama dialogue. Parses [Events] Dialogue:, strips {...} override tags, preserves \\N breaks & dialogue commas, and exports v4.00+ ASS, SRT, or VTT.",
       },
       content: {
-        badge: "SubStation Alpha (.ass) AI Translator",
-        title: "Translate ASS Subtitles Online — Clean Dialogue Parsing",
+        badge: "SubStation Alpha (.ass) & Fansubbing Guide",
+        title:
+          "Translate ASS Subtitles — Clean [Events] Dialogue for Anime & Drama",
         subtitle:
-          "Translate .ass subtitle files into 47+ languages 100% in your browser with your own Google Gemini or OpenRouter API key. SubtitleAI extracts [Events] Dialogue cues, strips inline {...} override tags for clean AI translation, and lets you export ASS, SRT, VTT, or bilingual subtitles.",
+          "Fansub .ass scripts pack karaoke templates, Comment: lines, and inline {\\pos...} override tags that cause raw AI prompts to hallucinate markup. SubtitleAI extracts spoken [Events] Dialogue cues cleanly, strips {\\...} tags, keeps \\N breaks, and writes standard v4.00+ ASS—or converts directly to SRT/VTT.",
         primaryCtaLabel: "Translate ASS Now",
+        primaryCtaHref: "/",
+        secondaryCtaLabel: "Read User Guide",
+        secondaryCtaHref: "/guide",
+        trustPills: [
+          "[Events] Column-Aware",
+          "Skips Comment: Lines",
+          "Strips {...} & Keeps \\N",
+          "v4.00+ ASS / SRT / VTT",
+        ],
+        highlightsTitle: "How SubtitleAI Parses SubStation Alpha (.ass)",
         highlights: [
           {
-            title: "Clean [Events] Dialogue Parsing",
+            title: "Dynamic [Events] Format: Parsing",
             description:
-              "Reads the [Events] Format: header columns dynamically (Start, End, Text) and ignores script metadata so only real spoken dialogue cues enter the translation queue.",
+              "Reads the [Events] Format: header to locate Start, End, and Text columns in any order, joins trailing commas inside Text so dialogue punctuation is never truncated, and skips Comment: rows.",
           },
           {
-            title: "Clean Override Tag Stripping",
+            title: "Inline {\\...} Override Cleaning & \\N Preservation",
             description:
-              "Strips inline {...} ASS override tags and converts \\N / \\n line breaks to standard newlines before translation so markup never confuses the AI model.",
+              "Removes inline {\\pos(...)}, {\\fad(...)}, and color/font override tags before translation while converting \\N and \\n line breaks into clean newlines (and back to \\N on ASS export).",
           },
           {
-            title: "Context-Aware Anime & Film Prompts",
+            title: "Centisecond Rounding & Carry-Over",
             description:
-              "Customize the {language} prompt for anime honorifics, character speech styles, or domain terms while 3-line rolling context keeps dialogue cohesive across scenes.",
+              "Maps h:mm:ss.cc ASS timestamps accurately into millisecond cues and uses carry-over centisecond rounding when writing Dialogue: 0,Start,End,Default,,0,0,0,,Text lines.",
           },
           {
-            title: "ASS, SRT, VTT & Bilingual Export",
+            title: "Anime Honorifics & Tone Consistency",
             description:
-              "Exports clean [Script Info] + [V4+ Styles] + [Events] .ass files using \\N line breaks (including two-line bilingual cues), or converts directly to .srt or .vtt.",
+              "Combine 3-line rolling context with a custom {language} fansub prompt so character speech styles, honorifics, and recurring attack names stay consistent across episodes.",
           },
         ],
-        formatDetailsTitle: "ASS (.ass) Format Support Details",
-        formatDetails: [
-          {
-            label: "[Events] Extraction",
-            detail:
-              "Parses Dialogue: rows using the file's [Events] Format: column positions for Start, End, and Text (preserving commas inside dialogue).",
-          },
-          {
-            label: "Inline {...} Tag Cleaning",
-            detail:
-              "Strips inline {\\...} ASS override tags on import and converts \\N/\\n markers into clean multi-line text for accurate translation.",
-          },
-          {
-            label: "ASS Output Structure",
-            detail:
-              "Generates a valid v4.00+ ASS script with a clean Default Arial style and converts line breaks (including bilingual pairs) back into \\N.",
-          },
-          {
-            label: "Cross-Format Conversion",
-            detail:
-              "Upload an .ass file and export translated or bilingual subtitles as .ass, .srt, or .vtt at any time.",
-          },
-        ],
-        workflowSteps: [
-          {
-            title: "Select Gemini or OpenRouter",
-            description:
-              "Connect your own Google Gemini or OpenRouter API key. Free-tier models like Gemma 4 31B IT or OpenRouter Free Models work out of the box.",
-          },
-          {
-            title: "Load Your .ass File",
-            description:
-              "Upload or drop your .ass file. SubtitleAI strips UTF-8 BOM and {...} override tags locally so cues are ready for translation.",
-          },
-          {
-            title: "Set Language & Genre Prompt",
-            description:
-              "Pick from 47+ languages and optionally add character or honorific instructions inside the customizable {language} prompt.",
-          },
-          {
-            title: "Refine & Export ASS / SRT / VTT",
-            description:
-              "Check timing in Video Preview (local MP4/WebM or CORS URL), tweak lines with AI Suggestions, and export .ass, .srt, .vtt, or bilingual.",
-          },
-        ],
-        limitations: [
-          "Inline {...} ASS override tags (such as custom animations, karaoke timing, colors, or \\pos positioning) are stripped on import and are not preserved in exported .ass files; exported .ass files use a standard Default style.",
-          "Processes one .ass file at a time; requires your own Google Gemini or OpenRouter API key and an internet connection.",
-          "Live video preview uses WebVTT overlays on local files or direct CORS-enabled video URLs (YouTube page links are not supported).",
-        ],
+        codeSample: {
+          title: "Real ASS [Events] Parsing & v4.00+ Output Example",
+          subtitle:
+            "Comment: lines and inline {\\...} override tags are stripped on import, \\N line breaks are preserved, and export writes a clean ScriptType: v4.00+ file with the Default style.",
+          inputLabel: "Input (.ass with Comment:, Sign style & {\\pos\\fad})",
+          inputCode: `[Script Info]
+ScriptType: v4.00+
+
+[V4+ Styles]
+Style: Sign,Arial,24,&H00FFFFFF,...
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Comment: 0,0:00:00.00,0:00:01.00,OP,,0,0,0,,Karaoke template
+Dialogue: 0,0:00:01.20,0:00:04.50,Sign,,0,0,0,,{\\pos(640,60)\\fad(200,200)}Line 1\\NLine 2`,
+          outputLabel: "Exported (clean v4.00+ Default ASS)",
+          outputCode: `[Script Info]
+Title: Generated by SubtitleAI
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:04.50,Default,,0,0,0,,Dòng 1\\NDòng 2`,
+        },
+        promptTemplate: {
+          title: "Anime & Drama Fansubbing Prompt Template",
+          description:
+            "Paste into Customize prompt for anime episodes, J-drama/K-drama dialogue, or donghua. Keep {language} intact so SubtitleAI injects your target language.",
+          promptLabel: "Prompt for anime & drama dialogue (keep {language})",
+          promptText:
+            "Translate the following anime/drama subtitle to {language}. Preserve character speech registers (casual, polite, or archaic), keep honorifics or relationship terms natural for {language} fansub readers, maintain existing line breaks, and keep lines concise for fast dialogue.",
+        },
+        comparisonSection: {
+          title: "Honest Comparison: SubtitleAI vs. Aegisub vs. Subtitle Edit",
+          rows: [
+            {
+              label: "Typesetting & {\\...} Override Tags",
+              summary:
+                "Aegisub and Subtitle Edit preserve multi-style fonts, \\pos sign placements, and karaoke timing. SubtitleAI strips {\\...} tags on import and outputs a single clean Default Arial style—use Aegisub afterward if you need custom typesetting.",
+            },
+            {
+              label: "Comment: & Karaoke Template Lines",
+              summary:
+                "SubtitleAI ignores Comment: lines completely so Aegisub karaoke templates and translator notes are never sent to the AI or re-emitted.",
+            },
+            {
+              label: "Context-Aware AI Translation",
+              summary:
+                "SubtitleAI excels at fast browser-based batch translation with 3-line rolling context, 7 Gemini models + OpenRouter, 3-style AI Suggestions, and zero local software install.",
+            },
+            {
+              label: "Cross-Format Export",
+              summary:
+                "Convert heavy .ass fansubs into lightweight .srt or .vtt (or bilingual ASS with \\N breaks) in one click for TVs, mobile players, and web embeds.",
+            },
+          ],
+        },
+        faqTitle: "ASS (.ass) Frequently Asked Questions",
         faqs: [
           {
-            question: "What happens to ASS {...} styling tags when I translate an .ass file?",
+            question:
+              "Are {\\pos}, {\\fad}, and custom [V4+ Styles] kept in exported .ass files?",
             answer:
-              "SubtitleAI strips inline {...} ASS override tags on import so the AI translates clean dialogue without broken markup. On export, it writes a clean v4.00+ ASS file with a standard Default style and \\N line breaks, or converts to SRT/VTT.",
+              "No. SubtitleAI strips inline {\\...} override tags (regex /\\{\\\\[^}]*\\}/g) on import so markup never corrupts AI output, and writes a clean v4.00+ ASS script using a standard Default Arial style. If you need complex sign typesetting, apply styling in Aegisub after translating dialogue.",
           },
           {
-            question: "Does SubtitleAI support bilingual ASS export?",
+            question:
+              "Does SubtitleAI break if an ASS Dialogue line contains commas?",
             answer:
-              "Yes. Choosing Export Bilingual Subtitle with ASS selected writes each cue with the original line and translated line separated by \\N.",
+              "No. After reading the [Events] Format: columns, the parser slices from the Text column index to the end of the line and rejoins with commas, preserving all spoken commas.",
           },
           {
-            question: "Can I convert an ASS file to SRT or VTT without keeping ASS formatting?",
+            question:
+              "How are multi-line cues and bilingual ASS lines represented on export?",
             answer:
-              "Yes. Upload your .ass file, translate it, and choose SRT or VTT in the export selector to download clean SubRip or WebVTT subtitles.",
+              "Standard newlines—including original + translated pairs in bilingual ASS exports—are converted to ASS \\N line breaks inside each Dialogue: row.",
           },
         ],
+        relatedLinksTitle: "Other Formats & Guides",
         relatedLinks: [
           {
             href: "/translate-srt",
             label: "Translate SRT (.srt)",
-            description: "Standard SubRip subtitle translation",
+            description: "Convert ASS dialogue to standard SubRip",
           },
           {
             href: "/translate-vtt",
             label: "Translate WebVTT (.vtt)",
-            description: "HTML5 & course caption translation",
+            description: "HTML5 <track>, LMS courses & NOTE/STYLE parsing",
           },
           {
             href: "/bilingual-subtitles",
             label: "Bilingual Subtitles",
-            description: "Dual-language study & review export",
+            description: "Dual-language ASS \\N & Split View review",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI ASS Translator",
         softwareDescription:
-          "Free 100% client-side AI ASS (.ass) subtitle translator using Google Gemini and OpenRouter. Extracts [Events] Dialogue cues, strips {...} override tags, and exports ASS, SRT, VTT, or bilingual.",
+          "Free browser-based SubStation Alpha (.ass) AI translator for anime and drama fansubbing. Parses [Events] Dialogue dynamically, skips Comment: rows, strips {...} override tags, preserves \\N breaks, and exports clean v4.00+ ASS, SRT, or VTT.",
         breadcrumbName: "Translate ASS",
         featureList: [
-          "Parse [Events] Dialogue lines from .ass subtitle files",
-          "Strip inline {...} ASS override tags and convert \\N line breaks",
-          "3-line rolling context and customizable prompts for anime & film",
-          "Export clean v4.00+ ASS, SRT, VTT, or bilingual subtitles",
-          "100% browser-based BYOK with Gemini and OpenRouter",
+          "Dynamic [Events] Format: column parsing and Comment: line skipping",
+          "Strip inline {\\...} ASS override tags and preserve \\N line breaks",
+          "Preserve commas inside Dialogue: text and round timestamps cleanly",
+          "Anime & drama {language} prompt with 3-line rolling context",
+          "Export clean v4.00+ ASS, bilingual ASS, SRT, or VTT",
         ],
       },
     },
     vi: {
       metadata: {
-        title: "Dịch Phụ Đề ASS / SSA Miễn Phí Bằng AI",
+        title: "Dịch Phụ Đề ASS / SSA — Hướng Dẫn Fansub Anime & Phim Bộ",
         description:
-          "Dịch phụ đề SubStation Alpha (.ass) sang hơn 47 ngôn ngữ miễn phí trên trình duyệt với Google Gemini hoặc OpenRouter. Tách dòng Dialogue trong [Events], làm sạch thẻ {...} để dịch chuẩn xác và xuất ASS, SRT hoặc VTT.",
+          "Dịch phụ đề SubStation Alpha (.ass) ngay trên trình duyệt cho anime và phim bộ. Tách cột Dialogue trong [Events] linh hoạt, bỏ qua dòng Comment:, lọc thẻ {...} nhưng giữ ngắt dòng \\N và xuất ASS v4.00+ sạch.",
         ogAlt: "Dịch phụ đề ASS với SubtitleAI",
         twitterDescription:
-          "Trình dịch phụ đề ASS (.ass) chạy 100% trên trình duyệt bằng Gemini & OpenRouter. Trích xuất hội thoại [Events], lọc thẻ {...} sạch sẽ và xuất ASS, SRT, VTT hoặc song ngữ.",
+          "Trình dịch phụ đề ASS (.ass) cho anime & phim bộ. Đọc cột [Events] Dialogue:, lọc thẻ {...}, giữ \\N & dấu phẩy thoại, xuất ASS v4.00+, SRT hoặc VTT.",
       },
       content: {
-        badge: "Trình dịch AI cho SubStation Alpha (.ass)",
-        title: "Dịch Phụ Đề ASS Trực Tuyến — Tách Hội Thoại Sạch Sẽ",
+        badge: "SubStation Alpha (.ass) & Hướng dẫn Fansub",
+        title:
+          "Dịch Phụ Đề ASS — Tách Hội Thoại [Events] Sạch cho Anime & Phim Bộ",
         subtitle:
-          "Dịch tệp phụ đề .ass sang hơn 47 ngôn ngữ 100% trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. SubtitleAI trích xuất các dòng Dialogue trong [Events], loại bỏ thẻ định dạng nội dòng {...} để AI dịch chuẩn xác và cho phép xuất ASS, SRT, VTT hoặc phụ đề song ngữ.",
+          "Tệp .ass của nhóm fansub thường chứa mẫu karaoke, dòng Comment: và thẻ định dạng {\\pos...} dễ khiến AI bị rối cú pháp. SubtitleAI trích xuất đúng các dòng Dialogue trong [Events], làm sạch thẻ {\\...}, giữ ngắt dòng \\N và xuất tệp ASS v4.00+ chuẩn—hoặc chuyển thẳng sang SRT/VTT.",
         primaryCtaLabel: "Dịch tệp ASS ngay",
         primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
         secondaryCtaHref: "/vi/guide",
         trustPills: [
-          "100% Trình duyệt (BYOK)",
-          "Gemini & OpenRouter",
-          "47+ Ngôn ngữ",
-          "Xuất song ngữ & Đa định dạng",
+          "Đọc cột [Events] linh hoạt",
+          "Bỏ qua dòng Comment:",
+          "Lọc {...} & Giữ \\N",
+          "Xuất ASS v4.00+ / SRT / VTT",
         ],
-        highlightsTitle: "Tính năng nổi bật",
+        highlightsTitle: "Cách SubtitleAI phân tích SubStation Alpha (.ass)",
         highlights: [
           {
-            title: "Tách dòng Dialogue trong [Events] sạch sẽ",
+            title: "Đọc cấu trúc cột Format: trong [Events]",
             description:
-              "Đọc cột Format: trong mục [Events] một cách linh hoạt (Start, End, Text) và bỏ qua phần metadata kịch bản để chỉ đưa lời thoại thực sự vào hàng đợi dịch.",
+              "Tự xác định vị trí cột Start, End và Text theo khai báo Format:, ghép lại phần văn bản sau cột Text để giữ nguyên mọi dấu phẩy trong lời thoại và tự bỏ qua các dòng Comment:.",
           },
           {
-            title: "Loại bỏ thẻ định dạng {...} gọn gàng",
+            title: "Làm sạch thẻ {\\...} nội dòng & Giữ ngắt dòng \\N",
             description:
-              "Loại bỏ các thẻ ghi đè {...} nội dòng của ASS và chuyển \\N / \\n thành xuống dòng chuẩn trước khi dịch để mã định dạng không làm nhiễu mô hình AI.",
+              "Loại bỏ các thẻ {\\pos(...)}, {\\fad(...)}, màu sắc hoặc phông chữ trước khi dịch, đồng thời chuyển \\N / \\n thành xuống dòng chuẩn (và đổi ngược về \\N khi xuất ASS).",
           },
           {
-            title: "Prompt ngữ cảnh cho Anime & Phim ảnh",
+            title: "Làm tròn phần trăm giây chuẩn xác",
             description:
-              "Tùy chỉnh prompt chứa biến {language} cho kính ngữ anime, cách xưng hô nhân vật hoặc thuật ngữ riêng, kết hợp ngữ cảnh nối tiếp 3 dòng xuyên suốt cảnh.",
+              "Quy đổi mốc thời gian h:mm:ss.cc của ASS sang mili-giây chính xác và xử lý nhớ khi làm tròn phần trăm giây lúc ghi dòng Dialogue: 0,Start,End,Default,,0,0,0,,Text.",
           },
           {
-            title: "Xuất ASS, SRT, VTT & Song ngữ",
+            title: "Nhất quán xưng hô & kính ngữ anime",
             description:
-              "Xuất tệp .ass chuẩn [Script Info] + [V4+ Styles] + [Events] dùng ngắt dòng \\N (kể cả phụ đề song ngữ 2 dòng), hoặc chuyển thẳng sang .srt và .vtt.",
+              "Kết hợp ngữ cảnh nối tiếp 3 dòng với mẫu prompt {language} cho anime/phim bộ để giữ xuyên suốt cách xưng hô (anh/em, tôi/cậu, senpai...) qua từng cảnh.",
           },
         ],
-        formatDetailsTitle: "Chi tiết hỗ trợ định dạng ASS (.ass)",
-        formatDetails: [
-          {
-            label: "Trích xuất [Events]",
-            detail:
-              "Đọc các dòng Dialogue: theo vị trí cột Start, End, Text trong khai báo Format: của mục [Events] (giữ nguyên dấu phẩy bên trong lời thoại).",
-          },
-          {
-            label: "Làm sạch thẻ {...}",
-            detail:
-              "Loại bỏ thẻ định dạng nội dòng {\\...} khi nhập tệp và đổi dấu \\N/\\n thành xuống dòng chuẩn để bản dịch tự nhiên, chính xác.",
-          },
-          {
-            label: "Cấu trúc đầu ra ASS",
-            detail:
-              "Tạo tệp ASS v4.00+ hợp lệ với style Default Arial gọn gàng và chuyển các dấu xuống dòng (gồm cả cặp dòng song ngữ) về \\N.",
-          },
-          {
-            label: "Chuyển đổi đa định dạng",
-            detail:
-              "Tải lên tệp .ass và xuất bản dịch đơn ngữ hoặc song ngữ dưới dạng .ass, .srt hoặc .vtt bất cứ lúc nào.",
-          },
-        ],
-        workflowTitle: "Quy trình 4 bước",
-        workflowSteps: [
-          {
-            title: "Chọn Gemini hoặc OpenRouter",
-            description:
-              "Kết nối khóa API Google Gemini hoặc OpenRouter của bạn. Các mô hình miễn phí như Gemma 4 31B IT hoặc OpenRouter Free hoạt động ngay.",
-          },
-          {
-            title: "Tải tệp .ass lên",
-            description:
-              "Chọn hoặc kéo thả tệp .ass. SubtitleAI tự động xóa UTF-8 BOM và lọc thẻ {...} ngay trên trình duyệt để sẵn sàng dịch.",
-          },
-          {
-            title: "Chọn ngôn ngữ & Prompt theo thể loại",
-            description:
-              "Chọn từ 47+ ngôn ngữ và bổ sung ghi chú xưng hô, kính ngữ vào prompt {language} tùy chỉnh nếu cần.",
-          },
-          {
-            title: "Tinh chỉnh & Xuất ASS / SRT / VTT",
-            description:
-              "Kiểm tra khớp thời gian qua Xem trước video (tệp MP4/WebM trên máy hoặc URL có CORS), chỉnh sửa bằng Gợi ý AI và xuất .ass, .srt, .vtt hoặc song ngữ.",
-          },
-        ],
-        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
-        limitations: [
-          "Các thẻ định dạng nội dòng {...} của ASS (như hiệu ứng chuyển động, karaoke, màu sắc hoặc tọa độ \\pos) bị loại bỏ khi nhập và không được giữ lại trong tệp .ass xuất ra; tệp .ass xuất ra dùng style Default tiêu chuẩn.",
-          "Xử lý từng tệp .ass một; yêu cầu kết nối internet và khóa API Google Gemini hoặc OpenRouter của riêng bạn.",
-          "Xem trước video trực tiếp dùng lớp phủ WebVTT trên tệp video nội bộ hoặc URL video trực tiếp cho phép CORS (không hỗ trợ link trang YouTube).",
-        ],
-        faqTitle: "Câu hỏi thường gặp",
+        codeSample: {
+          title: "Ví dụ tách [Events] & Xuất tệp ASS v4.00+ thực tế",
+          subtitle:
+            "Các dòng Comment: và thẻ định dạng {\\...} bị loại bỏ khi nhập, ngắt dòng \\N được giữ nguyên và tệp xuất ra dùng cấu trúc ScriptType: v4.00+ với style Default.",
+          inputLabel: "Đầu vào (.ass có Comment:, style Sign & {\\pos\\fad})",
+          inputCode: `[Script Info]
+ScriptType: v4.00+
+
+[V4+ Styles]
+Style: Sign,Arial,24,&H00FFFFFF,...
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Comment: 0,0:00:00.00,0:00:01.00,OP,,0,0,0,,Karaoke template
+Dialogue: 0,0:00:01.20,0:00:04.50,Sign,,0,0,0,,{\\pos(640,60)\\fad(200,200)}Line 1\\NLine 2`,
+          outputLabel: "Đầu ra xuất tệp (ASS v4.00+ Default sạch)",
+          outputCode: `[Script Info]
+Title: Generated by SubtitleAI
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:04.50,Default,,0,0,0,,Dòng 1\\NDòng 2`,
+        },
+        promptTemplate: {
+          title: "Mẫu Prompt cho Fansub Anime & Phim Bộ",
+          description:
+            "Dán mẫu này vào mục Tùy chỉnh prompt khi dịch tập phim anime, phim Nhật/Hàn hoặc hoạt hình Trung Quốc. Giữ nguyên biến {language}.",
+          promptLabel: "Prompt giữ sắc thái xưng hô anime/phim bộ (giữ {language})",
+          promptText:
+            "Dịch phụ đề anime/phim bộ sau sang {language}. Giữ đúng sắc thái xưng hô của từng nhân vật (thân mật, kính trọng hoặc cổ trang), xử lý tự nhiên các kính ngữ theo văn phong fansub {language}, giữ nguyên các dấu xuống dòng sẵn có và viết câu thoại gọn gàng.",
+        },
+        comparisonSection: {
+          title: "So sánh thực tế: SubtitleAI vs. Aegisub vs. Subtitle Edit",
+          rows: [
+            {
+              label: "Typeset & Thẻ định dạng {\\...}",
+              summary:
+                "Aegisub và Subtitle Edit giữ nguyên nhiều style phông chữ, tọa độ biển hiệu \\pos và hiệu ứng karaoke. SubtitleAI lọc bỏ thẻ {\\...} khi nhập và xuất style Default Arial gọn—hãy dùng Aegisub sau bước dịch nếu cần typeset phức tạp.",
+            },
+            {
+              label: "Dòng Comment: & Mẫu Karaoke",
+              summary:
+                "SubtitleAI bỏ qua hoàn toàn các dòng Comment: để mẫu karaoke hay ghi chú của biên dịch trong Aegisub không bị gửi đi dịch.",
+            },
+            {
+              label: "Dịch AI giữ ngữ cảnh trên trình duyệt",
+              summary:
+                "SubtitleAI vượt trội ở tốc độ dịch theo lô ngay trên trình duyệt với ngữ cảnh 3 dòng, 7 mô hình Gemini + OpenRouter và Gợi ý AI 3 sắc thái mà không cần cài phần mềm.",
+            },
+            {
+              label: "Chuyển đổi định dạng gọn nhẹ",
+              summary:
+                "Biến tệp fansub .ass nặng nề thành .srt hoặc .vtt nhẹ nhàng (hoặc ASS song ngữ dùng \\N) chỉ với 1 nhấp chuột để xem trên TV, điện thoại hoặc trình duyệt.",
+            },
+          ],
+        },
+        faqTitle: "Câu hỏi thường gặp về ASS (.ass)",
         faqs: [
           {
-            question: "Điều gì xảy ra với các thẻ style {...} khi tôi dịch tệp .ass?",
+            question:
+              "Thẻ {\\pos}, {\\fad} và các mục [V4+ Styles] tùy chỉnh có được giữ lại khi xuất .ass không?",
             answer:
-              "SubtitleAI loại bỏ các thẻ ghi đè nội dòng {...} khi nhập tệp để AI dịch lời thoại sạch mà không bị lỗi cú pháp. Khi xuất, công cụ tạo tệp ASS v4.00+ sạch với style Default chuẩn và dấu ngắt dòng \\N, hoặc chuyển sang SRT/VTT.",
+              "Không. SubtitleAI loại bỏ thẻ ghi đè nội dòng {\\...} khi nhập để mã định dạng không làm hỏng bản dịch AI, và xuất tệp ASS v4.00+ sạch với style Default Arial. Nếu cần typeset biển hiệu phức tạp, bạn nên căn chỉnh lại bằng Aegisub sau khi dịch xong lời thoại.",
           },
           {
-            question: "SubtitleAI có hỗ trợ xuất ASS song ngữ không?",
+            question:
+              "Dấu phẩy bên trong lời thoại của dòng Dialogue ASS có bị cắt mất không?",
             answer:
-              "Có. Khi chọn Xuất phụ đề song ngữ ở định dạng ASS, mỗi dòng phụ đề sẽ chứa nguyên văn và bản dịch ngăn cách nhau bởi \\N.",
+              "Không. Sau khi đọc cột Format: trong [Events], trình phân tích lấy toàn bộ phần từ cột Text đến hết dòng và nối lại bằng dấu phẩy nên không mất dấu câu.",
           },
           {
-            question: "Tôi có thể chuyển tệp ASS sang SRT hoặc VTT mà không cần giữ định dạng ASS không?",
+            question:
+              "Phụ đề nhiều dòng và phụ đề ASS song ngữ được định dạng ra sao khi xuất?",
             answer:
-              "Có. Bạn chỉ cần tải lên tệp .ass, dịch xong và chọn SRT hoặc VTT ở mục định dạng xuất để tải về tệp SubRip hoặc WebVTT sạch sẽ.",
+              "Mọi dấu xuống dòng chuẩn—bao gồm cả cặp câu gốc + bản dịch khi xuất ASS song ngữ—đều được chuyển thành ký tự ngắt dòng \\N bên trong từng dòng Dialogue:.",
           },
         ],
         relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
@@ -1204,289 +1447,302 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/vi/translate-srt",
             label: "Dịch SRT (.srt)",
-            description: "Dịch phụ đề SubRip tiêu chuẩn",
+            description: "Chuyển hội thoại ASS sang SubRip tiêu chuẩn",
           },
           {
             href: "/vi/translate-vtt",
             label: "Dịch WebVTT (.vtt)",
-            description: "Dịch phụ đề HTML5 & khóa học",
+            description: "HTML5 <track>, khóa học LMS & lọc khối NOTE/STYLE",
           },
           {
             href: "/vi/bilingual-subtitles",
             label: "Phụ đề song ngữ",
-            description: "Xuất song ngữ cho việc học & đối chiếu",
+            description: "Xuất ASS song ngữ \\N & Chia đôi màn hình",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI - Trình dịch phụ đề ASS",
         softwareDescription:
-          "Công cụ dịch phụ đề ASS (.ass) miễn phí 100% trên trình duyệt bằng Google Gemini và OpenRouter. Trích xuất các dòng Dialogue trong [Events], làm sạch thẻ {...} và xuất ASS, SRT, VTT hoặc song ngữ.",
+          "Công cụ dịch phụ đề SubStation Alpha (.ass) miễn phí trên trình duyệt cho fansub anime và phim bộ. Tách cột Dialogue trong [Events], bỏ qua Comment:, lọc thẻ {...}, giữ \\N và xuất ASS v4.00+, SRT hoặc VTT.",
         breadcrumbName: "Dịch ASS",
         featureList: [
-          "Tách các dòng Dialogue trong [Events] từ tệp phụ đề .ass",
-          "Loại bỏ thẻ ghi đè {...} nội dòng và chuyển đổi ngắt dòng \\N",
-          "Ngữ cảnh nối tiếp 3 dòng và prompt tùy chỉnh cho anime & phim ảnh",
-          "Xuất tệp ASS v4.00+ sạch, SRT, VTT hoặc phụ đề song ngữ",
-          "BYOK 100% trình duyệt với Google Gemini và OpenRouter",
+          "Đọc cột Format: trong [Events] linh hoạt và bỏ qua dòng Comment:",
+          "Loại bỏ thẻ ghi đè {\\...} nội dòng và giữ nguyên ngắt dòng \\N",
+          "Bảo toàn dấu phẩy trong lời thoại Dialogue: và làm tròn thời gian chuẩn",
+          "Prompt {language} cho anime & phim bộ kết hợp ngữ cảnh 3 dòng",
+          "Xuất tệp ASS v4.00+ sạch, ASS song ngữ, SRT hoặc VTT",
         ],
       },
     },
   },
+
   bilingual: {
     enPath: "/bilingual-subtitles",
     viPath: "/vi/bilingual-subtitles",
     en: {
       metadata: {
-        title: "Bilingual Subtitle Generator (SRT, VTT, ASS)",
+        title: "Bilingual Subtitles Generator — Immersion, Shadowing & Split View",
         description:
-          "Create dual-language bilingual subtitles in SRT, VTT, and ASS formats 100% free in your browser using Google Gemini or OpenRouter AI, with live bilingual video preview and 47+ languages.",
+          "Create dual-language subtitles for language immersion, shadowing, and bilingual video review. Exports <name>_bilingual_<language> in SRT, VTT, and ASS (\\N), with live Bilingual/Translated/Original video preview and Split View.",
         ogAlt: "SubtitleAI Bilingual Subtitle Generator",
         twitterDescription:
-          "Generate dual-language SRT, VTT, and ASS subtitles in 47+ languages 100% client-side with Gemini & OpenRouter, live bilingual video preview, and 3-style AI Suggestions.",
+          "Dual-language subtitle studio for language learners & translators. Export _bilingual_<language> in SRT, VTT, or ASS (\\N), practice shadowing with Split View, and refine idioms with 3-style AI Suggestions.",
       },
       content: {
-        badge: "Dual-Language Subtitle Export & Preview",
-        title: "Create Bilingual Subtitles Free with AI (SRT, VTT, ASS)",
+        badge: "Dual-Language Immersion & Shadowing Studio",
+        title:
+          "Bilingual Subtitles — Language Immersion, Shadowing & Video Review",
         subtitle:
-          "Translate any SRT, VTT, or ASS file into 47+ languages and export both original and translated text together—ideal for language learners, translators, and dual-language video review.",
+          "Pair original audio lines directly above natural translations in SRT, VTT, or ASS without juggling two subtitle files. Watch in desktop Split View, toggle Bilingual / Translated / Original overlays as you shadow, and export _bilingual_<language>.<ext> in one click.",
         primaryCtaLabel: "Create Bilingual Subtitles",
+        primaryCtaHref: "/",
+        secondaryCtaLabel: "Read User Guide",
+        secondaryCtaHref: "/guide",
+        trustPills: [
+          "_bilingual_<language> Export",
+          "Split View & Click-to-Seek",
+          "Bilingual / Translated / Original",
+          "3-Style AI Suggestions",
+        ],
+        highlightsTitle: "Built for Language Learners & Bilingual Reviewers",
         highlights: [
           {
-            title: "One-Click Dual-Language Export",
+            title: "Stacked Dual-Line Formatting in SRT, VTT & ASS",
             description:
-              "Every translated cue pairs the original line above the translated line in <filename>_bilingual_<language>.<ext> across SRT, VTT, or ASS (using \\N breaks in ASS).",
+              "Places the original source text on line 1 and the translated text on line 2 inside every timed cue—or joins them with \\N in ASS—saved as <filename>_bilingual_<language>.<ext>.",
           },
           {
-            title: "Live Bilingual Video Preview",
+            title: "Shadowing-Friendly Split View & Click-to-Seek",
             description:
-              "Preview Bilingual, Translated-only, or Original-only subtitle tracks on top of a local video file or direct CORS-enabled URL—even in fullscreen or Split View.",
+              "Toggle Split View on desktop to keep your local MP4/WebM (or CORS-enabled video) beside the full subtitle table. Click any cue row to jump straight back to that phrase while shadowing.",
           },
           {
-            title: "Inline Edit & 3-Style AI Suggestions",
+            title: "Instant Bilingual / Translated / Original Overlay Switch",
             description:
-              "Fine-tune awkward idioms with inline editing or generate Natural, Formal, and Creative alternatives in one click before exporting your bilingual track.",
+              "Start in Original mode to test listening comprehension, switch to Bilingual inside Video Preview to check vocabulary in context, or isolate Translated lines before exporting.",
           },
           {
-            title: "100% Client-Side BYOK Privacy",
+            title: "3-Style AI Suggestions for Idioms & Nuance",
             description:
-              "Runs entirely inside your browser using your own Google Gemini or OpenRouter API key. No file uploads, no account sign-up, and free-tier models supported.",
+              "When literal machine output misses an idiom, click AI Suggestions on that row to compare Natural / Everyday, Formal / Academic, and Creative / Expressive alternatives side by side.",
           },
         ],
-        formatDetailsTitle: "Bilingual Output Across Supported Formats",
-        formatDetails: [
-          {
-            label: "Bilingual SRT (.srt)",
-            detail:
-              "Outputs original text on the first line and translated text on the second line inside each timed SubRip cue.",
-          },
-          {
-            label: "Bilingual WebVTT (.vtt)",
-            detail:
-              "Outputs dual-line WEBVTT cues ready for HTML5 video players, language-learning extensions, and web courses.",
-          },
-          {
-            label: "Bilingual ASS (.ass)",
-            detail:
-              "Joins original and translated lines with \\N inside a clean v4.00+ ASS [Events] Dialogue block.",
-          },
-          {
-            label: "Cross-Format Flexibility",
-            detail:
-              "Upload an .srt, .vtt, or .ass file and export your bilingual file in whichever of the three formats your player prefers.",
-          },
-        ],
-        workflowSteps: [
-          {
-            title: "Connect Gemini or OpenRouter",
-            description:
-              "Enter your Google Gemini or OpenRouter API key. Free models like Gemma 4 31B IT or OpenRouter Free Models work with zero cost.",
-          },
-          {
-            title: "Upload Your Source Subtitle",
-            description:
-              "Drop a .srt, .vtt, or .ass file (one file at a time). UTF-8 BOM and ASS {...} override tags are cleaned automatically.",
-          },
-          {
-            title: "Translate into Any of 47+ Languages",
-            description:
-              "Select your target language (or type a custom language) and run context-aware batch translation with 3-line rolling context.",
-          },
-          {
-            title: "Preview Bilingual & Download",
-            description:
-              "Switch Video Preview to Bilingual mode to check line wrapping, then click Export Bilingual Subtitle in SRT, VTT, or ASS.",
-          },
-        ],
-        limitations: [
-          "SubtitleAI processes one subtitle file at a time; bilingual export pairs original and translated lines sequentially in standard text (ASS {...} override tags from source files are stripped on import).",
-          "Requires your own Google Gemini or OpenRouter API key and an active internet connection.",
-          "Live video preview supports local video files or direct CORS-enabled HTTP/HTTPS video URLs (YouTube URLs are not supported).",
-        ],
+        codeSample: {
+          title: "Bilingual Output Comparison: SRT Two-Line Cue vs. ASS \\N",
+          subtitle:
+            "SubtitleAI exports <filename>_bilingual_<language>.<ext> using newline stacking in SRT/VTT and \\N line breaks inside ASS [Events] Dialogue rows.",
+          inputLabel: "Bilingual SRT (clip_bilingual_vietnamese.srt)",
+          inputCode: `1
+00:00:12,400 --> 00:00:15,850
+I couldn't agree more.
+Tôi hoàn toàn đồng ý.`,
+          outputLabel: "Bilingual ASS (clip_bilingual_vietnamese.ass)",
+          outputCode: `[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:12.40,0:00:15.85,Default,,0,0,0,,I couldn't agree more.\\NTôi hoàn toàn đồng ý.`,
+        },
+        promptTemplate: {
+          title: "Language-Learner & Immersion Prompt Template",
+          description:
+            "Use this in Customize prompt when generating bilingual study decks or shadowing subtitles so translated lines stay idiomatic yet easy to map back to the spoken source. Keep {language}.",
+          promptLabel: "Prompt for bilingual study & shadowing (keep {language})",
+          promptText:
+            "Translate the following spoken subtitle to {language} for a bilingual language-learning track. Keep the phrasing natural and idiomatic while staying close enough to the original clause structure so learners can match expressions quickly. Keep lines concise and preserve existing line breaks.",
+        },
+        comparisonSection: {
+          title: "Bilingual Review & Shadowing Toolkit Inside SubtitleAI",
+          rows: [
+            {
+              label: "Split View (Desktop Side-by-Side)",
+              summary:
+                "Pairs the live HTML5 video player beside the editable cue table so you can read ahead, edit phrasing inline (Enter to save), and replay lines without scrolling away.",
+            },
+            {
+              label: "3-Mode Video Track Overlay",
+              summary:
+                "Switch live WebVTT tracks between Bilingual (both lines), Translated, and Original—even during fullscreen playback—without re-exporting.",
+            },
+            {
+              label: "3-Style AI Suggestions",
+              summary:
+                "Click AI Suggestions on any tricky line to inspect Natural / Everyday, Formal / Academic, and Creative / Expressive options and apply the best fit in one click.",
+            },
+            {
+              label: "Safe Fallback for Untranslated Cues",
+              summary:
+                "If any cue has an error or hasn't finished translating yet, bilingual export safely falls back to the original line without corrupting cue count or timestamps.",
+            },
+          ],
+        },
+        faqTitle: "Bilingual Subtitles Frequently Asked Questions",
         faqs: [
           {
-            question: "How are original and translated lines formatted in bilingual exports?",
+            question:
+              "What filename and line order does Export Bilingual Subtitle use?",
             answer:
-              "Each cue keeps the original subtitle text followed by a newline (or \\N in ASS) and the translated text, saved as <filename>_bilingual_<language>.<ext>.",
+              "It downloads <filename>_bilingual_<language>.<ext> (with spaces in the language name converted to underscores). Each cue places the original text first, followed by a newline (or \\N in ASS) and the translated text.",
           },
           {
-            question: "Can I watch a video with bilingual subtitles before exporting?",
+            question:
+              "Which format—SRT, VTT, or ASS—is best for dual-language playback?",
             answer:
-              "Yes. Open Video Preview (or Split View on desktop), load a local MP4/WebM file or direct CORS-enabled video URL, and switch the subtitle mode to Bilingual.",
+              "Bilingual .srt works across almost all desktop players (VLC, IINA, PotPlayer, mpv). Choose .vtt for browser <video> players and course platforms, or .ass when your player relies on \\N line breaks inside SubStation Alpha scripts.",
           },
           {
-            question: "What happens if a line failed to translate when I export bilingual subtitles?",
+            question:
+              "Can I refine idioms in a bilingual subtitle before downloading?",
             answer:
-              "You can retry individual failed lines or batches before exporting; any cue without a valid translation falls back to its original text without breaking timestamps.",
+              "Yes. Use inline editing on any row or click AI Suggestions to generate Natural / Everyday, Formal / Academic, and Creative / Expressive variations, and check line wrapping in Bilingual Video Preview before exporting.",
           },
         ],
+        relatedLinksTitle: "Format Guides & Related Workflows",
         relatedLinks: [
           {
             href: "/translate-srt",
             label: "Translate SRT (.srt)",
-            description: "SubRip translation & timing preservation",
+            description: "SubRip timing normalization & NLE workflows",
           },
           {
             href: "/translate-vtt",
             label: "Translate WebVTT (.vtt)",
-            description: "HTML5 & course caption translation",
+            description: "HTML5 <track>, LMS courses & NOTE/STYLE parsing",
           },
           {
             href: "/translate-ass",
             label: "Translate ASS (.ass)",
-            description: "SubStation Alpha dialogue translation",
+            description: "Anime fansubbing, [Events] parsing & Aegisub notes",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI Bilingual Subtitle Generator",
         softwareDescription:
-          "Free 100% client-side AI bilingual subtitle generator for SRT, VTT, and ASS using Google Gemini and OpenRouter with live bilingual video preview and 47+ languages.",
+          "Free browser-based bilingual subtitle studio for language immersion, shadowing, and dual-language video review. Exports _bilingual_<language> in SRT, VTT, and ASS (\\N) with Split View and 3-style AI Suggestions.",
         breadcrumbName: "Bilingual Subtitles",
         featureList: [
-          "Export dual-language bilingual SRT, VTT, and ASS subtitles",
-          "Live Bilingual, Translated, and Original video preview overlays",
-          "47+ preset target languages and customizable {language} prompts",
-          "3-line rolling context and 3-style AI Suggestions",
-          "100% browser-based BYOK privacy with Gemini and OpenRouter",
+          "Export <filename>_bilingual_<language> in SRT, VTT, and ASS (\\N)",
+          "Desktop Split View with click-to-seek cue navigation",
+          "Live Bilingual, Translated, and Original WebVTT video overlays",
+          "3-style AI Suggestions (Natural, Formal, Creative) for idioms",
+          "Language-learner {language} prompt template and safe cue fallback",
         ],
       },
     },
     vi: {
       metadata: {
-        title: "Tạo Phụ Đề Song Ngữ Miễn Phí (SRT, VTT, ASS)",
+        title: "Tạo Phụ Đề Song Ngữ — Học Ngoại Ngữ, Shadowing & Chia Đôi Màn Hình",
         description:
-          "Tạo phụ đề song ngữ hai ngôn ngữ ở định dạng SRT, VTT và ASS miễn phí 100% trên trình duyệt với Google Gemini hoặc OpenRouter AI, hỗ trợ xem trước video song ngữ và hơn 47 ngôn ngữ.",
+          "Tạo phụ đề song ngữ cho việc học ngoại ngữ, luyện nói shadowing và kiểm duyệt video hai ngôn ngữ. Xuất tệp <tên>_bilingual_<ngôn_ngữ> dạng SRT, VTT, ASS (\\N) cùng Chia đôi màn hình và Xem trước Song ngữ / Bản dịch / Nguyên bản.",
         ogAlt: "Công cụ tạo phụ đề song ngữ SubtitleAI",
         twitterDescription:
-          "Tạo phụ đề song ngữ SRT, VTT và ASS cho hơn 47 ngôn ngữ chạy 100% trên trình duyệt với Gemini & OpenRouter, xem trước video song ngữ và Gợi ý AI 3 sắc thái.",
+          "Studio phụ đề song ngữ cho người học ngoại ngữ & dịch giả. Xuất _bilingual_<ngôn_ngữ> dạng SRT, VTT, ASS (\\N), luyện shadowing với Chia đôi màn hình và Gợi ý AI 3 sắc thái.",
       },
       content: {
-        badge: "Xuất & Xem trước phụ đề hai ngôn ngữ",
-        title: "Tạo Phụ Đề Song Ngữ Miễn Phí Bằng AI (SRT, VTT, ASS)",
+        badge: "Học ngoại ngữ, Shadowing & Kiểm duyệt song ngữ",
+        title:
+          "Tạo Phụ Đề Song Ngữ — Học Qua Phim, Shadowing & Chia Đôi Màn Hình",
         subtitle:
-          "Dịch bất kỳ tệp SRT, VTT hoặc ASS nào sang hơn 47 ngôn ngữ và xuất cả câu gốc lẫn bản dịch trong cùng một tệp—lý tưởng cho người học ngoại ngữ, dịch giả và kiểm duyệt video song ngữ.",
+          "Ghép câu thoại gốc ngay phía trên bản dịch trong cùng một tệp SRT, VTT hoặc ASS mà không cần nạp hai track rời. Luyện nghe nói với Chia đôi màn hình trên máy tính, bật tắt lớp phủ Song ngữ / Bản dịch / Nguyên bản và xuất _bilingual_<ngôn_ngữ>.<đuôi> chỉ với 1 nhấp chuột.",
         primaryCtaLabel: "Tạo phụ đề song ngữ ngay",
         primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
         secondaryCtaHref: "/vi/guide",
         trustPills: [
-          "100% Trình duyệt (BYOK)",
-          "Gemini & OpenRouter",
-          "47+ Ngôn ngữ",
-          "Xuất song ngữ & Đa định dạng",
+          "Xuất _bilingual_<ngôn_ngữ>",
+          "Chia đôi màn hình & Nhấp để tua",
+          "Đổi Song ngữ / Bản dịch / Nguyên bản",
+          "Gợi ý AI 3 sắc thái",
         ],
-        highlightsTitle: "Tính năng nổi bật",
+        highlightsTitle: "Thiết kế cho người học ngoại ngữ & kiểm duyệt bản dịch",
         highlights: [
           {
-            title: "Xuất phụ đề song ngữ chỉ với 1 nhấp chuột",
+            title: "Xếp chồng hai dòng chuẩn trên SRT, VTT & ASS",
             description:
-              "Mỗi dòng phụ đề ghép câu gốc ở trên và bản dịch ở dưới trong tệp <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi> cho cả SRT, VTT và ASS (dùng \\N trong ASS).",
+              "Đặt nguyên văn ở dòng 1 và bản dịch ở dòng 2 trong từng mốc thời gian—hoặc nối bằng \\N trong ASS—lưu thành <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi>.",
           },
           {
-            title: "Xem trước video song ngữ trực tiếp",
+            title: "Chia đôi màn hình & Nhấp dòng để tua luyện Shadowing",
             description:
-              "Chuyển đổi chế độ hiển thị Song ngữ, Chỉ bản dịch hoặc Chỉ nguyên bản trực tiếp trên video MP4/WebM từ máy hoặc URL có hỗ trợ CORS—kể cả toàn màn hình hay Chia đôi màn hình.",
+              "Bật Chia đôi màn hình trên máy tính để đặt video MP4/WebM (hoặc URL có CORS) ngay cạnh bảng phụ đề. Nhấp vào bất kỳ dòng nào để tua lại đúng câu đó khi luyện nói.",
           },
           {
-            title: "Chỉnh sửa trực tiếp & 3 sắc thái Gợi ý AI",
+            title: "Chuyển nhanh chế độ Song ngữ / Bản dịch / Nguyên bản",
             description:
-              "Tinh chỉnh nhanh các câu thành ngữ khó bằng sửa trực tiếp hoặc tạo 3 phương án Tự nhiên, Trang trọng, Sáng tạo chỉ với 1 nhấp chuột trước khi xuất bản song ngữ.",
+              "Xem ở chế độ Nguyên bản để tự luyện nghe, chuyển sang Song ngữ trong Xem trước video để đối chiếu từ vựng theo ngữ cảnh hoặc tách riêng Bản dịch trước khi xuất.",
           },
           {
-            title: "Riêng tư tuyệt đối với BYOK 100% trình duyệt",
+            title: "Gợi ý AI 3 sắc thái cho thành ngữ khó",
             description:
-              "Chạy hoàn toàn trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. Không tải tệp lên máy chủ, không cần tạo tài khoản và hỗ trợ các mô hình miễn phí.",
+              "Khi câu dịch tự động chưa mượt, nhấn Gợi ý AI ở dòng đó để đối chiếu 3 phương án Tự nhiên / Thông dụng, Trang trọng / Học thuật và Sáng tạo / Biểu cảm.",
           },
         ],
-        formatDetailsTitle: "Đầu ra song ngữ trên từng định dạng hỗ trợ",
-        formatDetails: [
-          {
-            label: "SRT song ngữ (.srt)",
-            detail:
-              "Xuất câu gốc ở dòng đầu và bản dịch ở dòng thứ hai trong mỗi khối thời gian SubRip.",
-          },
-          {
-            label: "WebVTT song ngữ (.vtt)",
-            detail:
-              "Xuất các dòng WEBVTT hai tầng sẵn sàng cho trình phát video HTML5, tiện ích học ngoại ngữ và khóa học web.",
-          },
-          {
-            label: "ASS song ngữ (.ass)",
-            detail:
-              "Ghép câu gốc và câu dịch bằng ký tự \\N bên trong phần [Events] Dialogue của tệp ASS v4.00+ sạch sẽ.",
-          },
-          {
-            label: "Linh hoạt chuyển đổi định dạng",
-            detail:
-              "Tải lên .srt, .vtt hoặc .ass rồi xuất tệp song ngữ theo đúng định dạng mà trình phát video của bạn ưu tiên.",
-          },
-        ],
-        workflowTitle: "Quy trình 4 bước",
-        workflowSteps: [
-          {
-            title: "Kết nối Gemini hoặc OpenRouter",
-            description:
-              "Nhập khóa API Google Gemini hoặc OpenRouter của bạn. Các mô hình miễn phí như Gemma 4 31B IT hay OpenRouter Free hoạt động không tốn phí.",
-          },
-          {
-            title: "Tải lên tệp phụ đề gốc",
-            description:
-              "Kéo thả một tệp .srt, .vtt hoặc .ass (xử lý từng tệp một). UTF-8 BOM và thẻ {...} của ASS sẽ tự động được làm sạch.",
-          },
-          {
-            title: "Dịch sang bất kỳ ngôn ngữ nào trong 47+ lựa chọn",
-            description:
-              "Chọn ngôn ngữ đích (hoặc nhập ngôn ngữ tùy ý) và chạy dịch theo lô kèm ngữ cảnh nối tiếp 3 dòng.",
-          },
-          {
-            title: "Xem trước song ngữ & Tải xuống",
-            description:
-              "Chuyển Xem trước video sang chế độ Song ngữ để kiểm tra ngắt dòng, sau đó nhấn Xuất phụ đề song ngữ ở định dạng SRT, VTT hoặc ASS.",
-          },
-        ],
-        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
-        limitations: [
-          "SubtitleAI xử lý từng tệp phụ đề một; bản xuất song ngữ ghép câu gốc và câu dịch theo thứ tự văn bản chuẩn (các thẻ ghi đè {...} từ tệp .ass gốc được loại bỏ khi nhập).",
-          "Yêu cầu khóa API Google Gemini hoặc OpenRouter của chính bạn cùng kết nối internet ổn định.",
-          "Xem trước video trực tiếp chỉ hỗ trợ tệp video trên máy hoặc URL video HTTP/HTTPS trực tiếp cho phép CORS (không hỗ trợ link YouTube).",
-        ],
-        faqTitle: "Câu hỏi thường gặp",
+        codeSample: {
+          title: "So sánh đầu ra song ngữ: SRT 2 dòng vs. ASS \\N",
+          subtitle:
+            "SubtitleAI xuất <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi> bằng xuống dòng chuẩn trong SRT/VTT và ký tự \\N bên trong dòng Dialogue của ASS.",
+          inputLabel: "SRT song ngữ (clip_bilingual_vietnamese.srt)",
+          inputCode: `1
+00:00:12,400 --> 00:00:15,850
+I couldn't agree more.
+Tôi hoàn toàn đồng ý.`,
+          outputLabel: "ASS song ngữ (clip_bilingual_vietnamese.ass)",
+          outputCode: `[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:12.40,0:00:15.85,Default,,0,0,0,,I couldn't agree more.\\NTôi hoàn toàn đồng ý.`,
+        },
+        promptTemplate: {
+          title: "Mẫu Prompt tối ưu cho Học ngoại ngữ & Luyện nghe nói",
+          description:
+            "Dán vào mục Tùy chỉnh prompt khi tạo phụ đề song ngữ học qua phim hoặc shadowing để bản dịch vừa tự nhiên vừa dễ đối chiếu cấu trúc câu gốc. Giữ nguyên {language}.",
+          promptLabel: "Prompt cho phụ đề học tập song ngữ (giữ {language})",
+          promptText:
+            "Dịch phụ đề hội thoại sau sang {language} cho bản phụ đề song ngữ học ngoại ngữ. Giữ cách diễn đạt tự nhiên nhưng đủ sát cấu trúc vế câu gốc để người học dễ đối chiếu cụm từ nhanh chóng. Giữ câu ngắn gọn và giữ nguyên dấu xuống dòng sẵn có.",
+        },
+        comparisonSection: {
+          title: "Bộ công cụ luyện Shadowing & Đối chiếu song ngữ trong SubtitleAI",
+          rows: [
+            {
+              label: "Chia đôi màn hình (Desktop Split View)",
+              summary:
+                "Đặt trình phát video HTML5 song song với bảng phụ đề giúp bạn vừa nghe, vừa sửa trực tiếp từng dòng (Enter để lưu) mà không bị trôi trang.",
+            },
+            {
+              label: "Chuyển 3 chế độ lớp phủ Video",
+              summary:
+                "Đổi trực tiếp giữa Song ngữ (cả hai dòng), Bản dịch và Nguyên bản ngay trên video—kể cả khi bật toàn màn hình—mà không cần xuất tệp lại.",
+            },
+            {
+              label: "Gợi ý AI 3 sắc thái",
+              summary:
+                "Nhấn Gợi ý AI trên những câu chơi chữ hoặc thành ngữ để xem 3 lựa chọn Tự nhiên, Trang trọng, Sáng tạo và áp dụng chỉ bằng 1 nhấp chuột.",
+            },
+            {
+              label: "Giữ nguyên văn an toàn nếu thiếu bản dịch",
+              summary:
+                "Nếu dòng nào bị lỗi hoặc chưa dịch xong, chức năng xuất song ngữ tự giữ lại câu gốc của dòng đó mà không làm lệch số lượng hay mốc thời gian.",
+            },
+          ],
+        },
+        faqTitle: "Câu hỏi thường gặp về Phụ đề song ngữ",
         faqs: [
           {
-            question: "Câu gốc và bản dịch được sắp xếp như thế nào trong tệp song ngữ?",
+            question:
+              "Tệp Xuất phụ đề song ngữ được đặt tên và xếp dòng như thế nào?",
             answer:
-              "Mỗi dòng phụ đề giữ nguyên văn bản gốc, theo sau là dấu xuống dòng (hoặc \\N với ASS) rồi đến bản dịch, được lưu dưới tên <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi>.",
+              "Tệp tải về có tên <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi> (khoảng trắng trong tên ngôn ngữ đổi thành dấu gạch dưới). Mỗi dòng phụ đề xếp văn bản gốc ở trên, theo sau là xuống dòng (hoặc \\N với ASS) và bản dịch ở dưới.",
           },
           {
-            question: "Tôi có thể xem thử video kèm phụ đề song ngữ trước khi tải về không?",
+            question:
+              "Nên chọn SRT, VTT hay ASS khi xem phim phụ đề song ngữ?",
             answer:
-              "Có. Hãy mở Xem trước video (hoặc Chia đôi màn hình trên máy tính), chọn tệp MP4/WebM từ máy hoặc URL video trực tiếp có CORS rồi chuyển chế độ phụ đề sang Song ngữ.",
+              "SRT song ngữ tương thích hầu hết trình phát máy tính (VLC, IINA, PotPlayer, mpv). Chọn .vtt cho trình phát web <video> hoặc nền tảng học tập, và chọn .ass khi trình phát của bạn dùng chuẩn ngắt dòng \\N của SubStation Alpha.",
           },
           {
-            question: "Điều gì xảy ra nếu một dòng bị lỗi dịch khi tôi xuất phụ đề song ngữ?",
+            question:
+              "Tôi có thể chỉnh lại các câu thành ngữ khó trước khi tải bản song ngữ không?",
             answer:
-              "Bạn có thể thử dịch lại từng dòng hoặc lô bị lỗi trước khi xuất; mọi dòng chưa có bản dịch hợp lệ sẽ tự giữ lại nguyên văn gốc mà không làm hỏng mốc thời gian.",
+              "Có. Bạn có thể sửa trực tiếp từng dòng trong bảng hoặc dùng Gợi ý AI (Tự nhiên, Trang trọng, Sáng tạo), rồi bật chế độ Song ngữ trong Xem trước video để kiểm tra ngắt dòng trước khi xuất tệp.",
           },
         ],
         relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
@@ -1494,31 +1750,31 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
           {
             href: "/vi/translate-srt",
             label: "Dịch SRT (.srt)",
-            description: "Dịch phụ đề SubRip & giữ nguyên mốc thời gian",
+            description: "Chuẩn hóa SubRip cho YouTube, CapCut & Premiere",
           },
           {
             href: "/vi/translate-vtt",
             label: "Dịch WebVTT (.vtt)",
-            description: "Dịch phụ đề HTML5 & khóa học trực tuyến",
+            description: "HTML5 <track>, khóa học LMS & lọc khối NOTE/STYLE",
           },
           {
             href: "/vi/translate-ass",
             label: "Dịch ASS (.ass)",
-            description: "Dịch hội thoại SubStation Alpha (.ass)",
+            description: "Dịch anime, tách [Events] & so sánh với Aegisub",
           },
         ],
       },
       jsonLd: {
         softwareName: "SubtitleAI - Trình tạo phụ đề song ngữ",
         softwareDescription:
-          "Công cụ tạo phụ đề song ngữ miễn phí 100% trên trình duyệt cho SRT, VTT và ASS bằng Google Gemini và OpenRouter, hỗ trợ xem trước video song ngữ và hơn 47 ngôn ngữ.",
+          "Công cụ tạo phụ đề song ngữ miễn phí trên trình duyệt cho học ngoại ngữ, shadowing và kiểm duyệt video. Xuất _bilingual_<ngôn_ngữ> dạng SRT, VTT, ASS (\\N) kèm Chia đôi màn hình và Gợi ý AI 3 sắc thái.",
         breadcrumbName: "Phụ đề song ngữ",
         featureList: [
-          "Xuất phụ đề song ngữ hai ngôn ngữ SRT, VTT và ASS",
-          "Xem trước video trực tiếp ở chế độ Song ngữ, Bản dịch và Nguyên bản",
-          "47+ ngôn ngữ đích cài sẵn và prompt {language} tùy chỉnh",
-          "Ngữ cảnh nối tiếp 3 dòng và 3 sắc thái Gợi ý AI",
-          "Riêng tư BYOK 100% trên trình duyệt với Gemini và OpenRouter",
+          "Xuất <tên_tệp>_bilingual_<ngôn_ngữ> dạng SRT, VTT và ASS (\\N)",
+          "Chia đôi màn hình trên máy tính kèm nhấp từng dòng để tua video",
+          "Lớp phủ video trực tiếp ở chế độ Song ngữ, Bản dịch và Nguyên bản",
+          "Gợi ý AI 3 sắc thái (Tự nhiên, Trang trọng, Sáng tạo) cho thành ngữ",
+          "Mẫu prompt {language} cho người học ngoại ngữ và cơ chế giữ nguyên văn an toàn",
         ],
       },
     },
