@@ -183,7 +183,9 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         subtitle:
           "Tải lên tệp .srt bất kỳ và dịch hội thoại sang hơn 47 ngôn ngữ ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. Mốc thời gian SubRip được giữ nguyên vẹn trong khi ngữ cảnh nối tiếp 3 dòng giúp tên nhân vật và văn phong luôn nhất quán.",
         primaryCtaLabel: "Dịch tệp SRT ngay",
+        primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        secondaryCtaHref: "/vi/guide",
         trustPills: [
           "100% Trình duyệt (BYOK)",
           "Gemini & OpenRouter",
@@ -471,7 +473,9 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         subtitle:
           "Dịch phụ đề video HTML5, bài giảng trực tuyến và tệp WebVTT (.vtt) sang hơn 47 ngôn ngữ hoàn toàn trên trình duyệt bằng khóa API Gemini hoặc OpenRouter của chính bạn.",
         primaryCtaLabel: "Dịch tệp VTT ngay",
+        primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        secondaryCtaHref: "/vi/guide",
         trustPills: [
           "100% Trình duyệt (BYOK)",
           "Gemini & OpenRouter",
@@ -759,7 +763,9 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         subtitle:
           "Dịch tệp phụ đề .ass sang hơn 47 ngôn ngữ 100% trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. SubtitleAI trích xuất các dòng Dialogue trong [Events], loại bỏ thẻ định dạng nội dòng {...} để AI dịch chuẩn xác và cho phép xuất ASS, SRT, VTT hoặc phụ đề song ngữ.",
         primaryCtaLabel: "Dịch tệp ASS ngay",
+        primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        secondaryCtaHref: "/vi/guide",
         trustPills: [
           "100% Trình duyệt (BYOK)",
           "Gemini & OpenRouter",
@@ -1047,7 +1053,9 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         subtitle:
           "Dịch bất kỳ tệp SRT, VTT hoặc ASS nào sang hơn 47 ngôn ngữ và xuất cả câu gốc lẫn bản dịch trong cùng một tệp—lý tưởng cho người học ngoại ngữ, dịch giả và kiểm duyệt video song ngữ.",
         primaryCtaLabel: "Tạo phụ đề song ngữ ngay",
+        primaryCtaHref: "/vi",
         secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        secondaryCtaHref: "/vi/guide",
         trustPills: [
           "100% Trình duyệt (BYOK)",
           "Gemini & OpenRouter",

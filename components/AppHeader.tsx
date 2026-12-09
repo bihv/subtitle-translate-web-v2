@@ -12,14 +12,15 @@ import { cn } from "@/lib/utils";
 
 interface NavItem {
   href: string;
+  viHref?: string;
   labelKey: string;
   icon: typeof Languages;
   exact?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/", labelKey: "header.translator", icon: Languages, exact: true },
-  { href: "/guide", labelKey: "header.guide", icon: BookOpen },
+  { href: "/", viHref: "/vi", labelKey: "header.translator", icon: Languages, exact: true },
+  { href: "/guide", viHref: "/vi/guide", labelKey: "header.guide", icon: BookOpen },
   { href: "/contact", labelKey: "header.contact", icon: Mail },
   { href: "/donate", labelKey: "header.donate", icon: Heart },
 ];
@@ -62,7 +63,9 @@ export function StudioBrandMark({ size = "md" }: { size?: "sm" | "md" }) {
 
 export function AppHeader() {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const isVi = locale === "vi";
+  const homeHref = isVi ? "/vi" : "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -79,18 +82,24 @@ export function AppHeader() {
   }, [mobileMenuOpen]);
 
   const isActiveRoute = (item: NavItem) => {
+    const paths = item.viHref ? [item.href, item.viHref] : [item.href];
     if (item.exact) {
-      return pathname === item.href;
+      return paths.some((path) => pathname === path);
     }
-    return pathname === item.href || pathname.startsWith(`${item.href}/`);
+    return paths.some(
+      (path) => pathname === path || pathname.startsWith(`${path}/`)
+    );
   };
+
+  const getItemHref = (item: NavItem) =>
+    isVi && item.viHref ? item.viHref : item.href;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm print:hidden">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Link
-            href="/"
+            href={homeHref}
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2.5 shrink-0 rounded-md py-1 pr-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
           >
@@ -110,7 +119,7 @@ export function AppHeader() {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={getItemHref(item)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
@@ -172,7 +181,7 @@ export function AppHeader() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={getItemHref(item)}
                     onClick={() => setMobileMenuOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cn(

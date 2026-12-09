@@ -76,7 +76,7 @@ function matchesSearch(haystack: string, rawQuery: string): boolean {
 }
 
 export default function GuidePageClient() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [activeId, setActiveId] = useState<string>("introduction");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -1997,7 +1997,9 @@ export default function GuidePageClient() {
 
                     <div className="flex flex-wrap items-center gap-3 pt-1 print:hidden">
                       <Button asChild className="min-h-[44px] sm:min-h-9">
-                        <Link href="/">{t("guideUi.openTranslator")}</Link>
+                        <Link href={locale === "vi" ? "/vi" : "/"}>
+                          {t("guideUi.openTranslator")}
+                        </Link>
                       </Button>
                       <Button
                         asChild

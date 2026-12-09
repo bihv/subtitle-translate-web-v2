@@ -88,7 +88,7 @@ const EN_DEFAULTS = {
 
 const VI_DEFAULTS = {
   primaryCtaLabel: "Mở công cụ dịch",
-  primaryCtaHref: "/",
+  primaryCtaHref: "/vi",
   secondaryCtaLabel: "Xem hướng dẫn sử dụng",
   secondaryCtaHref: "/vi/guide",
   trustPills: [

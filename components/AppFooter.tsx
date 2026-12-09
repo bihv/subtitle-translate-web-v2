@@ -16,7 +16,7 @@ interface FooterToolLink {
 }
 
 const FOOTER_LINKS = [
-  { href: "/", viHref: "/", labelKey: "header.translator" },
+  { href: "/", viHref: "/vi", labelKey: "header.translator" },
   { href: "/guide", viHref: "/vi/guide", labelKey: "header.guide" },
   { href: "/contact", viHref: "/contact", labelKey: "header.contact" },
   { href: "/donate", viHref: "/donate", labelKey: "header.donate" },
@@ -51,7 +51,7 @@ export function AppFooter() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3 text-sm text-muted-foreground">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <Link
-            href="/"
+            href={isVi ? "/vi" : "/"}
             className="inline-flex items-center gap-2 rounded-md py-0.5 font-display text-sm font-semibold text-foreground hover:text-primary cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <StudioBrandMark size="sm" />
