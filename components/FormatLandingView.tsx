@@ -63,6 +63,7 @@ export interface LocalizedLandingContent {
 
 export interface FormatLandingViewProps {
   lang?: string;
+  defaultLocale?: "en" | "vi";
   content: LocalizedLandingContent;
   viContent?: LocalizedLandingContent;
 }
@@ -89,7 +90,7 @@ const VI_DEFAULTS = {
   primaryCtaLabel: "Mở công cụ dịch",
   primaryCtaHref: "/",
   secondaryCtaLabel: "Xem hướng dẫn sử dụng",
-  secondaryCtaHref: "/guide",
+  secondaryCtaHref: "/vi/guide",
   trustPills: [
     "100% Trình duyệt (BYOK)",
     "Gemini & OpenRouter",
@@ -105,14 +106,16 @@ const VI_DEFAULTS = {
 
 export default function FormatLandingView({
   lang,
+  defaultLocale,
   content,
   viContent,
 }: FormatLandingViewProps) {
   const { locale } = useI18n();
-  const isViActive = locale === "vi" && viContent !== undefined;
+  const effectiveLocale = defaultLocale ?? locale;
+  const isViActive = effectiveLocale === "vi" && viContent !== undefined;
   const active = isViActive ? viContent : content;
-  const defaults = isViActive ? VI_DEFAULTS : EN_DEFAULTS;
-  const activeLang = isViActive ? "vi" : lang;
+  const defaults = effectiveLocale === "vi" ? VI_DEFAULTS : EN_DEFAULTS;
+  const activeLang = isViActive ? "vi" : lang ?? effectiveLocale;
 
   const primaryCtaLabel = active.primaryCtaLabel ?? defaults.primaryCtaLabel;
   const primaryCtaHref =

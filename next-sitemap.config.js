@@ -5,6 +5,11 @@ const HIGH_PRIORITY_PATHS = new Set([
   '/translate-ass',
   '/bilingual-subtitles',
   '/vi',
+  '/vi/guide',
+  '/vi/translate-srt',
+  '/vi/translate-vtt',
+  '/vi/translate-ass',
+  '/vi/bilingual-subtitles',
 ]);
 
 /** @type {import('next-sitemap').IConfig} */

@@ -24,10 +24,12 @@ export interface FormatLandingJsonLdConfig {
   inLanguage?: string;
   breadcrumbName: string;
   homeLabel?: string;
+  homePath?: string;
 }
 
 export interface FormatLandingPageProps extends LocalizedLandingContent {
   lang?: string;
+  defaultLocale?: "en" | "vi";
   viContent?: LocalizedLandingContent;
   jsonLd: FormatLandingJsonLdConfig;
 }
@@ -38,11 +40,15 @@ function serializeJsonLd(data: unknown): string {
 
 export default function FormatLandingPage({
   lang,
+  defaultLocale,
   viContent,
   jsonLd,
   ...content
 }: FormatLandingPageProps) {
   const canonicalUrl = `https://translate.io.vn${jsonLd.path}`;
+  const inLanguage = jsonLd.inLanguage ?? defaultLocale ?? "en";
+  const activeContent =
+    defaultLocale === "vi" && viContent !== undefined ? viContent : content;
 
   const softwareApplicationJsonLd = {
     "@context": "https://schema.org",
@@ -52,7 +58,7 @@ export default function FormatLandingPage({
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript. Modern web browser.",
-    inLanguage: jsonLd.inLanguage ?? "en",
+    inLanguage,
     description: jsonLd.softwareDescription,
     offers: {
       "@type": "Offer",
@@ -65,7 +71,8 @@ export default function FormatLandingPage({
   const faqPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: content.faqs.map((faq) => ({
+    inLanguage,
+    mainEntity: activeContent.faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -83,7 +90,7 @@ export default function FormatLandingPage({
         "@type": "ListItem",
         position: 1,
         name: jsonLd.homeLabel ?? "Home",
-        item: "https://translate.io.vn/",
+        item: `https://translate.io.vn${jsonLd.homePath ?? "/"}`,
       },
       {
         "@type": "ListItem",
@@ -114,7 +121,12 @@ export default function FormatLandingPage({
           __html: serializeJsonLd(breadcrumbJsonLd),
         }}
       />
-      <FormatLandingView lang={lang} content={content} viContent={viContent} />
+      <FormatLandingView
+        lang={lang}
+        defaultLocale={defaultLocale}
+        content={content}
+        viContent={viContent}
+      />
     </>
   );
 }

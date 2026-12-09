@@ -73,17 +73,26 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 interface I18nProviderProps {
   children: ReactNode;
   defaultLocale?: Locale;
+  routeLocale?: Locale;
 }
 
 export function I18nProvider({
   children,
   defaultLocale = DEFAULT_LOCALE,
+  routeLocale,
 }: I18nProviderProps) {
-  const getLocaleSnapshot = useCallback(
-    () => readStoredLocale(defaultLocale),
-    [defaultLocale]
+  const effectiveDefault = routeLocale ?? defaultLocale;
+
+  const getLocaleSnapshot = useCallback(() => {
+    if (routeLocale === 'vi') {
+      return 'vi';
+    }
+    return readStoredLocale(effectiveDefault);
+  }, [routeLocale, effectiveDefault]);
+  const getLocaleServerSnapshot = useCallback(
+    () => effectiveDefault,
+    [effectiveDefault]
   );
-  const getLocaleServerSnapshot = useCallback(() => defaultLocale, [defaultLocale]);
 
   const locale = useSyncExternalStore(
     subscribeLocale,

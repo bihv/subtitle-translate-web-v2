@@ -43,13 +43,14 @@ export default function VietnameseLandingPage() {
   return (
     <FormatLandingPage
       lang="vi"
+      defaultLocale="vi"
       badge="Công cụ dịch phụ đề AI phía trình duyệt"
       title="Dịch Phụ Đề SRT, VTT & ASS Bằng AI Miễn Phí — Chuẩn Ngữ Cảnh"
       subtitle="Dịch tệp phụ đề sang Tiếng Việt hoặc hơn 47 ngôn ngữ ngay trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của chính bạn. Không tải tệp lên máy chủ trung gian, giữ ngữ cảnh hội thoại 3 dòng, xem trước trực tiếp cùng video và xuất phụ đề song ngữ chỉ với 1 nhấp chuột."
       primaryCtaLabel="Mở công cụ dịch ngay"
       primaryCtaHref="/"
       secondaryCtaLabel="Xem hướng dẫn chi tiết"
-      secondaryCtaHref="/guide"
+      secondaryCtaHref="/vi/guide"
       trustPills={[
         "Miễn phí & Không cần đăng ký",
         "100% phía trình duyệt (BYOK)",
@@ -157,27 +158,27 @@ export default function VietnameseLandingPage() {
           description: "Mở trình dịch AI ngay trên trình duyệt",
         },
         {
-          href: "/guide",
+          href: "/vi/guide",
           label: "Hướng dẫn sử dụng",
           description: "Cách lấy API key, tùy chỉnh prompt & phím tắt",
         },
         {
-          href: "/translate-srt",
+          href: "/vi/translate-srt",
           label: "Dịch tệp SRT",
           description: "Hướng dẫn chi tiết định dạng SubRip (.srt)",
         },
         {
-          href: "/translate-vtt",
+          href: "/vi/translate-vtt",
           label: "Dịch tệp WebVTT",
           description: "Dịch phụ đề khóa học & HTML5 (.vtt)",
         },
         {
-          href: "/translate-ass",
+          href: "/vi/translate-ass",
           label: "Dịch tệp ASS",
           description: "Xử lý hội thoại SubStation Alpha (.ass)",
         },
         {
-          href: "/bilingual-subtitles",
+          href: "/vi/bilingual-subtitles",
           label: "Tạo phụ đề song ngữ",
           description: "Xuất song ngữ & xem trước song ngữ",
         },

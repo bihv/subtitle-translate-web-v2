@@ -8,6 +8,11 @@ export const metadata: Metadata = {
     "Step-by-step guide to translating SRT, VTT, and ASS subtitles with SubtitleAI using Google Gemini and OpenRouter, custom prompts, video preview, and bilingual export.",
   alternates: {
     canonical: "/guide",
+    languages: {
+      en: "/guide",
+      vi: "/vi/guide",
+      "x-default": "/guide",
+    },
   },
   openGraph: {
     title: "User Guide | SubtitleAI",
@@ -69,6 +74,7 @@ const GUIDE_FAQS = [
 const faqPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  inLanguage: "en",
   mainEntity: GUIDE_FAQS.map((faq) => ({
     "@type": "Question",
     name: faq.question,
@@ -82,6 +88,7 @@ const faqPageJsonLd = {
 const howToJsonLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
+  inLanguage: "en",
   name: "How to Translate SRT, VTT, and ASS Subtitles with SubtitleAI",
   description:
     "Step-by-step workflow to translate subtitles 100% client-side in your browser using your own Google Gemini or OpenRouter API key.",

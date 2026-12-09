@@ -14,6 +14,24 @@ import { Check, ChevronDown, Globe } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
+const ROUTE_PAIRS: Record<Locale, Record<string, string>> = {
+  vi: {
+    "/guide": "/vi/guide",
+    "/translate-srt": "/vi/translate-srt",
+    "/translate-vtt": "/vi/translate-vtt",
+    "/translate-ass": "/vi/translate-ass",
+    "/bilingual-subtitles": "/vi/bilingual-subtitles",
+  },
+  en: {
+    "/vi": "/",
+    "/vi/guide": "/guide",
+    "/vi/translate-srt": "/translate-srt",
+    "/vi/translate-vtt": "/translate-vtt",
+    "/vi/translate-ass": "/translate-ass",
+    "/vi/bilingual-subtitles": "/bilingual-subtitles",
+  },
+};
+
 export default function LanguageSwitcher() {
   const { locale, setLocale, t } = useI18n();
   const pathname = usePathname();
@@ -28,9 +46,16 @@ export default function LanguageSwitcher() {
       setLocale(newLocale);
     }
 
-    if (pathname === "/vi" && newLocale === "en") {
-      setLocale("en");
-      router.push("/");
+    const normalizedPath =
+      pathname && pathname !== "/" && pathname.endsWith("/")
+        ? pathname.slice(0, -1)
+        : pathname;
+    const pairedPath = normalizedPath
+      ? ROUTE_PAIRS[newLocale][normalizedPath]
+      : undefined;
+
+    if (pairedPath && pairedPath !== normalizedPath) {
+      router.push(pairedPath);
     }
   };
 

@@ -6,23 +6,28 @@ import { StudioBrandMark } from "@/components/AppHeader";
 import { openAnalyticsConsentBanner } from "@/lib/consent";
 
 const FOOTER_LINKS = [
-  { href: "/", labelKey: "header.translator" },
-  { href: "/guide", labelKey: "header.guide" },
-  { href: "/contact", labelKey: "header.contact" },
-  { href: "/donate", labelKey: "header.donate" },
-  { href: "/privacy", labelKey: "header.privacy" },
+  { href: "/", viHref: "/", labelKey: "header.translator" },
+  { href: "/guide", viHref: "/vi/guide", labelKey: "header.guide" },
+  { href: "/contact", viHref: "/contact", labelKey: "header.contact" },
+  { href: "/donate", viHref: "/donate", labelKey: "header.donate" },
+  { href: "/privacy", viHref: "/privacy", labelKey: "header.privacy" },
 ];
 
 const FOOTER_TOOL_LINKS = [
-  { href: "/translate-srt", labelKey: "footer.translateSrt" },
-  { href: "/translate-vtt", labelKey: "footer.translateVtt" },
-  { href: "/translate-ass", labelKey: "footer.translateAss" },
-  { href: "/bilingual-subtitles", labelKey: "footer.bilingualSubtitles" },
-  { href: "/vi", labelKey: "footer.vietnamesePage" },
+  { href: "/translate-srt", viHref: "/vi/translate-srt", labelKey: "footer.translateSrt" },
+  { href: "/translate-vtt", viHref: "/vi/translate-vtt", labelKey: "footer.translateVtt" },
+  { href: "/translate-ass", viHref: "/vi/translate-ass", labelKey: "footer.translateAss" },
+  {
+    href: "/bilingual-subtitles",
+    viHref: "/vi/bilingual-subtitles",
+    labelKey: "footer.bilingualSubtitles",
+  },
+  { href: "/vi", viHref: "/vi", labelKey: "footer.vietnamesePage" },
 ];
 
 export function AppFooter() {
-  const { t, setLocale } = useI18n();
+  const { locale, t, setLocale } = useI18n();
+  const isVi = locale === "vi";
 
   return (
     <footer className="border-t border-border bg-background print:hidden">
@@ -40,15 +45,18 @@ export function AppFooter() {
             aria-label={t("header.navigation")}
             className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5"
           >
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex items-center min-h-8 px-1 text-sm text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                {t(link.labelKey)}
-              </Link>
-            ))}
+            {FOOTER_LINKS.map((link) => {
+              const targetHref = isVi ? link.viHref : link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={targetHref}
+                  className="inline-flex items-center min-h-8 px-1 text-sm text-muted-foreground hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  {t(link.labelKey)}
+                </Link>
+              );
+            })}
             <button
               type="button"
               onClick={openAnalyticsConsentBanner}
@@ -63,16 +71,19 @@ export function AppFooter() {
           aria-label={t("footer.toolsNavigation")}
           className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1 border-t border-border/50 pt-3 text-xs text-muted-foreground/85"
         >
-          {FOOTER_TOOL_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={link.href === "/vi" ? () => setLocale("vi") : undefined}
-              className="inline-flex items-center min-h-7 px-1 text-xs text-muted-foreground/85 hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-            >
-              {t(link.labelKey)}
-            </Link>
-          ))}
+          {FOOTER_TOOL_LINKS.map((link) => {
+            const targetHref = isVi ? link.viHref : link.href;
+            return (
+              <Link
+                key={link.href}
+                href={targetHref}
+                onClick={targetHref === "/vi" ? () => setLocale("vi") : undefined}
+                className="inline-flex items-center min-h-7 px-1 text-xs text-muted-foreground/85 hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                {t(link.labelKey)}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </footer>
