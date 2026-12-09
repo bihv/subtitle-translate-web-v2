@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Heart, Languages, Mail, Menu, X } from "lucide-react";
@@ -27,34 +27,55 @@ const NAV_ITEMS: NavItem[] = [
 
 export function StudioBrandMark({ size = "md" }: { size?: "sm" | "md" }) {
   const isSmall = size === "sm";
+  const gradientId = useId();
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center shrink-0 bg-primary text-primary-foreground",
-        isSmall ? "h-6 w-6 rounded-md" : "h-8 w-8 rounded-lg"
+        "inline-flex items-center justify-center shrink-0",
+        isSmall ? "h-6 w-6" : "h-8 w-8"
       )}
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 24 24"
+        viewBox="0 0 512 512"
         fill="none"
-        className={cn(isSmall ? "h-3.5 w-3.5" : "h-4 w-4")}
+        className="h-full w-full"
         xmlns="http://www.w3.org/2000/svg"
       >
+        <defs>
+          <linearGradient
+            id={gradientId}
+            x1="40"
+            y1="24"
+            x2="472"
+            y2="488"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#3B82F6" />
+            <stop offset="0.55" stopColor="#2563EB" />
+            <stop offset="1" stopColor="#1D4ED8" />
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="116" fill={`url(#${gradientId})`} />
         <rect
-          x="3.5"
-          y="5.5"
-          width="17"
-          height="13"
-          rx="2.5"
-          stroke="currentColor"
-          strokeWidth="1.8"
+          x="3"
+          y="3"
+          width="506"
+          height="506"
+          rx="113"
+          stroke="#FFFFFF"
+          strokeOpacity="0.18"
+          strokeWidth="6"
         />
         <path
-          d="M7 11H13M7 14.5H17"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          fill="#FFFFFF"
+          d="M132 140H302C302 189 341 226 390 226C401 226 411 224 422 220V334C422 362.7 398.7 386 370 386H132C103.3 386 80 362.7 80 334V192C80 163.3 103.3 140 132 140ZM140 248C130.1 248 122 256.1 122 266C122 275.9 130.1 284 140 284H292C301.9 284 310 275.9 310 266C310 256.1 301.9 248 292 248H140ZM140 310C130.1 310 122 318.1 122 328C122 337.9 130.1 346 140 346H360C369.9 346 378 337.9 378 328C378 318.1 369.9 310 360 310H140Z"
+        />
+        <path
+          fill="#FFFFFF"
+          d="M390 78C394.2 115 413 133.8 450 138C413 142.2 394.2 161 390 198C385.8 161 367 142.2 330 138C367 133.8 385.8 115 390 78Z"
         />
       </svg>
     </span>
