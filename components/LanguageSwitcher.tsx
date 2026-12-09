@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { Locale, localeNames } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,8 @@ import { cn } from "@/lib/utils";
 
 export default function LanguageSwitcher() {
   const { locale, setLocale, t } = useI18n();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleLanguageChange = (newLocale: Locale) => {
     if (newLocale !== locale) {
@@ -23,6 +26,11 @@ export default function LanguageSwitcher() {
         to: newLocale,
       });
       setLocale(newLocale);
+    }
+
+    if (pathname === "/vi" && newLocale === "en") {
+      setLocale("en");
+      router.push("/");
     }
   };
 
@@ -49,7 +57,7 @@ export default function LanguageSwitcher() {
           return (
             <DropdownMenuItem
               key={key}
-              onClick={() => handleLanguageChange(key as Locale)}
+              onSelect={() => handleLanguageChange(key as Locale)}
               className={cn(
                 "cursor-pointer rounded-md px-2.5 py-2 flex items-center justify-between text-sm transition-colors duration-150",
                 isSelected && "bg-muted text-foreground font-medium"

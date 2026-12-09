@@ -161,6 +161,131 @@ export default function BilingualSubtitlesPage() {
           "100% browser-based BYOK privacy with Gemini and OpenRouter",
         ],
       }}
+      viContent={{
+        badge: "Xuất & Xem trước phụ đề hai ngôn ngữ",
+        title: "Tạo Phụ Đề Song Ngữ Miễn Phí Bằng AI (SRT, VTT, ASS)",
+        subtitle:
+          "Dịch bất kỳ tệp SRT, VTT hoặc ASS nào sang hơn 47 ngôn ngữ và xuất cả câu gốc lẫn bản dịch trong cùng một tệp—lý tưởng cho người học ngoại ngữ, dịch giả và kiểm duyệt video song ngữ.",
+        primaryCtaLabel: "Tạo phụ đề song ngữ ngay",
+        secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        trustPills: [
+          "100% Trình duyệt (BYOK)",
+          "Gemini & OpenRouter",
+          "47+ Ngôn ngữ",
+          "Xuất song ngữ & Đa định dạng",
+        ],
+        highlightsTitle: "Tính năng nổi bật",
+        highlights: [
+          {
+            title: "Xuất phụ đề song ngữ chỉ với 1 nhấp chuột",
+            description:
+              "Mỗi dòng phụ đề ghép câu gốc ở trên và bản dịch ở dưới trong tệp <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi> cho cả SRT, VTT và ASS (dùng \\N trong ASS).",
+          },
+          {
+            title: "Xem trước video song ngữ trực tiếp",
+            description:
+              "Chuyển đổi chế độ hiển thị Song ngữ, Chỉ bản dịch hoặc Chỉ nguyên bản trực tiếp trên video MP4/WebM từ máy hoặc URL có hỗ trợ CORS—kể cả toàn màn hình hay Chia đôi màn hình.",
+          },
+          {
+            title: "Chỉnh sửa trực tiếp & 3 sắc thái Gợi ý AI",
+            description:
+              "Tinh chỉnh nhanh các câu thành ngữ khó bằng sửa trực tiếp hoặc tạo 3 phương án Tự nhiên, Trang trọng, Sáng tạo chỉ với 1 nhấp chuột trước khi xuất bản song ngữ.",
+          },
+          {
+            title: "Riêng tư tuyệt đối với BYOK 100% trình duyệt",
+            description:
+              "Chạy hoàn toàn trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. Không tải tệp lên máy chủ, không cần tạo tài khoản và hỗ trợ các mô hình miễn phí.",
+          },
+        ],
+        formatDetailsTitle: "Đầu ra song ngữ trên từng định dạng hỗ trợ",
+        formatDetails: [
+          {
+            label: "SRT song ngữ (.srt)",
+            detail:
+              "Xuất câu gốc ở dòng đầu và bản dịch ở dòng thứ hai trong mỗi khối thời gian SubRip.",
+          },
+          {
+            label: "WebVTT song ngữ (.vtt)",
+            detail:
+              "Xuất các dòng WEBVTT hai tầng sẵn sàng cho trình phát video HTML5, tiện ích học ngoại ngữ và khóa học web.",
+          },
+          {
+            label: "ASS song ngữ (.ass)",
+            detail:
+              "Ghép câu gốc và câu dịch bằng ký tự \\N bên trong phần [Events] Dialogue của tệp ASS v4.00+ sạch sẽ.",
+          },
+          {
+            label: "Linh hoạt chuyển đổi định dạng",
+            detail:
+              "Tải lên .srt, .vtt hoặc .ass rồi xuất tệp song ngữ theo đúng định dạng mà trình phát video của bạn ưu tiên.",
+          },
+        ],
+        workflowTitle: "Quy trình 4 bước",
+        workflowSteps: [
+          {
+            title: "Kết nối Gemini hoặc OpenRouter",
+            description:
+              "Nhập khóa API Google Gemini hoặc OpenRouter của bạn. Các mô hình miễn phí như Gemma 4 31B IT hay OpenRouter Free hoạt động không tốn phí.",
+          },
+          {
+            title: "Tải lên tệp phụ đề gốc",
+            description:
+              "Kéo thả một tệp .srt, .vtt hoặc .ass (xử lý từng tệp một). UTF-8 BOM và thẻ {...} của ASS sẽ tự động được làm sạch.",
+          },
+          {
+            title: "Dịch sang bất kỳ ngôn ngữ nào trong 47+ lựa chọn",
+            description:
+              "Chọn ngôn ngữ đích (hoặc nhập ngôn ngữ tùy ý) và chạy dịch theo lô kèm ngữ cảnh nối tiếp 3 dòng.",
+          },
+          {
+            title: "Xem trước song ngữ & Tải xuống",
+            description:
+              "Chuyển Xem trước video sang chế độ Song ngữ để kiểm tra ngắt dòng, sau đó nhấn Xuất phụ đề song ngữ ở định dạng SRT, VTT hoặc ASS.",
+          },
+        ],
+        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
+        limitations: [
+          "SubtitleAI xử lý từng tệp phụ đề một; bản xuất song ngữ ghép câu gốc và câu dịch theo thứ tự văn bản chuẩn (các thẻ ghi đè {...} từ tệp .ass gốc được loại bỏ khi nhập).",
+          "Yêu cầu khóa API Google Gemini hoặc OpenRouter của chính bạn cùng kết nối internet ổn định.",
+          "Xem trước video trực tiếp chỉ hỗ trợ tệp video trên máy hoặc URL video HTTP/HTTPS trực tiếp cho phép CORS (không hỗ trợ link YouTube).",
+        ],
+        faqTitle: "Câu hỏi thường gặp",
+        faqs: [
+          {
+            question: "Câu gốc và bản dịch được sắp xếp như thế nào trong tệp song ngữ?",
+            answer:
+              "Mỗi dòng phụ đề giữ nguyên văn bản gốc, theo sau là dấu xuống dòng (hoặc \\N với ASS) rồi đến bản dịch, được lưu dưới tên <tên_tệp>_bilingual_<ngôn_ngữ>.<đuôi>.",
+          },
+          {
+            question: "Tôi có thể xem thử video kèm phụ đề song ngữ trước khi tải về không?",
+            answer:
+              "Có. Hãy mở Xem trước video (hoặc Chia đôi màn hình trên máy tính), chọn tệp MP4/WebM từ máy hoặc URL video trực tiếp có CORS rồi chuyển chế độ phụ đề sang Song ngữ.",
+          },
+          {
+            question: "Điều gì xảy ra nếu một dòng bị lỗi dịch khi tôi xuất phụ đề song ngữ?",
+            answer:
+              "Bạn có thể thử dịch lại từng dòng hoặc lô bị lỗi trước khi xuất; mọi dòng chưa có bản dịch hợp lệ sẽ tự giữ lại nguyên văn gốc mà không làm hỏng mốc thời gian.",
+          },
+        ],
+        relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
+        relatedLinks: [
+          {
+            href: "/translate-srt",
+            label: "Dịch SRT (.srt)",
+            description: "Dịch phụ đề SubRip & giữ nguyên mốc thời gian",
+          },
+          {
+            href: "/translate-vtt",
+            label: "Dịch WebVTT (.vtt)",
+            description: "Dịch phụ đề HTML5 & khóa học trực tuyến",
+          },
+          {
+            href: "/translate-ass",
+            label: "Dịch ASS (.ass)",
+            description: "Dịch hội thoại SubStation Alpha (.ass)",
+          },
+        ],
+      }}
     />
   );
 }

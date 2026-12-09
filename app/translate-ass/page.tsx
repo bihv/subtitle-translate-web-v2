@@ -161,6 +161,131 @@ export default function TranslateAssPage() {
           "100% browser-based BYOK with Gemini and OpenRouter",
         ],
       }}
+      viContent={{
+        badge: "Trình dịch AI cho SubStation Alpha (.ass)",
+        title: "Dịch Phụ Đề ASS Trực Tuyến — Tách Hội Thoại Sạch Sẽ",
+        subtitle:
+          "Dịch tệp phụ đề .ass sang hơn 47 ngôn ngữ 100% trên trình duyệt bằng khóa API Google Gemini hoặc OpenRouter của bạn. SubtitleAI trích xuất các dòng Dialogue trong [Events], loại bỏ thẻ định dạng nội dòng {...} để AI dịch chuẩn xác và cho phép xuất ASS, SRT, VTT hoặc phụ đề song ngữ.",
+        primaryCtaLabel: "Dịch tệp ASS ngay",
+        secondaryCtaLabel: "Xem hướng dẫn sử dụng",
+        trustPills: [
+          "100% Trình duyệt (BYOK)",
+          "Gemini & OpenRouter",
+          "47+ Ngôn ngữ",
+          "Xuất song ngữ & Đa định dạng",
+        ],
+        highlightsTitle: "Tính năng nổi bật",
+        highlights: [
+          {
+            title: "Tách dòng Dialogue trong [Events] sạch sẽ",
+            description:
+              "Đọc cột Format: trong mục [Events] một cách linh hoạt (Start, End, Text) và bỏ qua phần metadata kịch bản để chỉ đưa lời thoại thực sự vào hàng đợi dịch.",
+          },
+          {
+            title: "Loại bỏ thẻ định dạng {...} gọn gàng",
+            description:
+              "Loại bỏ các thẻ ghi đè {...} nội dòng của ASS và chuyển \\N / \\n thành xuống dòng chuẩn trước khi dịch để mã định dạng không làm nhiễu mô hình AI.",
+          },
+          {
+            title: "Prompt ngữ cảnh cho Anime & Phim ảnh",
+            description:
+              "Tùy chỉnh prompt chứa biến {language} cho kính ngữ anime, cách xưng hô nhân vật hoặc thuật ngữ riêng, kết hợp ngữ cảnh nối tiếp 3 dòng xuyên suốt cảnh.",
+          },
+          {
+            title: "Xuất ASS, SRT, VTT & Song ngữ",
+            description:
+              "Xuất tệp .ass chuẩn [Script Info] + [V4+ Styles] + [Events] dùng ngắt dòng \\N (kể cả phụ đề song ngữ 2 dòng), hoặc chuyển thẳng sang .srt và .vtt.",
+          },
+        ],
+        formatDetailsTitle: "Chi tiết hỗ trợ định dạng ASS (.ass)",
+        formatDetails: [
+          {
+            label: "Trích xuất [Events]",
+            detail:
+              "Đọc các dòng Dialogue: theo vị trí cột Start, End, Text trong khai báo Format: của mục [Events] (giữ nguyên dấu phẩy bên trong lời thoại).",
+          },
+          {
+            label: "Làm sạch thẻ {...}",
+            detail:
+              "Loại bỏ thẻ định dạng nội dòng {\\...} khi nhập tệp và đổi dấu \\N/\\n thành xuống dòng chuẩn để bản dịch tự nhiên, chính xác.",
+          },
+          {
+            label: "Cấu trúc đầu ra ASS",
+            detail:
+              "Tạo tệp ASS v4.00+ hợp lệ với style Default Arial gọn gàng và chuyển các dấu xuống dòng (gồm cả cặp dòng song ngữ) về \\N.",
+          },
+          {
+            label: "Chuyển đổi đa định dạng",
+            detail:
+              "Tải lên tệp .ass và xuất bản dịch đơn ngữ hoặc song ngữ dưới dạng .ass, .srt hoặc .vtt bất cứ lúc nào.",
+          },
+        ],
+        workflowTitle: "Quy trình 4 bước",
+        workflowSteps: [
+          {
+            title: "Chọn Gemini hoặc OpenRouter",
+            description:
+              "Kết nối khóa API Google Gemini hoặc OpenRouter của bạn. Các mô hình miễn phí như Gemma 4 31B IT hoặc OpenRouter Free hoạt động ngay.",
+          },
+          {
+            title: "Tải tệp .ass lên",
+            description:
+              "Chọn hoặc kéo thả tệp .ass. SubtitleAI tự động xóa UTF-8 BOM và lọc thẻ {...} ngay trên trình duyệt để sẵn sàng dịch.",
+          },
+          {
+            title: "Chọn ngôn ngữ & Prompt theo thể loại",
+            description:
+              "Chọn từ 47+ ngôn ngữ và bổ sung ghi chú xưng hô, kính ngữ vào prompt {language} tùy chỉnh nếu cần.",
+          },
+          {
+            title: "Tinh chỉnh & Xuất ASS / SRT / VTT",
+            description:
+              "Kiểm tra khớp thời gian qua Xem trước video (tệp MP4/WebM trên máy hoặc URL có CORS), chỉnh sửa bằng Gợi ý AI và xuất .ass, .srt, .vtt hoặc song ngữ.",
+          },
+        ],
+        limitationsTitle: "Lưu ý & Giới hạn quan trọng",
+        limitations: [
+          "Các thẻ định dạng nội dòng {...} của ASS (như hiệu ứng chuyển động, karaoke, màu sắc hoặc tọa độ \\pos) bị loại bỏ khi nhập và không được giữ lại trong tệp .ass xuất ra; tệp .ass xuất ra dùng style Default tiêu chuẩn.",
+          "Xử lý từng tệp .ass một; yêu cầu kết nối internet và khóa API Google Gemini hoặc OpenRouter của riêng bạn.",
+          "Xem trước video trực tiếp dùng lớp phủ WebVTT trên tệp video nội bộ hoặc URL video trực tiếp cho phép CORS (không hỗ trợ link trang YouTube).",
+        ],
+        faqTitle: "Câu hỏi thường gặp",
+        faqs: [
+          {
+            question: "Điều gì xảy ra với các thẻ style {...} khi tôi dịch tệp .ass?",
+            answer:
+              "SubtitleAI loại bỏ các thẻ ghi đè nội dòng {...} khi nhập tệp để AI dịch lời thoại sạch mà không bị lỗi cú pháp. Khi xuất, công cụ tạo tệp ASS v4.00+ sạch với style Default chuẩn và dấu ngắt dòng \\N, hoặc chuyển sang SRT/VTT.",
+          },
+          {
+            question: "SubtitleAI có hỗ trợ xuất ASS song ngữ không?",
+            answer:
+              "Có. Khi chọn Xuất phụ đề song ngữ ở định dạng ASS, mỗi dòng phụ đề sẽ chứa nguyên văn và bản dịch ngăn cách nhau bởi \\N.",
+          },
+          {
+            question: "Tôi có thể chuyển tệp ASS sang SRT hoặc VTT mà không cần giữ định dạng ASS không?",
+            answer:
+              "Có. Bạn chỉ cần tải lên tệp .ass, dịch xong và chọn SRT hoặc VTT ở mục định dạng xuất để tải về tệp SubRip hoặc WebVTT sạch sẽ.",
+          },
+        ],
+        relatedLinksTitle: "Định dạng & Hướng dẫn liên quan",
+        relatedLinks: [
+          {
+            href: "/translate-srt",
+            label: "Dịch SRT (.srt)",
+            description: "Dịch phụ đề SubRip tiêu chuẩn",
+          },
+          {
+            href: "/translate-vtt",
+            label: "Dịch WebVTT (.vtt)",
+            description: "Dịch phụ đề HTML5 & khóa học",
+          },
+          {
+            href: "/bilingual-subtitles",
+            label: "Phụ đề song ngữ",
+            description: "Xuất song ngữ cho việc học & đối chiếu",
+          },
+        ],
+      }}
     />
   );
 }

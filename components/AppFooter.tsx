@@ -22,7 +22,7 @@ const FOOTER_TOOL_LINKS = [
 ];
 
 export function AppFooter() {
-  const { t } = useI18n();
+  const { t, setLocale } = useI18n();
 
   return (
     <footer className="border-t border-border bg-background print:hidden">
@@ -67,6 +67,7 @@ export function AppFooter() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={link.href === "/vi" ? () => setLocale("vi") : undefined}
               className="inline-flex items-center min-h-7 px-1 text-xs text-muted-foreground/85 hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {t(link.labelKey)}
