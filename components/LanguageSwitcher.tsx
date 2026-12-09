@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 const ROUTE_PAIRS: Record<Locale, Record<string, string>> = {
   vi: {
+    "/": "/vi",
     "/features": "/vi/features",
     "/guide": "/vi/guide",
     "/contact": "/vi/contact",
