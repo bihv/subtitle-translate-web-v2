@@ -27,7 +27,7 @@ import {
 const getServerConsentSnapshot = (): AnalyticsConsentStatus => "unset";
 
 export default function PrivacyPageClient() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [clearFeedback, setClearFeedback] = useState<string | null>(null);
 
   const consent = useSyncExternalStore(
@@ -304,7 +304,7 @@ export default function PrivacyPageClient() {
               </span>
             </a>
             <Link
-              href="/contact"
+              href={locale === "vi" ? "/vi/contact" : "/contact"}
               className="inline-flex items-center gap-1 font-medium text-foreground hover:text-primary hover:underline cursor-pointer"
             >
               <span>{t("privacy.contactPageLink")}</span>

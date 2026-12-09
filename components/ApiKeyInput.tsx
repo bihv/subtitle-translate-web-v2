@@ -71,7 +71,7 @@ export default function ApiKeyInput({
   disabled = false,
   autoFocus = false,
 }: ApiKeyInputProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const storage = STORAGE_CONFIG[provider];
 
   const storedKey = useSyncExternalStore(
@@ -365,7 +365,7 @@ export default function ApiKeyInput({
         <span>
           {t("apiKey.privacyNotice")}{" "}
           <Link
-            href="/privacy"
+            href={locale === "vi" ? "/vi/privacy" : "/privacy"}
             className="font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm"
           >
             {t("apiKey.privacyPolicyLink")}

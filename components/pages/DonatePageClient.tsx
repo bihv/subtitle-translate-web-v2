@@ -24,7 +24,7 @@ const GITHUB_REPO_URL = "https://github.com/bihv/subtitle-translate-web-v2";
 const SHARE_URL = "https://translate.io.vn/";
 
 export default function DonatePageClient() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -310,7 +310,7 @@ export default function DonatePageClient() {
               {t("donate.reportBugsDescription")}
             </p>
             <Link
-              href="/contact"
+              href={locale === "vi" ? "/vi/contact" : "/contact"}
               className="inline-flex items-center justify-center gap-1.5 w-full h-9 px-3 rounded-lg bg-background text-foreground border border-border hover:bg-accent hover:text-accent-foreground text-sm font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
             >
               <span>{t("donate.reportBugsAction")}</span>

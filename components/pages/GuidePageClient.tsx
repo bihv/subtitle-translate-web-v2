@@ -2006,7 +2006,7 @@ export default function GuidePageClient() {
                         variant="outline"
                         className="min-h-[44px] sm:min-h-9"
                       >
-                        <Link href="/contact">
+                        <Link href={locale === "vi" ? "/vi/contact" : "/contact"}>
                           {t("guideUi.contactSupport")}
                         </Link>
                       </Button>

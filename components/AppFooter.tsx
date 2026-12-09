@@ -18,9 +18,9 @@ interface FooterToolLink {
 const FOOTER_LINKS = [
   { href: "/", viHref: "/vi", labelKey: "header.translator" },
   { href: "/guide", viHref: "/vi/guide", labelKey: "header.guide" },
-  { href: "/contact", viHref: "/contact", labelKey: "header.contact" },
-  { href: "/donate", viHref: "/donate", labelKey: "header.donate" },
-  { href: "/privacy", viHref: "/privacy", labelKey: "header.privacy" },
+  { href: "/contact", viHref: "/vi/contact", labelKey: "header.contact" },
+  { href: "/donate", viHref: "/vi/donate", labelKey: "header.donate" },
+  { href: "/privacy", viHref: "/vi/privacy", labelKey: "header.privacy" },
 ];
 
 const FOOTER_TOOL_LINKS: FooterToolLink[] = [

@@ -22,7 +22,7 @@ const getServerConsent = (): AnalyticsConsentStatus => "unset";
 const getServerForceOpen = () => false;
 
 export function AnalyticsConsentBanner() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
 
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -87,7 +87,7 @@ export function AnalyticsConsentBanner() {
           </p>
           <div className="mt-2">
             <Link
-              href="/privacy"
+              href={locale === "vi" ? "/vi/privacy" : "/privacy"}
               onClick={forceOpen ? closeAnalyticsConsentBanner : undefined}
               className="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm"
             >

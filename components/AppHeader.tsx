@@ -21,8 +21,8 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { href: "/", viHref: "/vi", labelKey: "header.translator", icon: Languages, exact: true },
   { href: "/guide", viHref: "/vi/guide", labelKey: "header.guide", icon: BookOpen },
-  { href: "/contact", labelKey: "header.contact", icon: Mail },
-  { href: "/donate", labelKey: "header.donate", icon: Heart },
+  { href: "/contact", viHref: "/vi/contact", labelKey: "header.contact", icon: Mail },
+  { href: "/donate", viHref: "/vi/donate", labelKey: "header.donate", icon: Heart },
 ];
 
 export function StudioBrandMark({ size = "md" }: { size?: "sm" | "md" }) {
