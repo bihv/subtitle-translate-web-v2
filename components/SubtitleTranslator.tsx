@@ -159,7 +159,14 @@ export default function SubtitleTranslator() {
     };
   }, []);
 
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
   const effectiveProviderExpanded =
+    !isClient ||
     (needsProviderSetup && !hasActiveApiKey) ||
     (providerExpandedOverride !== null ? providerExpandedOverride : !hasActiveApiKey);
 
@@ -272,6 +279,7 @@ export default function SubtitleTranslator() {
 
       {/* Provider & Workspace Controls Bar */}
       <ProviderSetupBar
+        isClient={isClient}
         aiProvider={aiProvider}
         onProviderChange={setAiProvider}
         activeApiKey={activeApiKey}

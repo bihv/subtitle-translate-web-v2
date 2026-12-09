@@ -159,6 +159,19 @@
   }
 }
 
+/* Pre-hydration SSR parity for ProviderSetupBar (prevents layout jump before React hydrates) */
+html[data-has-api-key="1"] .provider-setup-drawer-ssr {
+  display: none;
+}
+
+html[data-has-api-key="1"] .provider-status-unconfigured-ssr {
+  display: none;
+}
+
+html:not([data-has-api-key="1"]) .provider-status-ready-ssr {
+  display: none;
+}
+
 /* Print styles */
 @media print {
   @page {

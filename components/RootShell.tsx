@@ -30,6 +30,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(d?'dark':'light');}catch(e){}})();`;
 
+const PROVIDER_KEY_INIT_SCRIPT = `(function(){try{var p=new URLSearchParams(window.location.search).get('provider');p=p?p.trim().toLowerCase():'';if(p!=='gemini'&&p!=='openrouter'){p=localStorage.getItem('ai_provider')==='openrouter'?'openrouter':'gemini';}var k=localStorage.getItem(p==='openrouter'?'openrouter_api_key':'gemini_api_key');if(k&&k.trim()){document.documentElement.dataset.hasApiKey='1';}}catch(e){}})();`;
+
 const ROOT_METADATA_COPY: Record<
   Locale,
   {
@@ -157,6 +159,7 @@ export function RootShell({ locale, children }: RootShellProps) {
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: PROVIDER_KEY_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-foreground">
         <ThemeProvider defaultTheme="system">

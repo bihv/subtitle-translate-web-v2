@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import {
   AlertCircle,
   ChevronUp,
@@ -20,7 +20,10 @@ import { useI18n } from "@/lib/i18n/I18nContext";
 import type { AIProvider } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+const emptySubscribe = () => () => {};
+
 interface ProviderSetupBarProps {
+  isClient?: boolean;
   aiProvider: AIProvider;
   onProviderChange: (provider: AIProvider) => void;
   activeApiKey: string;
@@ -39,6 +42,7 @@ interface ProviderSetupBarProps {
 }
 
 export default function ProviderSetupBar({
+  isClient: isClientProp,
   aiProvider,
   onProviderChange,
   activeApiKey,
@@ -56,6 +60,12 @@ export default function ProviderSetupBar({
   onToggleSplitView,
 }: ProviderSetupBarProps) {
   const { t } = useI18n();
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isClient = isClientProp ?? hydrated;
 
   const providerLabel =
     aiProvider === "gemini" ? t("aiProvider.gemini") : t("aiProvider.openrouter");
@@ -154,48 +164,104 @@ export default function ProviderSetupBar({
       </div>
     ) : null;
 
+  const showDrawer = !isClient || isExpanded;
+
   return (
     <div className="rounded-xl border border-border bg-card shadow-xs overflow-hidden">
-      {!isExpanded ? (
-        <>
-          {/* Collapsed: Compact 1-row Provider Command Bar */}
-          <div className="flex flex-col items-stretch gap-3 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground">
-                <KeyRound className="h-4 w-4" aria-hidden="true" />
-              </div>
+      {/* Consistent 1-row Provider Command Bar (~52px) always anchored at the top */}
+      <div className="flex flex-col items-stretch gap-3 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-foreground">
+            <KeyRound className="h-4 w-4" aria-hidden="true" />
+          </div>
 
-              <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm">
-                <span className="font-semibold text-foreground whitespace-nowrap">
-                  {providerLabel}
-                </span>
-                <span className="text-muted-foreground" aria-hidden="true">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm">
+            <span className="font-semibold text-foreground whitespace-nowrap">
+              {providerLabel}
+            </span>
+            <span className="text-muted-foreground" aria-hidden="true">
+              ·
+            </span>
+            {!isClient ? (
+              <>
+                <span className="provider-status-ready-ssr inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
                   <span
-                    className={cn(
-                      "h-2 w-2 rounded-full shrink-0",
-                      hasActiveApiKey ? "bg-emerald-500" : "bg-amber-500"
-                    )}
+                    className="h-2 w-2 rounded-full shrink-0 bg-emerald-500"
                     aria-hidden="true"
                   />
-                  <span
-                    className={cn(
-                      hasActiveApiKey
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-amber-700 dark:text-amber-400"
-                    )}
-                  >
-                    {statusText}
+                  <span className="text-emerald-700 dark:text-emerald-400">
+                    {t("workflow.readyStatus")}
                   </span>
                 </span>
-              </div>
-            </div>
+                <span className="provider-status-unconfigured-ssr inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+                  <span
+                    className="h-2 w-2 rounded-full shrink-0 bg-amber-500"
+                    aria-hidden="true"
+                  />
+                  <span className="text-amber-700 dark:text-amber-400">
+                    {t("workflow.notConfiguredStatus")}
+                  </span>
+                </span>
+              </>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full shrink-0",
+                    hasActiveApiKey ? "bg-emerald-500" : "bg-amber-500"
+                  )}
+                  aria-hidden="true"
+                />
+                <span
+                  className={cn(
+                    hasActiveApiKey
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-amber-700 dark:text-amber-400"
+                  )}
+                >
+                  {statusText}
+                </span>
+              </span>
+            )}
+          </div>
+        </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {viewToggleButtons}
+        <div className="flex flex-wrap items-center gap-2">
+          {viewToggleButtons}
 
+          {!isClient ? (
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={disabled}
+                onClick={() => {
+                  trackCtaClick("provider_setup_collapsed", "configure_provider");
+                  onExpandedChange(true);
+                }}
+                aria-expanded={false}
+                className="provider-status-ready-ssr h-8 rounded-lg px-3 cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("workflow.editConfig")}
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={disabled}
+                onClick={() => onExpandedChange(false)}
+                aria-expanded={true}
+                className="provider-status-unconfigured-ssr h-8 rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm cursor-pointer"
+              >
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("common.collapse")}
+              </Button>
+            </>
+          ) : !isExpanded ? (
+            <>
               {!hasActiveApiKey && (
                 <a
                   href={docsUrl}
@@ -226,41 +292,37 @@ export default function ProviderSetupBar({
                   ? t("workflow.editConfig")
                   : t("workflow.configureProvider")}
               </Button>
-            </div>
-          </div>
-
-          {connectPromptBanner && (
-            <div className="px-4 pb-3">{connectPromptBanner}</div>
-          )}
-        </>
-      ) : (
-        /* Expanded: Inline Compact (Option 1) */
-        <div className="px-3 py-3 sm:px-4 space-y-2.5">
-          {/* Row 1: Segmented Provider Control + View/Collapse Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <AIProviderSelector
-              value={aiProvider}
-              onProviderChange={onProviderChange}
+            </>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
               disabled={disabled}
-            />
+              onClick={() => onExpandedChange(false)}
+              aria-expanded={true}
+              className="h-8 rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm cursor-pointer"
+            >
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("common.collapse")}
+            </Button>
+          )}
+        </div>
+      </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {viewToggleButtons}
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={disabled}
-                onClick={() => onExpandedChange(false)}
-                aria-expanded={true}
-                className="h-8 rounded-lg px-2.5 sm:px-3 text-xs sm:text-sm cursor-pointer"
-              >
-                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                {t("common.collapse")}
-              </Button>
-            </div>
-          </div>
+      {/* Expandable Provider & API Key Drawer */}
+      {showDrawer && (
+        <div
+          className={cn(
+            !isClient && "provider-setup-drawer-ssr",
+            "border-t border-border/60 px-3 py-3 sm:px-4 space-y-2.5"
+          )}
+        >
+          <AIProviderSelector
+            value={aiProvider}
+            onProviderChange={onProviderChange}
+            disabled={disabled}
+          />
 
           {connectPromptBanner}
 
@@ -280,7 +342,6 @@ export default function ProviderSetupBar({
             </div>
           )}
 
-          {/* Row 2–3: Flat API Key Input + Actions + Compact Footer */}
           <div className="pt-2.5 border-t border-border/60">
             <ApiKeyInput
               key={aiProvider}
