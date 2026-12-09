@@ -32,6 +32,14 @@ const en = {
     closeMenu: "Close navigation menu",
     navigation: "Navigation",
   },
+  footer: {
+    toolsNavigation: "Subtitle format tools and language pages",
+    translateSrt: "SRT Translator",
+    translateVtt: "VTT Translator",
+    translateAss: "ASS Translator",
+    bilingualSubtitles: "Bilingual Subtitles",
+    vietnamesePage: "Tiếng Việt",
+  },
   theme: {
     light: "Light",
     dark: "Dark",

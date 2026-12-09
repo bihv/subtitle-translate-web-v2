@@ -32,6 +32,14 @@ const vi = {
     closeMenu: "Đóng menu điều hướng",
     navigation: "Điều hướng",
   },
+  footer: {
+    toolsNavigation: "Công cụ định dạng phụ đề và trang ngôn ngữ",
+    translateSrt: "Dịch file SRT",
+    translateVtt: "Dịch file VTT",
+    translateAss: "Dịch file ASS",
+    bilingualSubtitles: "Phụ đề song ngữ",
+    vietnamesePage: "Trang Tiếng Việt",
+  },
   theme: {
     light: "Sáng",
     dark: "Tối",

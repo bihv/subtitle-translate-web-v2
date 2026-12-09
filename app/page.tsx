@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import SubtitleTranslator from "@/components/SubtitleTranslator";
-import HomeSeoSection, { HOME_FAQS } from "@/components/HomeSeoSection";
 
 export const metadata: Metadata = {
   title: {
@@ -67,19 +66,6 @@ const softwareApplicationJsonLd = {
   ],
 };
 
-const faqPageJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: HOME_FAQS.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
-
 export default function Home() {
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -89,16 +75,9 @@ export default function Home() {
           __html: JSON.stringify(softwareApplicationJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqPageJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
       <section id="translator" className="scroll-mt-20">
         <SubtitleTranslator />
       </section>
-      <HomeSeoSection />
     </div>
   );
 }
