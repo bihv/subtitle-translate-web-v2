@@ -72,7 +72,7 @@ const emptySubscribe = () => () => {};
 export type { SubtitleItem } from "@/lib/types";
 
 export default function SubtitleTranslator() {
-  const { t, formatParams, locale } = useI18n();
+  const { t, formatParams } = useI18n();
   const {
     aiProvider,
     setAiProvider,
@@ -206,10 +206,8 @@ export default function SubtitleTranslator() {
   };
 
   const sharePresetUrl = useMemo(() => {
-    const baseUrl =
-      locale === "vi" ? "https://translate.io.vn/vi" : "https://translate.io.vn/";
-    return `${baseUrl}?target=${encodeURIComponent(targetLanguage)}&sample=1`;
-  }, [locale, targetLanguage]);
+    return `https://translate.io.vn/?target=${encodeURIComponent(targetLanguage)}&sample=1`;
+  }, [targetLanguage]);
 
   const handleSharePreset = async () => {
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
