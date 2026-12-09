@@ -39,6 +39,7 @@ const en = {
     translateAss: "ASS Translator",
     bilingualSubtitles: "Bilingual Subtitles",
     vietnamesePage: "Tiếng Việt",
+    englishPage: "English",
   },
   theme: {
     light: "Light",

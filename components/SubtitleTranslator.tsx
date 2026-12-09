@@ -18,9 +18,7 @@ import {
   Languages,
   RotateCcw,
   Share2,
-  ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Star,
   X,
 } from "lucide-react";
@@ -138,10 +136,6 @@ export default function SubtitleTranslator() {
   const [shareCopied, setShareCopied] = useState(false);
   const [shareDismissedOverride, setShareDismissedOverride] = useState(false);
 
-  const providerBarRef = useRef<HTMLDivElement>(null);
-  const uploadSectionRef = useRef<HTMLDivElement>(null);
-  const settingsCardRef = useRef<HTMLDivElement>(null);
-  const subtitlesCardRef = useRef<HTMLDivElement>(null);
   const shareCopiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const storedShareDismissed = useSyncExternalStore(
@@ -180,10 +174,6 @@ export default function SubtitleTranslator() {
     return { translatedCount: translated, errorCount: errors };
   }, [subtitles]);
   const hasTranslated = translatedCount > 0;
-
-  const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>) => {
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const handleTrySample = (location: string) => {
     trackCtaClick(location, "try_sample_srt");
@@ -269,146 +259,40 @@ export default function SubtitleTranslator() {
     !isSharePromptDismissed &&
     (hasExportedOrCopied || (hasTranslated && !translating && failedBatches.length === 0));
 
-  const heroUsps = [
-    { key: "free", label: t("hero.uspFree"), isPrivacy: false },
-    { key: "noSignup", label: t("hero.uspNoSignup"), isPrivacy: false },
-    { key: "privacy", label: t("hero.uspPrivacy"), isPrivacy: true },
-    { key: "languages", label: t("hero.uspLanguages"), isPrivacy: false },
-    { key: "bilingual", label: t("hero.uspBilingual"), isPrivacy: false },
-  ];
-
-  const handleStepClick = (target: "upload" | "configure" | "translate") => {
-    if (target === "upload") {
-      scrollToSection(uploadSectionRef);
-    } else if (target === "configure") {
-      setProviderExpandedOverride(true);
-      scrollToSection(providerBarRef);
-    } else {
-      scrollToSection(hasSubtitles ? subtitlesCardRef : settingsCardRef);
-    }
-  };
-
-  const steps: Array<{
-    key: "upload" | "configure" | "translate";
-    label: string;
-    done: boolean;
-  }> = [
-    { key: "upload", label: t("workflow.stepUpload"), done: hasSubtitles },
-    { key: "configure", label: t("workflow.stepConfigure"), done: hasActiveApiKey },
-    { key: "translate", label: t("workflow.stepTranslateExport"), done: hasTranslated },
-  ];
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-5 space-y-4">
-      {/* Above-the-fold Hero & Guided 3-Step Indicator */}
-      <header className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card/60 px-4 py-4 sm:px-5 sm:py-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5 min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-foreground">
-              {t("hero.title")}
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {t("hero.subtitle")}
-            </p>
-            <ul
-              aria-label={t("common.appDescription")}
-              className="flex flex-wrap items-center gap-1.5 pt-0.5"
-            >
-              {heroUsps.map((usp) => (
-                <li
-                  key={usp.key}
-                  className="inline-flex items-center gap-1 rounded-full border border-border/75 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-                >
-                  {usp.isPrivacy && (
-                    <ShieldCheck
-                      className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span>{usp.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {!hasSubtitles && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={translating}
-              onClick={() => handleTrySample("hero")}
-              className="h-9 shrink-0 self-start lg:self-center rounded-xl border-primary/30 bg-primary/5 px-3.5 text-xs font-medium text-primary hover:bg-primary/10 cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {t("hero.trySample")}
-            </Button>
-          )}
-        </div>
-
-        <ol
-          aria-label={t("common.translationTool")}
-          className="flex flex-wrap items-center gap-2 pt-1 text-xs"
-        >
-          {steps.map((step, idx) => (
-            <li key={step.key}>
-              <button
-                type="button"
-                onClick={() => handleStepClick(step.key)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
-                  step.done
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300"
-                    : "border-border/80 bg-background/70 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-                )}
-              >
-                <span
-                  className={cn(
-                    "flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-semibold",
-                    step.done
-                      ? "bg-emerald-500 text-white"
-                      : "bg-muted text-foreground"
-                  )}
-                >
-                  {step.done ? (
-                    <Check className="h-2.5 w-2.5" aria-hidden="true" />
-                  ) : (
-                    idx + 1
-                  )}
-                </span>
-                <span>{step.label}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
+      <header className="flex flex-col gap-0.5">
+        <h1 className="text-lg sm:text-xl font-bold font-display tracking-tight text-foreground">
+          {t("hero.title")}
+        </h1>
+        <p className="text-xs sm:text-sm text-muted-foreground">
+          {t("common.appDescription")}
+        </p>
       </header>
 
       {/* Provider & Workspace Controls Bar */}
-      <div ref={providerBarRef} className="scroll-mt-20">
-        <ProviderSetupBar
-          aiProvider={aiProvider}
-          onProviderChange={setAiProvider}
-          activeApiKey={activeApiKey}
-          hasActiveApiKey={hasActiveApiKey}
-          onApiKeyChange={handleApiKeyChange}
-          isExpanded={effectiveProviderExpanded}
-          onExpandedChange={(expanded) => {
-            setProviderExpandedOverride(expanded);
-            if (!expanded && needsProviderSetup) {
-              dismissProviderPrompt();
-            }
-          }}
-          showConnectPrompt={needsProviderSetup}
-          onDismissConnectPrompt={dismissProviderPrompt}
-          disabled={translating}
-          hasSubtitles={hasSubtitles}
-          showPreview={showPreview}
-          onTogglePreview={() => setShowPreview((prev) => !prev)}
-          isSplitView={isSplitView}
-          onToggleSplitView={() => setIsSplitView((prev) => !prev)}
-        />
-      </div>
+      <ProviderSetupBar
+        aiProvider={aiProvider}
+        onProviderChange={setAiProvider}
+        activeApiKey={activeApiKey}
+        hasActiveApiKey={hasActiveApiKey}
+        onApiKeyChange={handleApiKeyChange}
+        isExpanded={effectiveProviderExpanded}
+        onExpandedChange={(expanded) => {
+          setProviderExpandedOverride(expanded);
+          if (!expanded && needsProviderSetup) {
+            dismissProviderPrompt();
+          }
+        }}
+        showConnectPrompt={needsProviderSetup}
+        onDismissConnectPrompt={dismissProviderPrompt}
+        disabled={translating}
+        hasSubtitles={hasSubtitles}
+        showPreview={showPreview}
+        onTogglePreview={() => setShowPreview((prev) => !prev)}
+        isSplitView={isSplitView}
+        onToggleSplitView={() => setIsSplitView((prev) => !prev)}
+      />
 
       {/* Global Translation Error Banner */}
       {translationError && (
@@ -441,7 +325,7 @@ export default function SubtitleTranslator() {
 
       {/* Upload & Translation Settings Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div ref={uploadSectionRef} className="lg:col-span-4 flex flex-col gap-2 scroll-mt-20">
+        <div className="lg:col-span-4 flex flex-col gap-2">
           <FileDropzone
             file={file}
             fileName={fileName}
@@ -470,10 +354,7 @@ export default function SubtitleTranslator() {
           )}
         </div>
 
-        <Card
-          ref={settingsCardRef}
-          className="lg:col-span-8 rounded-xl border border-border bg-card shadow-xs py-4 gap-3 flex flex-col scroll-mt-20"
-        >
+        <Card className="lg:col-span-8 rounded-xl border border-border bg-card shadow-xs py-4 gap-3 flex flex-col">
           <CardHeader className="pb-0">
             <CardTitle className="text-base font-display tracking-tight">
               {t("translationSettings.title")}
@@ -647,9 +528,8 @@ export default function SubtitleTranslator() {
           >
             {/* Left Column: Subtitles Table */}
             <div
-              ref={subtitlesCardRef}
               className={cn(
-                "min-w-0 scroll-mt-20",
+                "min-w-0",
                 isSplitView && showPreview ? "xl:col-span-7" : "w-full"
               )}
             >

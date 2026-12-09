@@ -38,7 +38,8 @@ const vi = {
     translateVtt: "Dịch file VTT",
     translateAss: "Dịch file ASS",
     bilingualSubtitles: "Phụ đề song ngữ",
-    vietnamesePage: "Trang Tiếng Việt",
+    vietnamesePage: "Tiếng Việt",
+    englishPage: "English",
   },
   theme: {
     light: "Sáng",

@@ -1,9 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import type { Locale } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { StudioBrandMark } from "@/components/AppHeader";
 import { openAnalyticsConsentBanner } from "@/lib/consent";
+
+interface FooterToolLink {
+  href: string;
+  viHref: string;
+  labelKey: string;
+  viLabelKey?: string;
+  clickLocale?: Locale;
+  viClickLocale?: Locale;
+}
 
 const FOOTER_LINKS = [
   { href: "/", viHref: "/", labelKey: "header.translator" },
@@ -13,7 +23,7 @@ const FOOTER_LINKS = [
   { href: "/privacy", viHref: "/privacy", labelKey: "header.privacy" },
 ];
 
-const FOOTER_TOOL_LINKS = [
+const FOOTER_TOOL_LINKS: FooterToolLink[] = [
   { href: "/translate-srt", viHref: "/vi/translate-srt", labelKey: "footer.translateSrt" },
   { href: "/translate-vtt", viHref: "/vi/translate-vtt", labelKey: "footer.translateVtt" },
   { href: "/translate-ass", viHref: "/vi/translate-ass", labelKey: "footer.translateAss" },
@@ -22,7 +32,14 @@ const FOOTER_TOOL_LINKS = [
     viHref: "/vi/bilingual-subtitles",
     labelKey: "footer.bilingualSubtitles",
   },
-  { href: "/vi", viHref: "/vi", labelKey: "footer.vietnamesePage" },
+  {
+    href: "/vi",
+    viHref: "/",
+    labelKey: "footer.vietnamesePage",
+    viLabelKey: "footer.englishPage",
+    clickLocale: "vi",
+    viClickLocale: "en",
+  },
 ];
 
 export function AppFooter() {
@@ -73,14 +90,17 @@ export function AppFooter() {
         >
           {FOOTER_TOOL_LINKS.map((link) => {
             const targetHref = isVi ? link.viHref : link.href;
+            const targetLabelKey =
+              isVi && link.viLabelKey ? link.viLabelKey : link.labelKey;
+            const targetLocale = isVi ? link.viClickLocale : link.clickLocale;
             return (
               <Link
                 key={link.href}
                 href={targetHref}
-                onClick={targetHref === "/vi" ? () => setLocale("vi") : undefined}
+                onClick={targetLocale ? () => setLocale(targetLocale) : undefined}
                 className="inline-flex items-center min-h-7 px-1 text-xs text-muted-foreground/85 hover:text-foreground cursor-pointer transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                {t(link.labelKey)}
+                {t(targetLabelKey)}
               </Link>
             );
           })}
