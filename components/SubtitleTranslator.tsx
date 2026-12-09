@@ -11,6 +11,7 @@ import {
   FileText,
   Languages,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   X,
@@ -132,6 +133,14 @@ export default function SubtitleTranslator() {
     void loadSampleSubtitles();
   };
 
+  const heroUsps = [
+    { key: "free", label: t("hero.uspFree"), isPrivacy: false },
+    { key: "noSignup", label: t("hero.uspNoSignup"), isPrivacy: false },
+    { key: "privacy", label: t("hero.uspPrivacy"), isPrivacy: true },
+    { key: "languages", label: t("hero.uspLanguages"), isPrivacy: false },
+    { key: "bilingual", label: t("hero.uspBilingual"), isPrivacy: false },
+  ];
+
   const steps = [
     { key: "upload", label: t("workflow.stepUpload"), done: hasSubtitles },
     { key: "configure", label: t("workflow.stepConfigure"), done: hasActiveApiKey },
@@ -147,13 +156,32 @@ export default function SubtitleTranslator() {
       {/* Above-the-fold Hero & Guided 3-Step Indicator */}
       <header className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card/60 px-4 py-4 sm:px-5 sm:py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1 min-w-0">
+          <div className="space-y-1.5 min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-foreground">
               {t("hero.title")}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               {t("hero.subtitle")}
             </p>
+            <ul
+              aria-label={t("common.appDescription")}
+              className="flex flex-wrap items-center gap-1.5 pt-0.5"
+            >
+              {heroUsps.map((usp) => (
+                <li
+                  key={usp.key}
+                  className="inline-flex items-center gap-1 rounded-full border border-border/75 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+                >
+                  {usp.isPrivacy && (
+                    <ShieldCheck
+                      className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{usp.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {!hasSubtitles && (
