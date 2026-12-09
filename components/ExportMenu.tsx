@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { Check, Copy, Download, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import type { SubtitleFormat } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,8 @@ interface ExportMenuProps {
   onExportTranslated: () => void;
   onExportBilingual: () => void;
   onCopyTranslated?: () => Promise<boolean> | boolean;
+  includeCredit?: boolean;
+  onIncludeCreditChange?: (include: boolean) => void;
 }
 
 const FORMAT_OPTIONS: SubtitleFormat[] = ["srt", "vtt", "ass"];
@@ -27,8 +30,11 @@ export default function ExportMenu({
   onExportTranslated,
   onExportBilingual,
   onCopyTranslated,
+  includeCredit = false,
+  onIncludeCreditChange,
 }: ExportMenuProps) {
   const { t } = useI18n();
+  const creditCheckboxId = useId();
   const [copied, setCopied] = useState(false);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeFormat: SubtitleFormat =
@@ -164,6 +170,26 @@ export default function ExportMenu({
           </Button>
         )}
       </div>
+
+      {hasTranslatedSubtitles && onIncludeCreditChange && (
+        <div
+          className="flex items-center gap-1.5 text-[11px] text-muted-foreground"
+          title={t("export.includeCreditTooltip")}
+        >
+          <Checkbox
+            id={creditCheckboxId}
+            checked={includeCredit}
+            onCheckedChange={(checked) => onIncludeCreditChange(Boolean(checked))}
+            className="h-3.5 w-3.5 cursor-pointer"
+          />
+          <label
+            htmlFor={creditCheckboxId}
+            className="cursor-pointer select-none hover:text-foreground transition-colors"
+          >
+            {t("export.includeCredit")}
+          </label>
+        </div>
+      )}
 
       {!hasTranslatedSubtitles && (
         <p className="text-[11px] text-muted-foreground">{disabledHint}</p>

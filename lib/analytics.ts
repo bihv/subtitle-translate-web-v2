@@ -98,9 +98,35 @@ export function trackTranslationBlocked(
   });
 }
 
-export function trackSampleLoaded(sampleName: string): void {
+export function trackSampleLoaded(sampleName: string, source?: string): void {
   trackEvent('sample_loaded', {
     sample_name: sampleName,
+    ...(source ? { source } : {}),
+  });
+}
+
+export function trackGuideApiKeyLinkClick(provider: AIProvider, location: string): void {
+  trackEvent('guide_api_key_link_click', {
+    ai_provider: provider,
+    location,
+  });
+}
+
+export function trackPromoShareClick(
+  method: 'native_share' | 'copy_link',
+  location: string,
+  targetLanguage?: string
+): void {
+  trackEvent('promo_share_click', {
+    method,
+    location,
+    ...(targetLanguage ? { target_language: targetLanguage } : {}),
+  });
+}
+
+export function trackGithubOutboundClick(location: string): void {
+  trackEvent('github_outbound_click', {
+    location,
   });
 }
 
@@ -171,13 +197,15 @@ export function trackExport(
   format: string,
   subtitleCount: number,
   targetLanguage: string,
-  isBilingual: boolean
+  isBilingual: boolean,
+  includeCredit?: boolean
 ): void {
   trackEvent('export', {
     format,
     count: subtitleCount,
     language: targetLanguage,
     bilingual: isBilingual,
+    ...(typeof includeCredit === 'boolean' ? { include_credit: includeCredit } : {}),
   });
 }
 

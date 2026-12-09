@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import AIProviderSelector from "@/components/AIProviderSelector";
 import ApiKeyInput from "@/components/ApiKeyInput";
-import { trackCtaClick } from "@/lib/analytics";
+import { trackCtaClick, trackGuideApiKeyLinkClick } from "@/lib/analytics";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import type { AIProvider } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -70,6 +70,15 @@ export default function ProviderSetupBar({
     aiProvider === "gemini"
       ? t("workflow.freeKeyHintGemini")
       : t("workflow.freeKeyHintOpenRouter");
+  const expandedGetKeyLabel =
+    aiProvider === "gemini"
+      ? t("workflow.getFreeGeminiKey")
+      : t("workflow.getFreeOpenRouterKey");
+
+  const handleGetKeyClick = (location: string) => {
+    trackCtaClick(location, `get_key_${aiProvider}`);
+    trackGuideApiKeyLinkClick(aiProvider, location);
+  };
 
   const viewToggleButtons = (
     <>
@@ -112,24 +121,36 @@ export default function ProviderSetupBar({
 
   const connectPromptBanner =
     showConnectPrompt && !hasActiveApiKey ? (
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-900 dark:text-amber-200">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-900 dark:text-amber-200">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <AlertCircle
             className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
             aria-hidden="true"
           />
           <span className="font-medium">{t("workflow.connectProviderPrompt")}</span>
         </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="h-6 w-6 shrink-0 rounded-md text-amber-700 hover:bg-amber-500/20 dark:text-amber-300 cursor-pointer"
-          onClick={onDismissConnectPrompt}
-          aria-label={t("common.close")}
-        >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
-        </Button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <a
+            href={docsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => handleGetKeyClick("connect_prompt")}
+            className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-500/25 dark:text-amber-100 transition-colors"
+          >
+            <span>{t("workflow.getFreeKey")}</span>
+            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          </a>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-6 w-6 shrink-0 rounded-md text-amber-700 hover:bg-amber-500/20 dark:text-amber-300 cursor-pointer"
+            onClick={onDismissConnectPrompt}
+            aria-label={t("common.close")}
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     ) : null;
 
@@ -180,9 +201,7 @@ export default function ProviderSetupBar({
                   href={docsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackCtaClick("provider_setup_collapsed", `get_key_${aiProvider}`)
-                  }
+                  onClick={() => handleGetKeyClick("provider_setup_collapsed")}
                   className="inline-flex items-center gap-1 rounded-lg border border-primary/25 bg-primary/5 px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
                 >
                   <span>{t("workflow.getFreeKey")}</span>
@@ -252,12 +271,10 @@ export default function ProviderSetupBar({
                 href={docsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
-                  trackCtaClick("provider_setup_expanded", `get_key_${aiProvider}`)
-                }
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline shrink-0"
+                onClick={() => handleGetKeyClick("provider_setup_expanded")}
+                className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary/10 px-2.5 py-1 font-semibold text-primary hover:bg-primary/15 transition-colors shrink-0"
               >
-                <span>{t("workflow.getFreeKey")}</span>
+                <span>{expandedGetKeyLabel}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
             </div>
