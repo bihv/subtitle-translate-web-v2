@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   title: "User Guide",
   description:
     "Step-by-step guide to translating SRT, VTT, and ASS subtitles with SubtitleAI using Google Gemini and OpenRouter, custom prompts, video preview, and bilingual export.",
+  keywords: [
+    "translate srt file with gemini",
+    "gemini subtitle translator guide",
+    "how to translate srt subtitles",
+    "ai subtitle translator guide",
+    "subtitleai guide",
+    "bilingual subtitle export",
+  ],
   alternates: {
     canonical: "/guide",
     languages: {

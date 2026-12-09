@@ -1,3 +1,5 @@
+const SITE_URL = 'https://translate.io.vn';
+
 const HIGH_PRIORITY_PATHS = new Set([
   '/features',
   '/guide',
@@ -5,7 +7,6 @@ const HIGH_PRIORITY_PATHS = new Set([
   '/translate-vtt',
   '/translate-ass',
   '/bilingual-subtitles',
-  '/vi',
   '/vi/features',
   '/vi/guide',
   '/vi/translate-srt',
@@ -14,9 +15,25 @@ const HIGH_PRIORITY_PATHS = new Set([
   '/vi/bilingual-subtitles',
 ]);
 
+function buildAlternateRefs(path) {
+  const enPath =
+    path === '/vi'
+      ? '/'
+      : path.startsWith('/vi/')
+        ? path.slice(3)
+        : path;
+  const viPath = enPath === '/' ? '/vi' : `/vi${enPath}`;
+
+  return [
+    { href: `${SITE_URL}${enPath}`, hreflang: 'en', hrefIsAbsolute: true },
+    { href: `${SITE_URL}${viPath}`, hreflang: 'vi', hrefIsAbsolute: true },
+    { href: `${SITE_URL}${enPath}`, hreflang: 'x-default', hrefIsAbsolute: true },
+  ];
+}
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://translate.io.vn',
+  siteUrl: SITE_URL,
   generateRobotsTxt: true,
   sitemapSize: 7000,
   changefreq: 'weekly',
@@ -36,24 +53,20 @@ module.exports = {
   },
   exclude: ['/404', '/500', '/api/*', '/admin/*'],
   transform: async (config, path) => {
-    // Tùy chỉnh priority dựa trên đường dẫn
     let priority = config.priority;
-    
-    // Trang chủ có độ ưu tiên cao nhất
-    if (path === '/') {
+
+    if (path === '/' || path === '/vi') {
       priority = 1.0;
-    } 
-    // Trang hướng dẫn và các landing page mục tiêu có độ ưu tiên cao
-    else if (HIGH_PRIORITY_PATHS.has(path)) {
+    } else if (HIGH_PRIORITY_PATHS.has(path)) {
       priority = 0.9;
     }
-    
+
     return {
       loc: path,
       changefreq: config.changefreq,
       priority,
       lastmod: config.autoLastmod ? new Date().toISOString() : undefined,
-      alternateRefs: config.alternateRefs ?? [],
+      alternateRefs: buildAlternateRefs(path),
     };
   },
 };

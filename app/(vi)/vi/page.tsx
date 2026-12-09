@@ -3,10 +3,10 @@ import SubtitleTranslator from "@/components/SubtitleTranslator";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "SubtitleAI - Trình dịch phụ đề AI miễn phí",
+    absolute: "SubtitleAI - Dịch Phụ Đề SRT, VTT, ASS Bằng AI Miễn Phí Online",
   },
   description:
-    "Dịch phụ đề SRT, VTT và ASS sang hơn 47 ngôn ngữ miễn phí 100% trên trình duyệt với Google Gemini hoặc OpenRouter, hỗ trợ xem trước video trực tiếp và xuất phụ đề song ngữ.",
+    "Dịch file SRT, VTT và ASS sang tiếng Việt và hơn 47 ngôn ngữ miễn phí online 100% trên trình duyệt với Google Gemini hoặc OpenRouter, hỗ trợ xem trước video và xuất phụ đề song ngữ.",
   alternates: {
     canonical: "/vi",
     languages: {
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SubtitleAI - Trình dịch phụ đề AI miễn phí",
+    title: "SubtitleAI - Dịch Phụ Đề SRT, VTT, ASS Bằng AI Miễn Phí Online",
     description:
-      "Dịch phụ đề SRT, VTT và ASS sang hơn 47 ngôn ngữ miễn phí 100% trên trình duyệt với Google Gemini hoặc OpenRouter, hỗ trợ xem trước video trực tiếp và xuất phụ đề song ngữ.",
+      "Dịch file SRT, VTT và ASS sang tiếng Việt và hơn 47 ngôn ngữ miễn phí online 100% trên trình duyệt với Google Gemini hoặc OpenRouter, hỗ trợ xem trước video và xuất phụ đề song ngữ.",
     url: "/vi",
     siteName: "SubtitleAI",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "SubtitleAI - Trình dịch phụ đề AI miễn phí",
+        alt: "SubtitleAI - Dịch Phụ Đề SRT, VTT, ASS Bằng AI Miễn Phí Online",
       },
     ],
     locale: "vi_VN",
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SubtitleAI - Trình dịch phụ đề AI miễn phí",
+    title: "SubtitleAI - Dịch Phụ Đề SRT, VTT, ASS Bằng AI Miễn Phí Online",
     description:
-      "Dịch phụ đề SRT, VTT và ASS sang hơn 47 ngôn ngữ 100% trên trình duyệt với Google Gemini hoặc OpenRouter, xem trước video trực tiếp và xuất song ngữ.",
+      "Dịch phụ đề SRT, VTT và ASS miễn phí online 100% trên trình duyệt với Google Gemini hoặc OpenRouter, xem trước video trực tiếp và xuất song ngữ.",
     images: ["/og-image.jpg"],
   },
 };

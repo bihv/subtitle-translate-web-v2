@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Hướng Dẫn Sử Dụng",
   description:
     "Hướng dẫn từng bước cách dịch phụ đề SRT, VTT và ASS với SubtitleAI bằng khóa API Google Gemini hoặc OpenRouter, tùy chỉnh prompt, xem trước video và xuất phụ đề song ngữ.",
+  keywords: [
+    "hướng dẫn dịch phụ đề ai",
+    "cách dịch file srt bằng gemini",
+    "hướng dẫn lấy api key gemini",
+    "xuất phụ đề song ngữ",
+    "hướng dẫn subtitleai",
+  ],
   alternates: {
     canonical: "/vi/guide",
     languages: {

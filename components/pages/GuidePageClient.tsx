@@ -977,9 +977,9 @@ export default function GuidePageClient() {
 
       {/* Print-only title */}
       <div className="hidden print:block print:mb-6">
-        <h1 className="font-display text-3xl font-bold text-foreground">
+        <p className="font-display text-3xl font-bold text-foreground">
           {t("common.appTitle")} — {t("guide.title")}
-        </h1>
+        </p>
         <p className="text-muted-foreground mt-1.5">{t("guide.subtitle")}</p>
         <div className="border-b border-border my-4" />
       </div>

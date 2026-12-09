@@ -11,6 +11,7 @@ interface LocalizedFormatPageData {
     description: string;
     ogAlt: string;
     twitterDescription: string;
+    keywords: string[];
   };
   content: LocalizedLandingContent;
   jsonLd: {
@@ -40,6 +41,14 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         ogAlt: "SubtitleAI Features Overview",
         twitterDescription:
           "100% browser-based AI subtitle translator using your own Gemini or OpenRouter API key. Supports SRT, VTT & ASS, 47+ languages, 3-line rolling context, bilingual export, and live video preview.",
+        keywords: [
+          "free ai subtitle translator",
+          "online subtitle translator",
+          "gemini subtitle translator",
+          "openrouter subtitle translator",
+          "bilingual subtitle export",
+          "live video subtitle preview",
+        ],
       },
       content: {
         badge: "Client-Side AI Subtitle Studio",
@@ -231,6 +240,13 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         ogAlt: "Tổng quan tính năng SubtitleAI - Công cụ dịch phụ đề AI miễn phí",
         twitterDescription:
           "Trình dịch phụ đề SRT, VTT, ASS sang 47+ ngôn ngữ chạy 100% trên trình duyệt với Gemini & OpenRouter, ngữ cảnh 3 dòng, xuất song ngữ và xem trước video trực tiếp.",
+        keywords: [
+          "tính năng dịch phụ đề ai",
+          "dịch phụ đề online miễn phí",
+          "dịch phụ đề bằng gemini",
+          "dịch phụ đề bằng openrouter",
+          "xuất phụ đề song ngữ",
+        ],
       },
       content: {
         badge: "Công cụ dịch phụ đề AI phía trình duyệt",
@@ -427,6 +443,14 @@ const FORMAT_PAGES: Record<FormatPageId, FormatPageDefinition> = {
         ogAlt: "Translate SRT Subtitles with SubtitleAI",
         twitterDescription:
           "SubRip (.srt) AI translator for YouTube, CapCut, and Premiere Pro. Normalizes H:MM:SS.mmm timings, recovers missing cue numbers, strips UTF-8 BOM, and exports clean or bilingual SRT.",
+        keywords: [
+          "srt translator",
+          "ai srt translator",
+          "srt translator ai free",
+          "gemini srt translator",
+          "translate srt file",
+          "free srt translator",
+        ],
       },
       content: {
         badge: "SubRip (.srt) Engineering & NLE Guide",
@@ -602,6 +626,13 @@ Hôm nay chúng ta sẽ kiểm tra mốc thời gian SubRip.`,
         ogAlt: "Dịch phụ đề SRT miễn phí với SubtitleAI",
         twitterDescription:
           "Trình dịch phụ đề SRT (.srt) cho YouTube, CapCut & Premiere Pro. Chuẩn hóa H:MM:SS.mmm, khôi phục ID dòng bị thiếu, xóa UTF-8 BOM và xuất SRT đơn ngữ hoặc song ngữ.",
+        keywords: [
+          "dịch file srt",
+          "dịch file srt sang tiếng việt",
+          "dịch phụ đề srt miễn phí",
+          "dịch srt bằng ai",
+          "dịch phụ đề youtube capcut premiere",
+        ],
       },
       content: {
         badge: "Kỹ thuật SubRip (.srt) & Quy trình dựng phim",
@@ -782,6 +813,13 @@ Hôm nay chúng ta sẽ kiểm tra mốc thời gian SubRip.`,
         ogAlt: "Translate WebVTT Subtitles with SubtitleAI",
         twitterDescription:
           "WebVTT (.vtt) AI translator for HTML5 <track> and LMS courses. Skips WEBVTT metadata, NOTE, STYLE & REGION blocks, normalizes MM:SS.mmm cues, and exports valid WEBVTT or bilingual tracks.",
+        keywords: [
+          "vtt translator",
+          "translate vtt file",
+          "webvtt subtitle translator",
+          "ai vtt translator free",
+          "translate course captions",
+        ],
       },
       content: {
         badge: "WebVTT (.vtt) & HTML5 Accessibility Guide",
@@ -964,6 +1002,12 @@ Chào mừng đến với Học phần 1: Khả năng tiếp cận Web.
         ogAlt: "Dịch phụ đề WebVTT với SubtitleAI",
         twitterDescription:
           "Trình dịch WebVTT (.vtt) cho HTML5 <track> & khóa học LMS. Bỏ qua metadata WEBVTT, NOTE, STYLE, REGION, chuẩn hóa MM:SS.mmm và xuất WEBVTT sạch hoặc song ngữ.",
+        keywords: [
+          "dịch file vtt",
+          "dịch phụ đề webvtt",
+          "dịch phụ đề khóa học online",
+          "công cụ dịch vtt miễn phí",
+        ],
       },
       content: {
         badge: "WebVTT (.vtt) & Hướng dẫn HTML5 / LMS",
@@ -1151,6 +1195,13 @@ Chào mừng đến với Học phần 1: Khả năng tiếp cận Web.
         ogAlt: "Translate ASS Subtitles with SubtitleAI",
         twitterDescription:
           "ASS (.ass) AI translator for anime & drama dialogue. Parses [Events] Dialogue:, strips {...} override tags, preserves \\N breaks & dialogue commas, and exports v4.00+ ASS, SRT, or VTT.",
+        keywords: [
+          "ass translator",
+          "translate ass subtitles",
+          "anime subtitle translator",
+          "substation alpha translator",
+          "ass to srt translator",
+        ],
       },
       content: {
         badge: "SubStation Alpha (.ass) & Fansubbing Guide",
@@ -1317,6 +1368,12 @@ Dialogue: 0,0:00:01.20,0:00:04.50,Default,,0,0,0,,Dòng 1\\NDòng 2`,
         ogAlt: "Dịch phụ đề ASS với SubtitleAI",
         twitterDescription:
           "Trình dịch phụ đề ASS (.ass) cho anime & phim bộ. Đọc cột [Events] Dialogue:, lọc thẻ {...}, giữ \\N & dấu phẩy thoại, xuất ASS v4.00+, SRT hoặc VTT.",
+        keywords: [
+          "dịch phụ đề ass",
+          "dịch file ass sang tiếng việt",
+          "dịch phụ đề anime",
+          "công cụ fansub ass miễn phí",
+        ],
       },
       content: {
         badge: "SubStation Alpha (.ass) & Hướng dẫn Fansub",
@@ -1488,6 +1545,13 @@ Dialogue: 0,0:00:01.20,0:00:04.50,Default,,0,0,0,,Dòng 1\\NDòng 2`,
         ogAlt: "SubtitleAI Bilingual Subtitle Generator",
         twitterDescription:
           "Dual-language subtitle studio for language learners & translators. Export _bilingual_<language> in SRT, VTT, or ASS (\\N), practice shadowing with Split View, and refine idioms with 3-style AI Suggestions.",
+        keywords: [
+          "bilingual subtitles",
+          "bilingual subtitle generator",
+          "dual language subtitle translator",
+          "make bilingual srt",
+          "shadowing subtitles",
+        ],
       },
       content: {
         badge: "Dual-Language Immersion & Shadowing Studio",
@@ -1637,6 +1701,12 @@ Dialogue: 0,0:00:12.40,0:00:15.85,Default,,0,0,0,,I couldn't agree more.\\NTôi 
         ogAlt: "Công cụ tạo phụ đề song ngữ SubtitleAI",
         twitterDescription:
           "Studio phụ đề song ngữ cho người học ngoại ngữ & dịch giả. Xuất _bilingual_<ngôn_ngữ> dạng SRT, VTT, ASS (\\N), luyện shadowing với Chia đôi màn hình và Gợi ý AI 3 sắc thái.",
+        keywords: [
+          "tạo phụ đề song ngữ",
+          "dịch phụ đề song ngữ",
+          "xuất file srt song ngữ",
+          "phụ đề song ngữ học tiếng anh",
+        ],
       },
       content: {
         badge: "Học ngoại ngữ, Shadowing & Kiểm duyệt song ngữ",
@@ -1789,6 +1859,7 @@ export function getFormatPageMetadata(id: FormatPageId, locale: Locale): Metadat
   return {
     title: localized.metadata.title,
     description: localized.metadata.description,
+    keywords: localized.metadata.keywords,
     alternates: {
       canonical: selfPath,
       languages: {

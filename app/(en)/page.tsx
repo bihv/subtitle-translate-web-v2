@@ -3,10 +3,10 @@ import SubtitleTranslator from "@/components/SubtitleTranslator";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "SubtitleAI - Free AI Subtitle Translator",
+    absolute: "SubtitleAI - Free AI Subtitle & SRT Translator Online",
   },
   description:
-    "Translate SRT, VTT, and ASS subtitle files into 47+ languages free in your browser using Google Gemini or OpenRouter AI, with live video preview and bilingual export.",
+    "Free online AI subtitle & SRT translator for SRT, VTT, and ASS files. Translate into 47+ languages 100% in your browser with Google Gemini or OpenRouter, live video preview, and bilingual export.",
   alternates: {
     canonical: "/",
     languages: {
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SubtitleAI - Free AI Subtitle Translator",
+    title: "SubtitleAI - Free AI Subtitle & SRT Translator Online",
     description:
-      "Translate SRT, VTT, and ASS subtitle files into 47+ languages free in your browser using Google Gemini or OpenRouter AI, with live video preview and bilingual export.",
+      "Free online AI subtitle & SRT translator for SRT, VTT, and ASS files. Translate into 47+ languages 100% in your browser with Google Gemini or OpenRouter, live video preview, and bilingual export.",
     url: "/",
     siteName: "SubtitleAI",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "SubtitleAI - AI Subtitle Translator",
+        alt: "SubtitleAI - Free AI Subtitle & SRT Translator Online",
       },
     ],
     locale: "en_US",
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SubtitleAI - Free AI Subtitle Translator",
+    title: "SubtitleAI - Free AI Subtitle & SRT Translator Online",
     description:
-      "Translate SRT, VTT, and ASS subtitles into 47+ languages 100% client-side with Google Gemini or OpenRouter, live video preview, and bilingual export.",
+      "Free online AI subtitle & SRT translator for SRT, VTT, and ASS files into 47+ languages 100% client-side with Google Gemini or OpenRouter, live video preview, and bilingual export.",
     images: ["/og-image.jpg"],
   },
 };

@@ -272,8 +272,8 @@ export default function SubtitleTranslator() {
         <h1 className="text-lg sm:text-xl font-bold font-display tracking-tight text-foreground">
           {t("hero.title")}
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground">
-          {t("common.appDescription")}
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-4xl">
+          {t("hero.subtitle")}
         </p>
       </header>
 
